@@ -12,7 +12,8 @@ from lem.models import Book, BookResearch, Script
 from lem.providers.llm.claude import ClaudeLLM, estimate_usd
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = json.loads((ROOT / "projects" / "a-arte-da-guerra" / "script.json").read_text(encoding="utf-8"))
+EXAMPLE = Path(__file__).resolve().parent / "fixtures" / "projects" / "a-arte-da-guerra" / "script.json"
+SCRIPT = json.loads(EXAMPLE.read_text(encoding="utf-8"))
 USAGE = SimpleNamespace(input_tokens=1000, output_tokens=500, cache_read_input_tokens=0)
 
 

@@ -6,7 +6,7 @@ from pydantic import ValidationError
 
 from lem.models import Script, count_words
 
-EXAMPLE = Path(__file__).resolve().parents[2] / "projects" / "a-arte-da-guerra" / "script.json"
+EXAMPLE = Path(__file__).resolve().parent / "fixtures" / "projects" / "a-arte-da-guerra" / "script.json"
 
 
 def load() -> dict:
