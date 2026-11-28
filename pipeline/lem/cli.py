@@ -12,6 +12,7 @@ from .io import load_script, require_approved, save_book
 from .models import Book
 from .stages import align as align_stage
 from .stages import approve as approve_stage
+from .stages import compliance as compliance_stage
 from .stages import metadata as metadata_stage
 from .stages import pending
 from .stages import publish as publish_stage
@@ -110,9 +111,44 @@ def validate(slug: str) -> None:
 
 
 @app.command()
-def approve(slug: str, yes: bool = typer.Option(False, "--yes", help="Pula o checklist interativo.")) -> None:
-    """Portão humano: mostra o roteiro, roda o checklist e marca como aprovado."""
+def approve(
+    slug: str,
+    yes: bool = typer.Option(False, "--yes", help="Pula o checklist interativo."),
+    auto: bool = typer.Option(False, "--auto", help="Aprova só se a revisão automática de conformidade passar."),
+) -> None:
+    """Portão do roteiro: checklist humano, ou revisão automática de conformidade com --auto."""
+    if auto:
+        report = compliance_stage.run(slug, "script")
+        _print_compliance(report)
+        if not approve_stage.approve_automatically(slug, report):
+            console.print("[red]Não aprovado:[/] corrija os bloqueios acima e rode de novo.")
+            raise typer.Exit(1)
+        console.print("[green]Roteiro aprovado automaticamente[/] (approved_by=auto:compliance).")
+        return
     if not approve_stage.run(slug, assume_yes=yes):
+        raise typer.Exit(1)
+
+
+def _print_compliance(report) -> None:
+    for i in report.issues:
+        color = "red" if i.severity == "blocker" else "yellow"
+        console.print(f"[{color}]{i.severity}[/] · {i.policy}: {i.evidence}\n    → {i.fix}")
+    console.print(f"[bold]Parecer:[/] {report.summary or '-'}")
+    status = "[green]passou[/]" if report.passed else f"[red]{len(report.blockers)} bloqueio(s)[/]"
+    console.print(f"Conformidade ({report.phase}): {status} · relatório em {report.path}")
+
+
+@app.command()
+def compliance(
+    slug: str,
+    phase: str = typer.Option("script", "--phase", help="script (antes da narração) | final (antes do upload)"),
+) -> None:
+    """Revisão automática de políticas: YouTube (YPP, inautêntico, sintético), Amazon Associados, direitos autorais."""
+    if phase not in ("script", "final"):
+        raise typer.BadParameter("use --phase script ou --phase final")
+    report = compliance_stage.run(slug, phase)  # type: ignore[arg-type]
+    _print_compliance(report)
+    if not report.passed:
         raise typer.Exit(1)
 
 
@@ -277,6 +313,76 @@ def run(slug: str) -> None:
             STAGES[stage](slug)
         else:
             pending.run(stage, slug)
+
+
+@app.command("youtube-login")
+def youtube_login() -> None:
+    """Faz o login OAuth do YouTube (abre o navegador) e grava o token em YT_TOKEN_FILE."""
+    publish_stage.youtube_service()
+    console.print("[green]Login feito.[/] Copie o token (YT_TOKEN_FILE) para a VPS.")
+
+
+@app.command()
+def daily(
+    book: str = typer.Option(None, "--book", help="Produz este livro em vez de pegar o próximo do backlog."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Só mostra qual livro seria produzido hoje."),
+) -> None:
+    """Vídeo do dia de ponta a ponta: backlog → pesquisa → roteiro → conformidade → vídeo → upload agendado."""
+    from .backlog import Backlog
+    from .daily import Daily
+
+    if dry_run:
+        item = Backlog(load_config()).next_item()
+        console.print(f"Próximo: [bold]{item.title}[/] ({item.status})" if item else "Backlog vazio.")
+        return
+    result = Daily(console=console).run(book=book)
+    if result.status == "blocked":
+        raise typer.Exit(2)
+    for key, url in result.urls.items():
+        console.print(f"[green]{key}[/]: {url}")
+    if result.publish_at:
+        console.print(f"Publicação agendada (UTC): {result.publish_at}. Para vetar, cancele no YouTube Studio.")
+
+
+backlog_app = typer.Typer(help="Backlog de livros no GitHub Project (automation.backlog no config.yaml).")
+app.add_typer(backlog_app, name="backlog")
+
+
+@backlog_app.command("list")
+def backlog_list() -> None:
+    """Lista os itens do Project com o status de cada um."""
+    from .backlog import Backlog
+
+    for item in Backlog(load_config()).items():
+        console.print(f"• [bold]{item.title}[/] · {item.status or 'sem status'} · {item.slug}")
+
+
+@backlog_app.command("add")
+def backlog_add(
+    titles: list[str] = typer.Argument(..., help='Nomes dos livros ("Título" ou "Título — Autor").'),  # noqa: B008
+) -> None:
+    """Adiciona livros ao backlog (rascunhos no Project, com status Backlog)."""
+    from .backlog import Backlog, Item
+
+    bl = Backlog(load_config())
+    for title in titles:
+        item_id = bl.add(title)
+        bl.set_status(Item(item_id, title, None, "DraftIssue", ""), "backlog")
+        console.print(f"[green]Adicionado:[/] {title}")
+
+
+@backlog_app.command("check")
+def backlog_check() -> None:
+    """Confere token, Project e opções do campo de status."""
+    from .backlog import Backlog
+
+    bl = Backlog(load_config())
+    console.print(f"Project: [bold]{bl.project['title']}[/] ({bl.owner}/{bl.number})")
+    missing = bl.missing_statuses()
+    if missing:
+        console.print(f"[red]Crie estas opções no campo '{bl.field_name}':[/] {', '.join(missing)}")
+        raise typer.Exit(1)
+    console.print("[green]Tudo certo.[/]")
 
 
 @app.command()

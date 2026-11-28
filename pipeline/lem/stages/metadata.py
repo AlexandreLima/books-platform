@@ -28,7 +28,9 @@ from .timeline import chapters_txt, timeline_path
 PROMPT_FILE = "PROMPT_METADADOS.md"
 DRAFT_FILE = "metadata.draft.json"
 AI_NOTICE = "🎙️ Narração gerada por IA."
-AFFILIATE_NOTICE = "(link de afiliado: posso ganhar comissão, sem custo extra para você)"
+AFFILIATE_NOTICE = (
+    "Link de afiliado. Como Associado da Amazon, ganho com compras qualificadas (sem custo extra para você)."
+)
 MIN_CHAPTERS, MIN_CHAPTER_S = 3, 10
 CREDITS_FILE = "CREDITS.yaml"
 

@@ -12,6 +12,8 @@
 - Cota (padrão do Google): 100 videos.insert/dia num balde próprio + 10.000 unidades/dia para o resto
   (thumbnails.set = 50, captions.insert = 400). O uso do dia (horário do Pacífico) fica em
   .secrets/youtube-quota.json; o comando avisa e para antes de estourar.
+- Agendamento (`publish_at`, usado pelo `lem daily`): o vídeo sobe privado com `status.publishAt`; o YouTube
+  o torna público sozinho na data, a menos que alguém cancele no YouTube Studio (janela de veto).
 - Idempotente: o que já subiu fica em out/published.json e não é enviado de novo.
 """
 
@@ -147,12 +149,15 @@ def published_path(slug: str) -> Path:
     return project_dir(slug) / "out" / "published.json"
 
 
-def _status(yt: dict[str, Any]) -> dict[str, Any]:
-    return {
+def _status(yt: dict[str, Any], publish_at: str | None = None) -> dict[str, Any]:
+    status: dict[str, Any] = {
         "privacyStatus": PRIVACY,
         "selfDeclaredMadeForKids": False,
         "containsSyntheticMedia": bool(yt.get("synthetic_media", True)),
     }
+    if publish_at:  # só vale com privacyStatus=private: o YouTube publica na data marcada
+        status["publishAt"] = publish_at
+    return status
 
 
 def _snippet(title: str, description: str, tags: list[str], yt: dict[str, Any]) -> dict[str, Any]:
@@ -167,7 +172,14 @@ def _snippet(title: str, description: str, tags: list[str], yt: dict[str, Any]) 
     }
 
 
-def build_plan(slug: str, cfg: dict[str, Any], *, thumbnail: int = 1, include_shorts: bool = False) -> list[Upload]:
+def build_plan(
+    slug: str,
+    cfg: dict[str, Any],
+    *,
+    thumbnail: int = 1,
+    include_shorts: bool = False,
+    publish_at: str | None = None,
+) -> list[Upload]:
     require_approved(slug)
     out = project_dir(slug) / "out"
     yt = cfg.get("youtube", {})
@@ -192,7 +204,7 @@ def build_plan(slug: str, cfg: dict[str, Any], *, thumbnail: int = 1, include_sh
         Upload(
             "main",
             out / "video.mp4",
-            {"snippet": _snippet(title, main["description"], main["tags"], yt), "status": _status(yt)},
+            {"snippet": _snippet(title, main["description"], main["tags"], yt), "status": _status(yt, publish_at)},
             srt,
             thumb,
         )
@@ -205,7 +217,8 @@ def build_plan(slug: str, cfg: dict[str, Any], *, thumbnail: int = 1, include_sh
                 raise FileNotFoundError(f"Falta {video.name} ou o timeline do Short. Rode: lem shorts {slug}")
             short_srt = out / f"captions-{short['id']}.srt"
             short_srt.write_text(timeline_srt(Timeline.model_validate_json(tl_file.read_text("utf-8"))), "utf-8")
-            body = {"snippet": _snippet(short["title"], short["description"], short["tags"], yt), "status": _status(yt)}
+            snippet = _snippet(short["title"], short["description"], short["tags"], yt)
+            body = {"snippet": snippet, "status": _status(yt, publish_at)}
             plan.append(Upload(short["id"], video, body, short_srt))
     return plan
 
@@ -317,13 +330,14 @@ def run(
     thumbnail: int = 1,
     include_shorts: bool = False,
     dry_run: bool = False,
+    publish_at: str | None = None,
     youtube: Any = None,
     media=media_file,
     ledger: QuotaLedger | None = None,
     sleep=time.sleep,
 ) -> PublishReport:
     cfg = cfg or load_config()
-    plan = build_plan(slug, cfg, thumbnail=thumbnail, include_shorts=include_shorts)
+    plan = build_plan(slug, cfg, thumbnail=thumbnail, include_shorts=include_shorts, publish_at=publish_at)
     pub_path = published_path(slug)
     published = json.loads(pub_path.read_text(encoding="utf-8")) if pub_path.exists() else {}
     report = PublishReport(plan)
@@ -346,6 +360,8 @@ def run(
     for item in todo:
         video_id = upload_one(youtube, item, ledger, media=media, sleep=sleep)
         published[item.key] = {"video_id": video_id, "url": report.url(video_id), "privacy": PRIVACY}
+        if publish_at:
+            published[item.key]["publish_at"] = publish_at
         write_json(pub_path, published)  # grava a cada vídeo: uma falha no meio não reenvia o que já subiu
         report.uploaded[item.key] = video_id
     cost.record(slug, "publish", "youtube", 0.0, videos=len(report.uploaded))

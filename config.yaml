@@ -56,3 +56,18 @@ youtube:
   category_id: "27"       # Educação
   default_language: pt-BR
   synthetic_media: true   # marcar conteúdo alterado/sintético quando usar voz de IA realista
+
+# --- Vídeo diário automático (lem daily) ------------------------------------------------------
+automation:
+  release: scheduled        # scheduled: sobe privado e agenda a publicação (janela de veto no YouTube Studio)
+                            # private: só sobe privado (você publica) · none: não sobe, deixa o vídeo em out/
+  publish_time: "12:00"     # horário da publicação agendada
+  publish_delay_days: 1     # 1 = no dia seguinte à produção (tempo para vetar)
+  timezone: America/Sao_Paulo
+  shorts: true              # envia também os Shorts (mesmo horário)
+  max_script_attempts: 2    # roteiros gerados por dia antes de marcar o livro como Bloqueado
+  backlog:                  # GitHub Project "books platform project" (token em GH_PROJECT_TOKEN no .env)
+    owner: AlexandreLima
+    project_number: 0       # número na URL: github.com/users/AlexandreLima/projects/<número>
+    status_field: Status
+    statuses: { backlog: Backlog, in_progress: Em produção, scheduled: Agendado, blocked: Bloqueado }

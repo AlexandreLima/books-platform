@@ -24,7 +24,8 @@ def render_prompt(book: Book) -> str:
     return f"{body}\n\n## JSON Schema de `Script`\n```json\n{schema}\n```\n"
 
 
-def run(slug: str) -> Path:
+def run(slug: str, *, feedback: str = "") -> Path:
+    """Gera o roteiro. `feedback`: correções exigidas pela revisão de conformidade (regeneração)."""
     book = load_book(slug)
     missing = book.missing_for_script()
     if missing:
@@ -33,6 +34,11 @@ def run(slug: str) -> Path:
             f"Rode a pesquisa automática (lem research {slug} ou /novo-livro no Claude Code) ou preencha à mão."
         )
     prompt = render_prompt(book)
+    if feedback:
+        prompt += (
+            "\n\n## Correções obrigatórias\nA versão anterior deste roteiro foi bloqueada pela revisão de "
+            f"conformidade. Escreva um roteiro novo que resolva todos os pontos:\n{feedback}\n"
+        )
     prompt_file = project_dir(slug) / "PROMPT_ROTEIRO.md"
     prompt_file.write_text(prompt, encoding="utf-8")
 

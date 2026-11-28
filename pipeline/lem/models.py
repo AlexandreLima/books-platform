@@ -214,6 +214,9 @@ class BookRef(BaseModel):
 class Script(BaseModel):
     schema_version: str = SCHEMA_VERSION
     status: Literal["draft", "approved"] = "draft"
+    approved_by: str | None = Field(
+        None, description="Quem aprovou: 'human' (lem approve) ou 'auto:compliance' (revisão automática)."
+    )
     book: BookRef
     angle: str
     theme_id: str = "warm-editorial"
@@ -281,6 +284,25 @@ class Script(BaseModel):
 
     def scene(self, scene_id: str) -> Scene:
         return next(s for s in self.scenes if s.id == scene_id)
+
+
+# --------------------------------------------------------------------------- conformidade
+
+
+class ComplianceIssue(BaseModel):
+    policy: str = Field(description="Política afetada, ex.: 'YouTube: conteúdo inautêntico', 'Amazon Associados'.")
+    severity: Literal["blocker", "warning"] = Field(
+        description="blocker: risco real de violar a política (o vídeo não sai); warning: melhoria recomendada."
+    )
+    evidence: str = Field(description="Trecho ou campo exato que causou o problema.")
+    fix: str = Field(description="Como corrigir, em uma frase acionável.")
+
+
+class ComplianceReview(BaseModel):
+    """Saída estruturada da revisão de conformidade feita pelo LLM (`lem compliance`)."""
+
+    summary: str = Field(description="Parecer em 1 a 3 frases.")
+    issues: list[ComplianceIssue] = Field(default_factory=list)
 
 
 # --------------------------------------------------------------------------- metadados do YouTube
