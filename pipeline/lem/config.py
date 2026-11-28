@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -27,7 +28,8 @@ def load_config(path: Path | None = None) -> dict[str, Any]:
     load_dotenv(ROOT / ".env")
     raw = yaml.safe_load((path or ROOT / "config.yaml").read_text(encoding="utf-8"))
     presets = raw.pop("presets", {})
-    mode = raw.get("mode", "free")
+    mode = os.environ.get("LEM_MODE") or raw.get("mode", "free")  # LEM_MODE=free sobrescreve sem editar o yaml
+    raw["mode"] = mode
     if mode not in presets:
         raise ValueError(f"mode '{mode}' não existe em presets ({', '.join(presets)})")
     return _merge(presets[mode], raw)

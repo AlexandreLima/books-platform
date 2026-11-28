@@ -27,6 +27,15 @@ def speech_like(seconds: float, lead: float = 0.2, tail: float = 0.2, rate: int 
     return silent(lead) + tone + silent(tail)
 
 
+@pytest.fixture(autouse=True)
+def free_mode(monkeypatch):
+    """Os testes rodam no preset free (sem chamadas pagas), seja qual for o mode do config.yaml."""
+    monkeypatch.setenv("LEM_MODE", "free")
+    config.load_config.cache_clear()
+    yield
+    config.load_config.cache_clear()
+
+
 @pytest.fixture
 def narrated_project(tmp_path, monkeypatch) -> Path:
     """Cópia aprovada de a-arte-da-guerra com um WAV curto por trecho e o manifest do `lem tts`."""
