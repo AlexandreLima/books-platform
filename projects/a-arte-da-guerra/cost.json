@@ -26,7 +26,16 @@
       "chars": 3222,
       "files": 16,
       "cache_key": "pt-BR-AntonioNeural|speed=1.0|pause=250"
+    },
+    {
+      "at": "2026-11-28T22:52:20+00:00",
+      "stage": "tts",
+      "provider": "azure",
+      "usd": 0.05155,
+      "chars": 3222,
+      "files": 16,
+      "cache_key": "pt-BR-AntonioNeural|speed=1.0|pause=250"
     }
   ],
-  "total_usd": 0.1487
+  "total_usd": 0.2002
 }
