@@ -5,8 +5,8 @@ from __future__ import annotations
 from rich.console import Console
 from rich.table import Table
 
-from ..io import load_script, save_script
-from ..models import Script
+from ..io import book_path, load_book, load_script, save_script
+from ..models import Book, Script
 
 CHECKLIST = [
     "Os fatos, nomes e números estão corretos (sem invenções)?",
@@ -17,6 +17,16 @@ CHECKLIST = [
     "Os Shorts fazem sentido sozinhos (sem depender do vídeo longo)?",
     "Nada de promessa de resultado em saúde, finanças ou jurídico?",
 ]
+
+AI_DRAFT_CHECKLIST = [
+    "As notas e a análise do canal foram rascunhadas por IA: você leu e concorda com elas (ou as editou)?",
+    "O roteiro não finge leitura ou experiência pessoal ('quando li', 'mudou minha vida')?",
+    "Você conferiu as fontes e resolveu (ou removeu do roteiro) os pontos em 'uncertainties'?",
+]
+
+
+def _load_book(slug: str) -> Book | None:
+    return load_book(slug) if book_path(slug).exists() else None
 
 
 def show(script: Script, console: Console) -> None:
@@ -37,8 +47,17 @@ def run(slug: str, *, assume_yes: bool = False) -> bool:
     console = Console()
     script = load_script(slug)  # já valida as regras estruturais
     show(script, console)
+    book = _load_book(slug)
+    checklist = list(CHECKLIST)
+    if book and book.content_origin == "ai_draft":
+        console.print("[yellow]Atenção:[/] notas e opinião deste livro foram geradas por IA a partir do nome.")
+        for src in book.sources:
+            console.print(f"  fonte: {src}")
+        for item in book.uncertainties:
+            console.print(f"  [red]não confirmado:[/] {item}")
+        checklist += AI_DRAFT_CHECKLIST
     if not assume_yes:
-        for item in CHECKLIST:
+        for item in checklist:
             if console.input(f"[yellow]?[/] {item} [s/N] ").strip().lower() not in {"s", "sim", "y"}:
                 console.print("[red]Reprovado.[/] Edite o script.json e rode de novo.")
                 return False

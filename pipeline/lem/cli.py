@@ -14,6 +14,7 @@ from .stages import align as align_stage
 from .stages import approve as approve_stage
 from .stages import pending
 from .stages import render as render_stage
+from .stages import research as research_stage
 from .stages import script as script_stage
 from .stages import timeline as timeline_stage
 from .stages import tts as tts_stage
@@ -26,26 +27,61 @@ ORDER = ["tts", "align", "visuals", "timeline", "render", "shorts", "thumbnails"
 
 @app.command()
 def new(
-    title: str,
-    author: str = typer.Option(..., "--author", "-a"),
+    title: str = typer.Argument(..., help="Nome do livro. É o único dado obrigatório."),
+    author: str = typer.Option("", "--author", "-a", help="Opcional: a pesquisa descobre o autor."),
     year: int | None = typer.Option(None, "--year"),
     category: str = typer.Option("desenvolvimento pessoal", "--category"),
+    interview: bool = typer.Option(
+        False, "--entrevista", help="Não pesquisa: você mesmo preenche notas e opinião (fluxo antigo)."
+    ),
 ) -> None:
-    """Cria projects/<slug>/book.yaml para você preencher notas e opinião."""
+    """Cria projects/<slug>/book.yaml a partir só do nome e dispara a pesquisa automática."""
     slug = slugify(title)
     if (project_dir(slug) / "book.yaml").exists():
         console.print(f"[yellow]Já existe:[/] projects/{slug}/book.yaml")
         raise typer.Exit(1)
     path = save_book(Book(slug=slug, title=title, author=author, year=year, category=category))
-    console.print(
-        f"[green]Criado[/] {path}\nPreencha [bold]notes[/] e [bold]personal_take[/] e rode: lem script {slug}"
-    )
+    if interview:
+        console.print(
+            f"[green]Criado[/] {path}\nPreencha [bold]notes[/] e [bold]personal_take[/] e rode: lem script {slug}"
+        )
+        return
+    console.print(f"[green]Criado[/] {path}")
+    _research(slug)
+
+
+def _research(slug: str) -> None:
+    try:
+        out = research_stage.run(slug)
+    except NotImplementedError as e:
+        console.print(f"[yellow]{e}[/]")
+        raise typer.Exit(1) from e
+    if out.name == research_stage.PROMPT_FILE:
+        console.print(
+            f"Modo grátis: diretrizes da pesquisa salvas em {out}.\n"
+            f"No Claude Code, rode [bold]/novo-livro {slug}[/] para pesquisar o livro e preencher o book.yaml."
+        )
+    else:
+        console.print(
+            f"[green]Pesquisa concluída:[/] {out} (rascunho de IA, revise notes e personal_take). "
+            f"Próximo: lem script {slug}"
+        )
+
+
+@app.command()
+def research(slug: str) -> None:
+    """Pesquisa o livro pelo nome: autor, ano, categoria, ideias-chave e análise do canal (rascunho de IA)."""
+    _research(slug)
 
 
 @app.command()
 def script(slug: str) -> None:
     """Gera o roteiro (modo manual grava PROMPT_ROTEIRO.md para o Claude Code)."""
-    out = script_stage.run(slug)
+    try:
+        out = script_stage.run(slug)
+    except ValueError as e:
+        console.print(f"[red]{e}[/]")
+        raise typer.Exit(1) from e
     if out.name == "PROMPT_ROTEIRO.md":
         console.print(
             f"Modo manual: prompt salvo em {out}.\n"
