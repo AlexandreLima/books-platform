@@ -1,5 +1,7 @@
 """Implementações de TTS: kokoro (grátis), azure, openai, elevenlabs. Milestone M2.
 
+Prontos: openai (openai_tts.py) e azure (azure_tts.py). Pendentes: kokoro, elevenlabs.
+
 Regras: um WAV por cena, aplicar pronunciation.yaml antes, normalizar para -16 LUFS depois
 (as duas últimas ficam na etapa `lem.stages.tts`, comuns a todos os provedores).
 Proibido em produção: edge-tts, XTTS v2, F5-TTS (licença/termos não comerciais).
@@ -30,4 +32,8 @@ def build(name: str, tts_cfg: dict[str, Any]) -> TTSProvider:
         from .openai_tts import OpenAITTS
 
         return OpenAITTS.from_config(tts_cfg)
+    if name == "azure":
+        from .azure_tts import AzureTTS
+
+        return AzureTTS.from_config(tts_cfg)
     return _NotYet(name, tts_cfg.get("voice", ""), float(tts_cfg.get("speed", 1.0)))

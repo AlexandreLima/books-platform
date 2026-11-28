@@ -20,6 +20,9 @@ presets:
 # Para usar em QUALQUER preset, descomente o bloco abaixo: ele sobrescreve o tts do preset.
 # Requer OPENAI_API_KEY no .env e `uv sync --extra low_cost`. Custo ≈ US$ 0,015/min (~US$ 0,07 por vídeo).
 # ATENÇÃO: a OpenAI desliga tts-1, tts-1-hd e gpt-4o-mini-tts em 2027-01-06.
+# Substituto pronto: Azure (pt-BR nativo, ≈ US$ 16/1M caracteres, ~US$ 0,06 por vídeo). Para usá-lo, troque por:
+#   tts: { provider: azure, voice: pt-BR-AntonioNeural }   # pt-BR-FranciscaNeural (F) | sentence_pause_ms: 250
+#   (requer AZURE_SPEECH_KEY e AZURE_SPEECH_REGION no .env)
 # tts:
 #   provider: openai
 #   voice: onyx               # alloy | ash | ballad | coral | echo | fable | onyx | nova | sage | shimmer | verse | marin | cedar
