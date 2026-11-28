@@ -3,14 +3,25 @@ import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { Theme, TimelineScene } from "../schema";
 
 // Pergunta -> opções entram em sequência -> contagem de 5 s -> revelação da resposta.
+// O pipeline insere 5 s de silêncio entre a pergunta e a revelação narrada: a revelação na tela
+// acontece na primeira palavra depois dessa pausa (maior intervalo entre palavras, se ≥ 3 s).
+const revealFrame = (scene: TimelineScene, fps: number): number | null => {
+  let best = { gap: 0, at: -1 };
+  for (let i = 1; i < scene.words.length; i++) {
+    const gap = scene.words[i].start_frame - scene.words[i - 1].end_frame;
+    if (gap > best.gap) best = { gap, at: scene.words[i].start_frame - scene.start_frame };
+  }
+  return best.gap >= 3 * fps ? best.at : null;
+};
+
 export const QuizScene: React.FC<{ scene: TimelineScene; theme: Theme; vertical?: boolean }> = ({
   scene, theme, vertical = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const quiz = scene.quiz!;
-  const countdownStart = 2 * fps;
-  const revealAt = countdownStart + 5 * fps;
+  const revealAt = revealFrame(scene, fps) ?? 7 * fps;
+  const countdownStart = Math.max(0, revealAt - 5 * fps);
   const secondsLeft = Math.max(0, Math.ceil((revealAt - frame) / fps));
   const revealed = frame >= revealAt;
   const ring = interpolate(frame, [countdownStart, revealAt], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
