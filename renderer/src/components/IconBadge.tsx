@@ -1,8 +1,9 @@
 import React from "react";
 import { Img, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { resolveIcon } from "../icons";
 import { Theme } from "../schema";
 
-// Ícone/ilustração da cena. Sem asset (asset_src nulo) mostra um círculo decorativo com a inicial do query.
+// Ícone/ilustração da cena. Sem asset (asset_src nulo) mostra o ícone Lucide mais próximo de visual.query.
 export const IconBadge: React.FC<{ src?: string | null; query: string; theme: Theme; size?: number }> = ({
   src, query, theme, size = 360,
 }) => {
@@ -18,10 +19,18 @@ export const IconBadge: React.FC<{ src?: string | null; query: string; theme: Th
       {src ? (
         <Img src={staticFile(src)} style={{ width: size * 0.6, height: size * 0.6, objectFit: "contain" }} />
       ) : (
-        <span style={{ fontFamily: theme.font_heading, fontSize: size * 0.4, color: theme.accent }}>
-          {(query[0] ?? "•").toUpperCase()}
-        </span>
+        <LucideIcon query={query} size={size * 0.5} color={theme.accent} />
       )}
     </div>
+  );
+};
+
+const LucideIcon: React.FC<{ query: string; size: number; color: string }> = ({ query, size, color }) => {
+  const icon = resolveIcon(query);
+  return (
+    <svg
+      width={size} height={size} viewBox={`0 0 ${icon.width} ${icon.height}`} style={{ color }}
+      aria-label={icon.name} dangerouslySetInnerHTML={{ __html: icon.body }}
+    />
   );
 };
