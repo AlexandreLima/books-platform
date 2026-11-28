@@ -12,7 +12,7 @@ Gerador de **vídeos interativos de resumo de livros** (3–5 min, PT-BR) e **Sh
 cd pipeline && uv sync && uv run pytest && uv run lem validate a-arte-da-guerra
 cd ../renderer && npm install && npm run studio
 ```
-Depois, no Claude Code: `/implementar-milestone` para continuar o desenvolvimento e `/novo-livro` para começar um vídeo.
+Depois, no Claude Code: `/implementar-milestone` para continuar o desenvolvimento e `/novo-livro "Nome do livro"` para começar um vídeo: basta o nome, o resto é pesquisado.
 
 ## Documentação
 | Arquivo | Conteúdo |

@@ -10,6 +10,7 @@ Você revisa, **não edita**. Leia o `script.json` (e o `metadata.json`, se houv
 ## Verifique
 **Políticas do YouTube**
 - Há opinião/crítica própria real (`personal_take` e no recap)? Ou é só paráfrase genérica, que configura risco de "conteúdo repetitivo/inautêntico"?
+- Se o `book.yaml` tem `content_origin: ai_draft`: o roteiro finge leitura ou experiência pessoal ("quando li", "mudou minha vida")? Isso é **bloqueante**. A visão própria deve aparecer como análise do canal, e nada de `uncertainties` pode virar afirmação.
 - O roteiro se parece com os anteriores (compare com outros `projects/*/script.json`: mesmo ângulo, mesma ordem de layouts, frases repetidas)?
 - Há promessa de resultado em saúde, finanças ou jurídico, ou alegação médica ou financeira?
 - Os metadados avisam sobre narração por IA e link de afiliado?

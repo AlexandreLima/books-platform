@@ -9,7 +9,7 @@ Use a skill `claude-api` do Claude Code para escrever esta integração com a AP
 
 from __future__ import annotations
 
-from ...models import Book, Script
+from ...models import Book, BookResearch, Script
 
 
 class ClaudeLLM:
@@ -19,6 +19,12 @@ class ClaudeLLM:
 
     def generate_script(self, book: Book, prompt: str) -> Script | None:
         raise NotImplementedError("ClaudeLLM.generate_script: implementar no M1 (prompts/00-prompts-de-construcao.md)")
+
+    def research_book(self, book: Book, prompt: str) -> BookResearch | None:
+        # M1: messages.create com a ferramenta de busca na web (fontes reais) + structured output BookResearch.
+        raise NotImplementedError(
+            "ClaudeLLM.research_book: implementar no M1. Por enquanto use mode: free e a skill /novo-livro."
+        )
 
     def complete_text(self, prompt: str, *, aux: bool = True) -> str:
         raise NotImplementedError("ClaudeLLM.complete_text: implementar no M1/M6")

@@ -1,0 +1,31 @@
+{# Template Jinja2 da pesquisa automática a partir do nome do livro. Variáveis: book (book.yaml). #}
+# Pesquisa de livro a partir do nome
+
+O usuário informou apenas o nome de um livro: **{{ book.title }}**{% if book.author %} (autor indicado: {{ book.author }}){% endif %}.
+Sua tarefa é montar a base do vídeo de resumo: metadados, ideias-chave e uma análise crítica do canal.
+Tudo o que você produzir é um **rascunho** que o usuário vai revisar antes da aprovação do roteiro.
+
+## 1. Identifique o livro
+- Confirme título (edição brasileira, se houver), autor e **ano da primeira publicação original**.
+- Se o nome for ambíguo (mais de um livro com esse título), escolha o mais conhecido e registre a ambiguidade em `uncertainties`.
+- Categoria em português, curta (ex.: "finanças pessoais", "produtividade", "filosofia", "estratégia").
+- `public_domain`: verdadeiro só se o autor morreu há mais de 70 anos (Lei 9.610/98, art. 41). Traduções recentes podem ter direitos próprios: na dúvida, `false`.
+
+## 2. Pesquise antes de escrever
+- Use **pelo menos 2 fontes confiáveis** (página da editora, Wikipédia, resenhas de veículos conhecidos, entrevistas do autor).
+- Registre as URLs consultadas em `sources`. Sem fonte, não há rascunho: não preencha nada de memória.
+- O que você não conseguir confirmar vai para `uncertainties` (ex.: "não confirmei o número de capítulos").
+
+## 3. Ideias-chave (`key_ideas`, 5 a 8)
+- Cada uma em 1 frase de até 40 palavras, **com suas palavras**. Não transcreva trechos do livro nem de resenhas.
+- Prefira ideias aplicáveis no dia a dia; inclua um exemplo ou conceito do próprio livro quando estiver bem documentado.
+
+## 4. Análise do canal (`critical_take`, 2 a 4 frases)
+Este campo substitui a "opinião pessoal" quando o usuário não leu o livro. Regras:
+- Escreva como **análise do canal** ("o ponto forte é…", "a crítica mais comum é…", "vale mais para quem…").
+- Inclua **pelo menos uma crítica, limitação ou ressalva real**, de preferência apoiada em críticas publicadas.
+- Diga para quem o livro é e para quem não é.
+- **Proibido** inventar experiência pessoal ("quando li…", "mudou minha vida", "eu apliquei…"). O canal não pode fingir uma leitura que não aconteceu.
+
+## Formato de saída
+JSON no schema `BookResearch` abaixo, sem markdown ao redor.

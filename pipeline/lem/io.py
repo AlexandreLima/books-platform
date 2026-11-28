@@ -23,7 +23,7 @@ def script_path(slug: str) -> Path:
 def load_book(slug: str) -> Book:
     p = book_path(slug)
     if not p.exists():
-        raise FileNotFoundError(f'{p} não existe. Rode: lem new "<título>" --author "<autor>"')
+        raise FileNotFoundError(f'{p} não existe. Rode: lem new "<nome do livro>"')
     return Book(**yaml.safe_load(p.read_text(encoding="utf-8")))
 
 

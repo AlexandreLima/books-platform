@@ -26,16 +26,88 @@ def count_words(text: str) -> int:
 # --------------------------------------------------------------------------- livro
 
 
+ContentOrigin = Literal["human", "ai_draft"]
+
+
 class Book(BaseModel):
     slug: str
     title: str
-    author: str
+    author: str = ""
     year: int | None = None
     category: str = "desenvolvimento pessoal"
-    notes: str = Field("", description="Suas notas e destaques de leitura (entrada humana obrigatória).")
-    personal_take: str = Field("", description="Sua opinião: o que gostou, críticas, para quem é.")
+    notes: str = Field("", description="Notas e ideias-chave do livro (do usuário ou rascunho pesquisado por IA).")
+    personal_take: str = Field(
+        "",
+        description="Opinião do canal: o que vale, críticas, para quem é. Em ai_draft é uma análise crítica "
+        "rascunhada por IA e revisada pelo usuário, nunca uma experiência pessoal inventada.",
+    )
     affiliate_link: str | None = Field(None, description="Link amzn.to do Amazon Associados.")
     public_domain: bool = False
+    content_origin: ContentOrigin = Field(
+        "human",
+        description="'human': notas/opinião escritas pelo usuário. 'ai_draft': geradas por IA a partir do nome "
+        "do livro (exigem fontes e revisão humana na aprovação).",
+    )
+    sources: list[str] = Field(default_factory=list, description="URLs consultadas na pesquisa (ai_draft).")
+    uncertainties: list[str] = Field(
+        default_factory=list, description="Pontos que a pesquisa não confirmou; o roteiro deve evitá-los."
+    )
+
+    def missing_for_script(self) -> list[str]:
+        """O que falta no book.yaml para gerar o roteiro (lista vazia = pronto)."""
+        missing: list[str] = []
+        if not self.author.strip():
+            missing.append("author")
+        if not self.notes.strip():
+            missing.append("notes")
+        if not self.personal_take.strip():
+            missing.append("personal_take")
+        if self.content_origin == "ai_draft" and not self.sources:
+            missing.append("sources (rascunho de IA precisa de pelo menos 1 fonte consultada)")
+        return missing
+
+
+class BookResearch(BaseModel):
+    """Saída estruturada da pesquisa automática a partir do nome do livro (`lem research`)."""
+
+    title: str = Field(description="Título como publicado no Brasil (ou o original, se não houver edição pt-BR).")
+    author: str
+    year: int | None = Field(None, description="Ano da primeira publicação original.")
+    category: str
+    public_domain: bool = False
+    key_ideas: list[str] = Field(
+        min_length=3, max_length=10, description="Ideias centrais, parafraseadas (nunca transcritas)."
+    )
+    critical_take: str = Field(
+        description="Análise do canal em 2 a 4 frases: o que vale, uma crítica ou limitação real, para quem é. "
+        "Sem fingir leitura ou experiência pessoal."
+    )
+    sources: list[str] = Field(min_length=1)
+    uncertainties: list[str] = Field(default_factory=list)
+
+    @field_validator("key_ideas")
+    @classmethod
+    def _no_long_quotes(cls, v: list[str]) -> list[str]:
+        for idea in v:
+            if count_words(idea) > 40:
+                raise ValueError("cada ideia-chave deve ter no máximo 40 palavras (parafraseie)")
+        return v
+
+    def apply_to(self, book: Book) -> Book:
+        return book.model_copy(
+            update={
+                "title": self.title or book.title,
+                "author": self.author,
+                "year": self.year,
+                "category": self.category,
+                "public_domain": self.public_domain,
+                "notes": "\n".join(f"- {i}" for i in self.key_ideas) + "\n",
+                "personal_take": self.critical_take.strip() + "\n",
+                "sources": self.sources,
+                "uncertainties": self.uncertainties,
+                "content_origin": "ai_draft",
+            }
+        )
 
 
 # --------------------------------------------------------------------------- roteiro
