@@ -6,7 +6,6 @@ from ..io import require_approved
 
 MILESTONES = {
     "visuals": "M3/M8 — ícones, ilustrações ou imagens geradas",
-    "shorts": "M6 — timelines verticais + render dos Shorts",
     "thumbnails": "M6 — 3 variações de thumbnail (renderStill)",
     "metadata": "M6 — títulos, descrição com capítulos, tags, comentário fixado",
     "publish": "M7 — upload privado via YouTube Data API",

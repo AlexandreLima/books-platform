@@ -61,21 +61,37 @@ def remotion_command(timeline_file: Path, output: Path, composition: str = "Main
     return cmd
 
 
-def run(slug: str, *, renderer_dir: Path = RENDERER_DIR, runner=subprocess.run) -> Path:
-    require_approved(slug)
-    tl_file = timeline_path(slug)
-    if not tl_file.exists():
-        raise FileNotFoundError(f"{tl_file} não existe. Rode antes: lem timeline {slug}")
-    timeline = Timeline.model_validate_json(tl_file.read_text(encoding="utf-8"))
+def check_renderer(renderer_dir: Path = RENDERER_DIR) -> None:
     if not (renderer_dir / "node_modules").exists():
         raise RuntimeError(f"Dependências do renderer não instaladas. Rode: cd {renderer_dir} && npm install")
     if shutil.which("npx") is None:
         raise RuntimeError("npx não encontrado. Instale o Node.js 20+ (https://nodejs.org).")
 
+
+def render_timeline(
+    slug: str,
+    tl_file: Path,
+    out: Path,
+    composition: str,
+    *,
+    renderer_dir: Path = RENDERER_DIR,
+    runner=subprocess.run,
+) -> Path:
+    """Renderiza um timeline.json (vídeo principal ou Short) com a composição indicada."""
+    timeline = Timeline.model_validate_json(tl_file.read_text(encoding="utf-8"))
+    check_renderer(renderer_dir)
     stage_assets(slug, timeline, renderer_dir)
-    out = project_dir(slug) / "out" / "video.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
-    result = runner(remotion_command(tl_file.resolve(), out.resolve()), cwd=renderer_dir)
+    result = runner(remotion_command(tl_file.resolve(), out.resolve(), composition), cwd=renderer_dir)
     if result.returncode != 0:
         raise RuntimeError(f"O Remotion falhou (código {result.returncode}). Veja a saída acima.")
     return out
+
+
+def run(slug: str, *, renderer_dir: Path = RENDERER_DIR, runner=subprocess.run) -> Path:
+    require_approved(slug)
+    tl_file = timeline_path(slug)
+    if not tl_file.exists():
+        raise FileNotFoundError(f"{tl_file} não existe. Rode antes: lem timeline {slug}")
+    out = project_dir(slug) / "out" / "video.mp4"
+    return render_timeline(slug, tl_file, out, "MainVideo", renderer_dir=renderer_dir, runner=runner)

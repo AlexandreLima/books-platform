@@ -100,62 +100,79 @@ def to_frames(seconds: float, fps: int) -> int:
     return int(round(seconds * fps))
 
 
+@dataclass
+class SceneAudio:
+    """Áudio pronto de uma cena: arquivo (em audio/), duração em segundos e palavras alinhadas."""
+
+    name: str
+    duration_s: float
+    words: list[Word]
+
+
+def scene_audio(slug: str, scene: Scene, audio_name: str | None = None) -> SceneAudio:
+    """Carrega WAV + palavras de uma cena. No quiz, grava <id>.quiz.wav com a pausa de interação."""
+    audio_dir = project_dir(slug) / "audio"
+    name = audio_name or scene.id
+    wav = audio_dir / f"{name}.wav"
+    if not wav.exists():
+        raise FileNotFoundError(f"Falta {wav}. Rode: lem tts {slug}")
+    words = load_words(slug, name)
+    duration = wav_duration(wav)
+    split = quiz_split(scene, words) if scene.type == SceneType.QUIZ else None
+    if split is None:
+        return SceneAudio(wav.name, duration, words)
+    padded = f"{name}.quiz.wav"
+    insert_pause(wav, audio_dir / padded, split, QUIZ_PAUSE_S)
+    shifted = [Word(w.text, w.start + QUIZ_PAUSE_S, w.end + QUIZ_PAUSE_S) if w.start >= split else w for w in words]
+    return SceneAudio(padded, duration + QUIZ_PAUSE_S, shifted)
+
+
+def place(
+    slug: str, scene: Scene, audio: SceneAudio, cursor: int, fps: int, tail_s: float, *, variants: int = 2
+) -> TimelineScene:
+    """Posiciona a cena a partir do frame `cursor` (duração = áudio + respiro `tail_s`)."""
+    n_frames = max(1, math.ceil((audio.duration_s + tail_s) * fps))
+    return TimelineScene(
+        id=scene.id,
+        type=scene.type,
+        start_frame=cursor,
+        duration_frames=n_frames,
+        audio_src=f"projects/{slug}/audio/{audio.name}",  # dentro de renderer/public (o render copia)
+        on_screen_text=scene.on_screen_text,
+        emphasis_words=scene.emphasis_words,
+        visual=scene.visual,
+        layout_variant=seed(slug, scene.id) % variants,
+        quiz=scene.quiz,
+        checklist=scene.checklist,
+        words=[
+            TimelineWord(
+                text=w.text,
+                start_frame=cursor + to_frames(w.start, fps),
+                end_frame=cursor + max(to_frames(w.end, fps), to_frames(w.start, fps) + 1),
+            )
+            for w in audio.words
+        ],
+    )
+
+
+def music_src(slug: str, cfg: dict[str, Any]) -> str | None:
+    music = pick_music(slug, ROOT / cfg.get("music", {}).get("library", "assets/music"))
+    return f"projects/{slug}/music/{music.name}" if music else None
+
+
 def build(slug: str, script: Script, cfg: dict[str, Any]) -> Timeline:
     fps = int(cfg.get("video", {}).get("fps", 30))
     main = cfg.get("video", {}).get("main", {})
-    audio_dir = project_dir(slug) / "audio"
-    rel_audio = f"projects/{slug}/audio"  # caminho dentro de renderer/public (o render copia os arquivos)
-
-    music_cfg = cfg.get("music", {})
-    music = pick_music(slug, ROOT / music_cfg.get("library", "assets/music"))
 
     scenes: list[TimelineScene] = []
     placed: list[tuple[Scene, int]] = []
     cursor = 0
     for i, scene in enumerate(script.scenes):
-        wav = audio_dir / f"{scene.id}.wav"
-        if not wav.exists():
-            raise FileNotFoundError(f"Falta {wav}. Rode: lem tts {slug}")
-        words = load_words(slug, scene.id)
-        audio_name = wav.name
-        duration = wav_duration(wav)
-
-        split = quiz_split(scene, words) if scene.type == SceneType.QUIZ else None
-        if split is not None:
-            audio_name = f"{scene.id}.quiz.wav"
-            insert_pause(wav, audio_dir / audio_name, split, QUIZ_PAUSE_S)
-            duration += QUIZ_PAUSE_S
-            words = [
-                Word(w.text, w.start + QUIZ_PAUSE_S, w.end + QUIZ_PAUSE_S) if w.start >= split else w for w in words
-            ]
-
         tail = END_PADDING_S if i == len(script.scenes) - 1 else SCENE_PADDING_S
-        n_frames = max(1, math.ceil((duration + tail) * fps))
-        scenes.append(
-            TimelineScene(
-                id=scene.id,
-                type=scene.type,
-                start_frame=cursor,
-                duration_frames=n_frames,
-                audio_src=f"{rel_audio}/{audio_name}",
-                on_screen_text=scene.on_screen_text,
-                emphasis_words=scene.emphasis_words,
-                visual=scene.visual,
-                layout_variant=seed(slug, scene.id) % 2,
-                quiz=scene.quiz,
-                checklist=scene.checklist,
-                words=[
-                    TimelineWord(
-                        text=w.text,
-                        start_frame=cursor + to_frames(w.start, fps),
-                        end_frame=cursor + max(to_frames(w.end, fps), to_frames(w.start, fps) + 1),
-                    )
-                    for w in words
-                ],
-            )
-        )
+        ts = place(slug, scene, scene_audio(slug, scene), cursor, fps, tail)
+        scenes.append(ts)
         placed.append((scene, cursor))
-        cursor += n_frames
+        cursor += ts.duration_frames
 
     return Timeline(
         format="main",
@@ -165,8 +182,8 @@ def build(slug: str, script: Script, cfg: dict[str, Any]) -> Timeline:
         duration_frames=cursor,
         title=script.book.title,
         theme=load_theme(script.theme_id),
-        music_src=f"projects/{slug}/music/{music.name}" if music else None,
-        ducking_db=float(music_cfg.get("ducking_db", -20)),
+        music_src=music_src(slug, cfg),
+        ducking_db=float(cfg.get("music", {}).get("ducking_db", -20)),
         chapters=chapters_for(placed),
         scenes=scenes,
     )
