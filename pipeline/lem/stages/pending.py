@@ -6,7 +6,6 @@ from ..io import require_approved
 
 MILESTONES = {
     "visuals": "M3/M8 — ícones, ilustrações ou imagens geradas",
-    "publish": "M7 — upload privado via YouTube Data API",
 }
 
 
