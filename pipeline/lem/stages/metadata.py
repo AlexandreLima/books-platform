@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import json
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -88,6 +89,22 @@ def render_prompt(script: Script, chapters: list[str]) -> str:
     return f"{body}\n## JSON Schema de `MetadataDraft`\n```json\n{schema}\n```\n"
 
 
+def _fold(text: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).casefold()
+
+
+def book_first(title: str, book_title: str, *, limit: int = 100) -> str:
+    """Garante que o título abre com o nome do livro (o termo que as pessoas buscam).
+
+    Se o gerador esqueceu, vira "<Livro>: <título>"; se já começa pelo livro (sem diferenciar acento ou
+    caixa), fica como está.
+    """
+    title, book_title = title.strip(), book_title.strip()
+    if not book_title or _fold(title).startswith(_fold(book_title)):
+        return title[:limit]
+    return f"{book_title}: {title}"[:limit]
+
+
 def channel_url(handle: str) -> str:
     return f"https://www.youtube.com/{handle if handle.startswith('@') else '@' + handle}"
 
@@ -118,7 +135,7 @@ def compose(
     shorts = []
     for spec in script.shorts:
         d = by_id.get(spec.id)
-        title = d.title if d else spec.title
+        title = book_first(d.title if d else spec.title, script.book.title)
         if "#shorts" not in title.lower():
             title = f"{title} #shorts"[:100]
         full = f"▶ Resumo completo no canal: {channel_url(channel)}" if channel else "▶ Resumo completo no canal."
@@ -131,7 +148,7 @@ def compose(
 
     return {
         "main": {
-            "titles": main.titles,
+            "titles": [book_first(t, script.book.title) for t in main.titles],
             "selected_title": 0,
             "description": "\n\n".join(blocks) + "\n",
             "tags": main.tags,

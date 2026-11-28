@@ -54,8 +54,8 @@ def timed_project(narrated_project):
 def test_draft_validation_rules():
     MetadataDraft.model_validate(DRAFT)
     bad = json.loads(json.dumps(DRAFT))
-    bad["main"]["titles"][0] = "x" * 61
-    with pytest.raises(ValidationError, match="60 caracteres"):
+    bad["main"]["titles"][0] = "x" * 71
+    with pytest.raises(ValidationError, match="70 caracteres"):
         MetadataDraft.model_validate(bad)
     assert MetadataDraft.model_validate(DRAFT).main.hashtags == ["#ArteDaGuerra", "#livros"]
 
@@ -80,6 +80,8 @@ def test_manual_mode_composes_from_draft(timed_project):
     assert data["main"]["selected_title"] == 0
     assert [s["id"] for s in data["shorts"]] == ["short1", "short2"]
     assert data["shorts"][1]["title"].endswith("#shorts")  # sem rascunho: usa o título do roteiro
+    assert all(t.startswith("A Arte da Guerra") for t in data["main"]["titles"])
+    assert all(s["title"].startswith("A Arte da Guerra") for s in data["shorts"])
 
 
 def test_affiliate_link_comes_with_notice(timed_project):
@@ -169,3 +171,12 @@ def test_channel_link_in_descriptions():
     )
     assert "https://www.youtube.com/@falandosobrelivros?sub_confirmation=1" in meta["main"]["description"]
     assert all("youtube.com/@falandosobrelivros" in s["description"] for s in meta["shorts"])
+
+
+def test_titles_always_open_with_the_book_name():
+    from lem.stages.metadata import book_first
+
+    assert book_first("Como vencer sem lutar?", "A Arte da Guerra") == "A Arte da Guerra: Como vencer sem lutar?"
+    assert book_first("a arte da guerra em 4 minutos", "A Arte da Guerra") == "a arte da guerra em 4 minutos"
+    assert book_first("Meditacoes: calma", "Meditações") == "Meditacoes: calma"  # acento não importa
+    assert book_first("Seja como a água #shorts", "A Arte da Guerra").startswith("A Arte da Guerra: Seja")
