@@ -52,6 +52,7 @@ whisper:
   aligner: auto           # auto (whisper se instalado, senão proporcional) | whisper | proportional
 
 youtube:
+  channel_handle: "@falandosobrelivros"   # https://www.youtube.com/@falandosobrelivros (link de inscrição na descrição)
   privacy_status: private # o pipeline NUNCA publica como public
   category_id: "27"       # Educação
   default_language: pt-BR

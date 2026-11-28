@@ -1,5 +1,7 @@
 # Vídeo diário automático (`lem daily`)
 
+Canal: [@falandosobrelivros](https://www.youtube.com/@falandosobrelivros) (`youtube.channel_handle` no `config.yaml`).
+
 Um vídeo de livro por dia, sem portão manual: o backlog fica num GitHub Project, a revisão de conformidade
 substitui o checklist humano e o upload sai **privado com publicação agendada** (janela de veto).
 

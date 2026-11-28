@@ -88,6 +88,10 @@ def render_prompt(script: Script, chapters: list[str]) -> str:
     return f"{body}\n## JSON Schema de `MetadataDraft`\n```json\n{schema}\n```\n"
 
 
+def channel_url(handle: str) -> str:
+    return f"https://www.youtube.com/{handle if handle.startswith('@') else '@' + handle}"
+
+
 def compose(
     script: Script,
     draft: MetadataDraft,
@@ -95,6 +99,7 @@ def compose(
     affiliate_link: str | None,
     chapters: str | None,
     music: str | None,
+    channel: str | None = None,
 ) -> dict[str, Any]:
     main = draft.main
     blocks = [main.intro.strip()]
@@ -104,6 +109,8 @@ def compose(
         blocks.append(f"⏱️ Capítulos\n{chapters.strip()}")
     blocks.append(main.summary.strip())
     blocks.append("\n".join(x for x in [AI_NOTICE, f"🎵 {music}" if music else ""] if x))
+    if channel:
+        blocks.append(f"🔔 Um livro por dia em poucos minutos: {channel_url(channel)}?sub_confirmation=1")
     if main.hashtags:
         blocks.append(" ".join(main.hashtags))
 
@@ -114,7 +121,8 @@ def compose(
         title = d.title if d else spec.title
         if "#shorts" not in title.lower():
             title = f"{title} #shorts"[:100]
-        lines = [d.description.strip() if d else "", "▶ Resumo completo no canal.", AI_NOTICE]
+        full = f"▶ Resumo completo no canal: {channel_url(channel)}" if channel else "▶ Resumo completo no canal."
+        lines = [d.description.strip() if d else "", full, AI_NOTICE]
         if music:
             lines.append(f"🎵 {music}")
         shorts.append(
@@ -172,7 +180,10 @@ def run(slug: str, *, cfg: dict[str, Any] | None = None, llm=None) -> MetadataRe
 
     affiliate = script.affiliate_link or _book_affiliate(slug)
     library = ROOT / cfg.get("music", {}).get("library", "assets/music")
-    metadata = compose(script, draft, affiliate_link=affiliate, chapters=chapters, music=music_credit(tl, library))
+    channel = cfg.get("youtube", {}).get("channel_handle")
+    metadata = compose(
+        script, draft, affiliate_link=affiliate, chapters=chapters, music=music_credit(tl, library), channel=channel
+    )
     path = out / "metadata.json"
     write_json(path, metadata)
     return MetadataReport(path, warnings=tuple(warnings))
