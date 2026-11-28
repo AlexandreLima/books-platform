@@ -36,3 +36,4 @@ Thumbs.db
 # vídeo diário
 logs/
 .lem-daily.lock
+.cache/

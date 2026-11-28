@@ -5,7 +5,7 @@ substitui o checklist humano e o upload sai **privado com publicação agendada*
 
 ## Como funciona
 ```
-06:00 (Brasília)  timer do systemd na VPS → scripts/lem-daily.sh → uv run lem daily
+06:00 (Brasília)  GitHub Actions (.github/workflows/video-diario.yml) → uv run lem daily
   1. GitHub Project: pega o item "Em produção" (retomada) ou o 1º do "Backlog" → "Em produção"
   2. lem research   Claude + busca na web → book.yaml (ai_draft, fontes reais)
   3. lem script     Claude Sonnet 5.5 → script.json
@@ -16,7 +16,10 @@ substitui o checklist humano e o upload sai **privado com publicação agendada*
   7. lem publish    privado + publishAt = amanhã 12:00 → item "Agendado" com os links
 ```
 Qualquer falha marca o item como **Bloqueado** e escreve o motivo no corpo do item. Rodar de novo retoma
-de onde parou (as etapas têm cache). Logs em `logs/daily-AAAA-MM-DD.log` e no `journalctl -u lem-daily`.
+de onde parou. O log fica na execução do Actions (aba **Actions → Vídeo diário**); um livro bloqueado faz a
+execução falhar, e o GitHub te avisa por e-mail. Ao final, o workflow grava `book.yaml`, `script.json`,
+`cost.json` e os relatórios de volta na `main` (commit `[skip ci]`), para a checagem de repetição e a retomada,
+e guarda o MP4 e as thumbnails como artefato por 7 dias.
 
 **Janela de veto:** o vídeo fica privado até o horário agendado. Para vetar, abra o YouTube Studio e troque
 a visibilidade de "Programado" para "Privado" (ou exclua). Horário e atraso: `automation` no `config.yaml`.
@@ -47,26 +50,34 @@ Relatórios em `projects/<slug>/out/compliance-script.json` e `compliance-final.
    Backlog é a ordem de produção. Também dá para adicionar pelo terminal: `uv run lem backlog add "Livro 1" "Livro 2"`.
 6. Confira: `uv run lem backlog check` e `uv run lem daily --dry-run`.
 
-### 2. Chaves no `.env` (na VPS e no Mac; nunca no git)
-`ANTHROPIC_API_KEY`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION=eastus`, `GH_PROJECT_TOKEN`,
-`YT_CLIENT_SECRET_FILE`, `YT_TOKEN_FILE`.
+### 2. Secrets do repositório (GitHub → Settings → Secrets and variables → Actions)
+| Secret | Valor |
+|---|---|
+| `ANTHROPIC_API_KEY` | chave da Anthropic |
+| `AZURE_SPEECH_KEY` | chave do recurso Speech |
+| `AZURE_SPEECH_REGION` | `eastus` |
+| `GH_PROJECT_TOKEN` | token clássico com escopo `project` (o token padrão do Actions não acessa Projects de usuário) |
+| `YT_CLIENT_SECRET_JSON` | conteúdo inteiro do `client_secret.json` do Google Cloud |
+| `YT_TOKEN_JSON` | conteúdo inteiro do `.secrets/youtube_token.json` gerado pelo `lem youtube-login` |
+
+No Mac, as mesmas chaves vão no `.env` (nunca no git) para rodar `scripts/lem-daily.sh` localmente.
 
 ### 3. YouTube (OAuth) — exige ação sua
 1. Siga a Fase 4 do `docs/04-guia-passo-a-passo.md` (projeto no Google Cloud, cliente OAuth "App para computador").
 2. **Publique a tela de consentimento** (status "Em produção"); em "Teste" o login expira a cada 7 dias e o job diário para.
 3. Faça o login **no Mac** (precisa de navegador): `cd pipeline && uv sync --extra youtube && uv run lem youtube-login`.
-   Depois copie `.secrets/youtube_token.json` para a mesma pasta na VPS.
+   Depois cole o conteúdo de `.secrets/youtube_token.json` no secret `YT_TOKEN_JSON`.
 4. ⚠️ **Auditoria da API:** projetos do Google Cloud não auditados têm os uploads travados como privados, e o
    agendamento não chega a publicar. Peça a auditoria no formulário *YouTube API Services – Audit and Quota Extension*.
    Até sair, o pipeline continua subindo e agendando; se o vídeo ficar travado, publique pelo Studio.
 
-### 4. VPS (Hostinger)
-```
-cd /root/projetos/books-platform && git pull
-scripts/setup-vps.sh          # instala uv, Node 22, libs do Chromium e ativa o timer das 06:00
-systemctl start lem-daily     # teste imediato
-journalctl -u lem-daily -f
-```
+### 4. Ligar o agendamento
+O workflow já roda todo dia às 06:00 (Brasília). Para testar agora: **Actions → Vídeo diário → Run workflow**
+(dá para informar um livro específico). Para pausar: **Actions → Vídeo diário → ⋯ → Disable workflow**.
+
+**Minutos do Actions:** cada execução leva ~15–25 min (instalação com cache ~3 min, pesquisa/roteiro/revisões
+~4 min, narração ~1 min, legendas ~3 min, render do vídeo e dos 3 Shorts ~8–12 min, upload ~2 min), ou seja,
+~450–750 min/mês dos seus 3.000. O `timeout` é de 60 min por execução.
 
 ## Custo por vídeo (estimado)
 Pesquisa + roteiro + revisões + metadados no Claude: ≈ US$ 0,15–0,30 · Azure Speech: ≈ US$ 0,06 ·
