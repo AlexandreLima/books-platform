@@ -29,7 +29,7 @@ Depois, no Claude Code: `/implementar-milestone` para continuar o desenvolviment
 |---|---|
 | M0 Setup (monorepo, CLI, CI, renderer base) | ✅ pronto |
 | M1 Roteiro (schema + validação + modo manual + aprovação) | ✅ modo manual pronto · ⏳ provider Claude API |
-| M2 Áudio (TTS + Whisper) | 🟡 `lem tts` pronto com OpenAI e Azure · ⏳ Kokoro/ElevenLabs e alinhamento Whisper |
+| M2 Áudio (TTS + Whisper) | 🟡 `lem tts` pronto com Kokoro (grátis), OpenAI e Azure · ⏳ ElevenLabs e alinhamento Whisper |
 | M3 Render do vídeo principal | 🟡 composições prontas; falta gerar o timeline a partir do pipeline |
 | M4 Interatividade (quiz, checklist, capítulos) | 🟡 componentes prontos; faltam capítulos e SFX |
 | M5 Variação visual (temas, variantes) | 🟡 3 temas; faltam fontes e variantes |

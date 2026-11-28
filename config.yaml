@@ -5,7 +5,8 @@ mode: free                # free | low_cost | premium
 presets:
   free:
     llm:   { provider: manual }                    # Claude Code escreve o script.json (skill /gerar-roteiro)
-    tts:   { provider: kokoro, voice: pm_alex }    # pf_dora (F) | pm_alex (M) | pm_santa (M)
+    tts:   { provider: kokoro, voice: pm_alex }    # local e grátis: pf_dora (F) | pm_alex (M) | pm_santa (M)
+                                                   # opcionais: sentence_pause_ms: 150 | device: cpu | mps
     image: { provider: none }                      # motion graphics + ícones
   low_cost:
     llm:   { provider: claude, model: claude-sonnet-5-5, aux_model: claude-haiku-5-5 }

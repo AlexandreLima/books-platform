@@ -13,3 +13,4 @@ Fontes recomendadas: Google Fonts (OFL). Ícones: Iconify / Lucide (MIT) / Table
 |---|---|---|
 | OpenAI TTS (`gpt-4o-mini-tts`, `tts-1`, `tts-1-hd`) | Permitido (o áudio gerado pertence a quem gera) | As políticas da OpenAI exigem informar ao público que a voz é gerada por IA: mantenha `youtube.synthetic_media: true` e "Narração gerada por IA" na descrição. Modelos desligados em 2027-01-06. |
 | Azure AI Speech (vozes neurais pt-BR) | Permitido (termos dos Serviços Online da Microsoft) | Vozes prontas como `pt-BR-AntonioNeural` podem ser usadas comercialmente; mantenha a divulgação de voz sintética. Não use voz neural personalizada sem a aprovação da Microsoft. |
+| Kokoro-82M (`hexgrad/Kokoro-82M`, vozes `pm_alex`, `pm_santa`, `pf_dora`) | Permitido (Apache 2.0) | Roda local, sem custo. Fonética via espeak-ng (GPL-3.0, usado como programa/biblioteca à parte; não altera a licença do áudio gerado). Mantenha a divulgação de voz sintética. |
