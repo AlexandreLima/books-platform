@@ -138,6 +138,7 @@ class PublishReport:
     plan: list[Upload]
     uploaded: dict[str, str] = field(default_factory=dict)  # key -> video id
     skipped: list[str] = field(default_factory=list)
+    warnings: dict[str, list[str]] = field(default_factory=dict)  # key -> avisos (thumbnail/legenda)
     total_usd: float = 0.0
 
     @staticmethod
@@ -298,29 +299,51 @@ def resumable_upload(request: Any, *, sleep: Callable[[float], None] = time.slee
     return response
 
 
-def upload_one(youtube: Any, item: Upload, ledger: QuotaLedger, *, media=media_file, sleep=time.sleep) -> str:
+def upload_video(youtube: Any, item: Upload, ledger: QuotaLedger, *, media=media_file, sleep=time.sleep) -> str:
     request = youtube.videos().insert(
         part="snippet,status", body=item.body, media_body=media(item.video, "video/mp4", resumable=True)
     )
     response = resumable_upload(request, sleep=sleep)
     ledger.add(inserts=1)
-    video_id = response["id"]
+    return response["id"]
+
+
+def _reason(error: Exception) -> str:
+    code = _status_code(error)
+    return f"HTTP {code}: {error}" if code else str(error)
+
+
+def attach_extras(
+    youtube: Any, video_id: str, item: Upload, ledger: QuotaLedger, *, media=media_file, sleep=time.sleep
+) -> list[str]:
+    """Thumbnail e legenda. Uma falha aqui vira aviso: o vídeo já subiu e não pode ser reenviado.
+
+    Ex.: canal sem verificação por telefone recebe 403 em thumbnails.set.
+    """
+    warnings: list[str] = []
     if item.thumbnail:
-        with_retry(
-            youtube.thumbnails().set(videoId=video_id, media_body=media(item.thumbnail, "image/png")).execute,
-            sleep=sleep,
-        )
-        ledger.add(units=UNITS["thumbnails.set"])
+        try:
+            with_retry(
+                youtube.thumbnails().set(videoId=video_id, media_body=media(item.thumbnail, "image/png")).execute,
+                sleep=sleep,
+            )
+            ledger.add(units=UNITS["thumbnails.set"])
+        except Exception as e:  # noqa: BLE001 - o tipo vem da lib do Google
+            hint = " Verifique o canal em https://www.youtube.com/verify." if _status_code(e) == 403 else ""
+            warnings.append(f"thumbnail não enviada ({_reason(e)}).{hint} Coloque-a no YouTube Studio.")
     if item.srt:
         body = {"snippet": {"videoId": video_id, "language": "pt-BR", "name": "Português", "isDraft": False}}
-        with_retry(
-            youtube.captions()
-            .insert(part="snippet", body=body, media_body=media(item.srt, "application/octet-stream"))
-            .execute,
-            sleep=sleep,
-        )
-        ledger.add(units=UNITS["captions.insert"])
-    return video_id
+        try:
+            with_retry(
+                youtube.captions()
+                .insert(part="snippet", body=body, media_body=media(item.srt, "application/octet-stream"))
+                .execute,
+                sleep=sleep,
+            )
+            ledger.add(units=UNITS["captions.insert"])
+        except Exception as e:  # noqa: BLE001
+            warnings.append(f"legenda não enviada ({_reason(e)}). Suba {item.srt.name} no YouTube Studio.")
+    return warnings
 
 
 def run(
@@ -358,12 +381,16 @@ def run(
 
     youtube = youtube or youtube_service()
     for item in todo:
-        video_id = upload_one(youtube, item, ledger, media=media, sleep=sleep)
+        video_id = upload_video(youtube, item, ledger, media=media, sleep=sleep)
         published[item.key] = {"video_id": video_id, "url": report.url(video_id), "privacy": PRIVACY}
         if publish_at:
             published[item.key]["publish_at"] = publish_at
-        write_json(pub_path, published)  # grava a cada vídeo: uma falha no meio não reenvia o que já subiu
+        write_json(pub_path, published)  # grava logo após o upload: nada que falhe depois reenvia o vídeo
         report.uploaded[item.key] = video_id
+        if warnings := attach_extras(youtube, video_id, item, ledger, media=media, sleep=sleep):
+            published[item.key]["warnings"] = warnings
+            write_json(pub_path, published)
+            report.warnings[item.key] = warnings
     cost.record(slug, "publish", "youtube", 0.0, videos=len(report.uploaded))
     report.total_usd = _total_usd(cost_path)
     return report

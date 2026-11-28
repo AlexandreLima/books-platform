@@ -1,0 +1,12 @@
+{
+  "main": {
+    "video_id": "C4ybXbSEJz8",
+    "url": "https://youtu.be/C4ybXbSEJz8",
+    "privacy": "private",
+    "publish_at": "2026-11-29T15:00:00Z",
+    "warnings": [
+      "thumbnail não enviada (HTTP 403: o canal ainda não pode usar thumbnail personalizada). Verifique o canal em https://www.youtube.com/verify. Coloque-a no YouTube Studio.",
+      "legenda não enviada (o upload parou na thumbnail, run 46199623513). Suba captions.srt no YouTube Studio."
+    ]
+  }
+}
