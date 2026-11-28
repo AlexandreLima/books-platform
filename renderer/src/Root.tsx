@@ -42,7 +42,7 @@ export const Root: React.FC = () => (
       id="Thumbnail"
       component={Thumbnail}
       schema={thumbnailSchema}
-      defaultProps={{ title: "Vencer sem lutar", subtitle: "A Arte da Guerra", variant: 0, theme: sampleMain.theme }}
+      defaultProps={{ title: "Vencer sem lutar", subtitle: "A Arte da Guerra", variant: 0, theme: sampleMain.theme, emphasis: "lutar", badge: "Resumo em 4 min" }}
       width={1280}
       height={720}
     />

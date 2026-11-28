@@ -223,6 +223,9 @@ class Script(BaseModel):
     sources: list[str] = Field(default_factory=list)
     personal_take: str
     affiliate_link: str | None = None
+    thumbnail_text: str = Field(
+        "", max_length=40, description="Texto grande da thumbnail (2–5 palavras). Vazio: usa o on_screen_text do hook."
+    )
 
     # ---------------- regras editoriais (SDD §6) ----------------
     @model_validator(mode="after")
