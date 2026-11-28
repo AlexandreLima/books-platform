@@ -1,0 +1,3 @@
+# Crédito exibido na descrição do YouTube para cada faixa de assets/music/.
+# Formato: <arquivo>: "Música: <título> — <autor> (<licença/origem>)"
+# `lem metadata` recusa montar a descrição se a faixa escolhida não estiver aqui.

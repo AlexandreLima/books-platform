@@ -13,7 +13,13 @@ argument-hint: "<slug>"
 - [ ] O usuário escolheu o título (das 3 opções) e a thumbnail
 
 ## Upload
-`cd pipeline && uv run lem publish <slug>`: envia como **private**, com legenda .srt e conteúdo sintético marcado. **Nunca** mude para `public` por código.
+1. `cd pipeline && uv sync --extra youtube` (uma vez).
+2. Confira o plano sem rede: `uv run lem publish <slug> --thumb <1-3> [--shorts] --dry-run`. Ele gera `out/captions.srt` e mostra título, vídeo, thumbnail e legenda de cada item.
+3. **Só com o OK explícito do usuário**, rode sem `--dry-run`. Na primeira vez abre o navegador para o OAuth e grava o token em `YT_TOKEN_FILE`.
+   - Envia como **private** (fixo no código), com `containsSyntheticMedia` conforme `youtube.synthetic_media`, thumbnail escolhida, legenda .srt e o título de `main.selected_title`.
+   - Upload resumable com retry. A cota do dia fica em `.secrets/youtube-quota.json` (100 uploads + 10.000 unidades; thumbnail = 50, legenda = 400) e o comando para antes de estourar.
+   - O que subiu vai para `out/published.json` (com os links); rodar de novo não reenvia.
+**Nunca** mude para `public` por código.
 
 > Projetos de API não verificados pelo Google têm os uploads travados como privados até passar pela auditoria de conformidade. Enquanto isso, o caminho é: upload via API (privado) → revisar → publicar/agendar manualmente no Studio. Se continuar travado, faça o upload direto pelo Studio.
 

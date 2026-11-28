@@ -1,0 +1,176 @@
+"""Etapa 10: metadados do YouTube em out/metadata.json.
+
+1. Parte criativa (`MetadataDraft`: 3 títulos, abertura, resumo, tags, hashtags, comentário fixado,
+   enquete e textos dos Shorts):
+   - llm.provider=claude: modelo auxiliar (claude-haiku-5-5) com structured outputs;
+   - modo manual: grava PROMPT_METADADOS.md e espera out/metadata.draft.json (skill /metadados-youtube).
+2. Montagem determinística da descrição (ordem da skill metadados-youtube): abertura, link de afiliado
+   com aviso, capítulos (só se válidos para o YouTube), resumo, "Narração gerada por IA", créditos da
+   música (assets/music/CREDITS.yaml) e hashtags.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import yaml
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+
+from ..config import PROMPTS_DIR, ROOT, load_config, project_dir
+from ..io import load_book, require_approved, write_json
+from ..models import MetadataDraft, Script, Timeline
+from ..providers.llm import get_llm
+from .timeline import chapters_txt, timeline_path
+
+PROMPT_FILE = "PROMPT_METADADOS.md"
+DRAFT_FILE = "metadata.draft.json"
+AI_NOTICE = "🎙️ Narração gerada por IA."
+AFFILIATE_NOTICE = "(link de afiliado: posso ganhar comissão, sem custo extra para você)"
+MIN_CHAPTERS, MIN_CHAPTER_S = 3, 10
+CREDITS_FILE = "CREDITS.yaml"
+
+
+@dataclass
+class MetadataReport:
+    path: Path
+    waiting_for_draft: bool = False
+    warnings: tuple[str, ...] = ()
+
+
+def out_dir(slug: str) -> Path:
+    return project_dir(slug) / "out"
+
+
+def load_timeline(slug: str) -> Timeline | None:
+    path = timeline_path(slug)
+    return Timeline.model_validate_json(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def chapter_problems(tl: Timeline) -> list[str]:
+    """Regras do YouTube: 1º capítulo em 00:00, ≥ 3 capítulos, cada um com ≥ 10 s."""
+    problems = []
+    if len(tl.chapters) < MIN_CHAPTERS:
+        problems.append(f"só {len(tl.chapters)} capítulos (mínimo {MIN_CHAPTERS})")
+    if tl.chapters and tl.chapters[0][0] != 0:
+        problems.append("o primeiro capítulo não começa em 00:00")
+    bounds = [f for f, _ in tl.chapters] + [tl.duration_frames]
+    short = [t for (f, t), nxt in zip(tl.chapters, bounds[1:], strict=False) if (nxt - f) / tl.fps < MIN_CHAPTER_S]
+    if short:
+        problems.append(f"capítulos com menos de {MIN_CHAPTER_S} s: {short}")
+    return problems
+
+
+def music_credit(tl: Timeline | None, library: Path) -> str | None:
+    """Crédito da faixa usada (assets/music/CREDITS.yaml). Erro se a faixa não tiver crédito registrado."""
+    if tl is None or not tl.music_src:
+        return None
+    name = Path(tl.music_src).name
+    credits_path = library / CREDITS_FILE
+    credits = yaml.safe_load(credits_path.read_text(encoding="utf-8")) or {} if credits_path.exists() else {}
+    credit = credits.get(name)
+    if not credit:
+        raise ValueError(
+            f"A música '{name}' não tem crédito em {credits_path}. Adicione uma linha "
+            f"'{name}: \"Música: <título> — <autor> (<licença/origem>)\"' e registre em assets/LICENSES.md."
+        )
+    return str(credit).strip()
+
+
+def render_prompt(script: Script, chapters: list[str]) -> str:
+    env = Environment(loader=FileSystemLoader(PROMPTS_DIR), undefined=StrictUndefined, autoescape=False)
+    schema = json.dumps(MetadataDraft.model_json_schema(), ensure_ascii=False, indent=1)
+    body = env.get_template("metadados.md.j2").render(script=script, chapters=chapters)
+    return f"{body}\n## JSON Schema de `MetadataDraft`\n```json\n{schema}\n```\n"
+
+
+def compose(
+    script: Script,
+    draft: MetadataDraft,
+    *,
+    affiliate_link: str | None,
+    chapters: str | None,
+    music: str | None,
+) -> dict[str, Any]:
+    main = draft.main
+    blocks = [main.intro.strip()]
+    if affiliate_link:
+        blocks.append(f"📚 Livro: {affiliate_link}\n{AFFILIATE_NOTICE}")
+    if chapters:
+        blocks.append(f"⏱️ Capítulos\n{chapters.strip()}")
+    blocks.append(main.summary.strip())
+    blocks.append("\n".join(x for x in [AI_NOTICE, f"🎵 {music}" if music else ""] if x))
+    if main.hashtags:
+        blocks.append(" ".join(main.hashtags))
+
+    by_id = {s.id: s for s in draft.shorts}
+    shorts = []
+    for spec in script.shorts:
+        d = by_id.get(spec.id)
+        title = d.title if d else spec.title
+        if "#shorts" not in title.lower():
+            title = f"{title} #shorts"[:100]
+        lines = [d.description.strip() if d else "", "▶ Resumo completo no canal.", AI_NOTICE]
+        if music:
+            lines.append(f"🎵 {music}")
+        shorts.append(
+            {"id": spec.id, "title": title, "description": "\n".join(x for x in lines if x), "tags": main.tags}
+        )
+
+    return {
+        "main": {
+            "titles": main.titles,
+            "selected_title": 0,
+            "description": "\n\n".join(blocks) + "\n",
+            "tags": main.tags,
+            "pinned_comment": main.pinned_comment,
+            "community_poll": main.community_poll.model_dump(),
+        },
+        "shorts": shorts,
+    }
+
+
+def _book_affiliate(slug: str) -> str | None:
+    try:
+        return load_book(slug).affiliate_link
+    except FileNotFoundError:
+        return None
+
+
+def run(slug: str, *, cfg: dict[str, Any] | None = None, llm=None) -> MetadataReport:
+    script = require_approved(slug)
+    cfg = cfg or load_config()
+    out = out_dir(slug)
+    out.mkdir(parents=True, exist_ok=True)
+
+    tl = load_timeline(slug)
+    warnings: list[str] = []
+    chapters: str | None = None
+    if tl is None:
+        warnings.append(f"sem timeline.json: descrição sem capítulos (rode lem timeline {slug})")
+    elif problems := chapter_problems(tl):
+        warnings.append("capítulos omitidos da descrição: " + "; ".join(problems))
+    else:
+        chapters = chapters_txt(tl)
+
+    prompt = render_prompt(script, chapters.splitlines() if chapters else [])
+    (project_dir(slug) / PROMPT_FILE).write_text(prompt, encoding="utf-8")
+
+    draft_path = out / DRAFT_FILE
+    llm = llm or get_llm(cfg)
+    draft = llm.generate_metadata(prompt, slug=slug)
+    if draft is None:  # modo manual: o Claude Code grava o rascunho e roda de novo
+        if not draft_path.exists():
+            return MetadataReport(draft_path, waiting_for_draft=True, warnings=tuple(warnings))
+        draft = MetadataDraft.model_validate_json(draft_path.read_text(encoding="utf-8"))
+    else:
+        write_json(draft_path, json.loads(draft.model_dump_json()))
+
+    affiliate = script.affiliate_link or _book_affiliate(slug)
+    library = ROOT / cfg.get("music", {}).get("library", "assets/music")
+    metadata = compose(script, draft, affiliate_link=affiliate, chapters=chapters, music=music_credit(tl, library))
+    path = out / "metadata.json"
+    write_json(path, metadata)
+    return MetadataReport(path, warnings=tuple(warnings))

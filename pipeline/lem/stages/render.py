@@ -52,11 +52,14 @@ def _copy(src: Path, dst: Path) -> Path:
     return dst
 
 
-def remotion_command(timeline_file: Path, output: Path, composition: str = "MainVideo") -> list[str]:
-    cmd = ["npx", "remotion", "render", "src/index.ts", composition, str(output), f"--props={timeline_file}"]
+def remotion_command(
+    props_file: Path, output: Path, composition: str = "MainVideo", *, action: str = "render"
+) -> list[str]:
+    """`npx remotion render|still` com as props de um arquivo JSON."""
+    cmd = ["npx", "remotion", action, "src/index.ts", composition, str(output), f"--props={props_file}"]
     if browser := os.environ.get("LEM_BROWSER_EXECUTABLE"):
         cmd.append(f"--browser-executable={browser}")
-    if concurrency := os.environ.get("LEM_RENDER_CONCURRENCY"):
+    if action == "render" and (concurrency := os.environ.get("LEM_RENDER_CONCURRENCY")):
         cmd.append(f"--concurrency={concurrency}")
     return cmd
 

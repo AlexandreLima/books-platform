@@ -6,28 +6,31 @@ argument-hint: "<slug>"
 
 # Metadados do YouTube
 
-Delegue ao agente **especialista-seo-youtube** com os caminhos de `script.json`, `book.yaml` e, se existir, `out/chapters.txt`.
+O pipeline divide o trabalho em duas partes:
+- **Criativa** (`out/metadata.draft.json`, schema `MetadataDraft` em `pipeline/lem/models.py`): títulos, abertura, resumo, tags, hashtags, comentário fixado, enquete e textos dos Shorts.
+- **Determinística** (`lem metadata`): monta a descrição final na ordem certa, com link de afiliado + aviso, capítulos validados (00:00, ≥ 3, ≥ 10 s cada), "🎙️ Narração gerada por IA." e o crédito da música (`assets/music/CREDITS.yaml`).
 
-## Saída esperada: `projects/<slug>/out/metadata.json`
+## Passos
+1. `cd pipeline && uv run lem metadata <slug>`.
+   - Com `llm.provider: claude`, o Haiku gera o rascunho e o `out/metadata.json` sai pronto. Fim.
+   - No modo grátis, o comando grava `projects/<slug>/PROMPT_METADADOS.md` e pede o rascunho.
+2. Modo grátis: delegue ao agente **especialista-seo-youtube** com `PROMPT_METADADOS.md`. Ele grava `projects/<slug>/out/metadata.draft.json` seguindo o schema e as regras do prompt.
+3. Rode de novo `uv run lem metadata <slug>`: valida o rascunho e grava `out/metadata.json`.
+4. Mostre ao usuário os 3 títulos e peça para ele escolher (campo `main.selected_title`, índice 0–2).
+
+## Saída: `projects/<slug>/out/metadata.json`
 ```json
 {
   "main": {
     "titles": ["...", "...", "..."],
+    "selected_title": 0,
     "description": "texto completo",
     "tags": ["..."],
     "pinned_comment": "...",
     "community_poll": {"question": "...", "options": ["...", "..."]}
   },
-  "shorts": [{"id": "short1", "title": "... #shorts", "description": "..."}]
+  "shorts": [{"id": "short1", "title": "... #shorts", "description": "...", "tags": ["..."]}]
 }
 ```
 
-## Regras da descrição (nesta ordem)
-1. As 2 primeiras linhas trazem a promessa do vídeo + palavra-chave (título do livro e autor).
-2. `📚 Livro: <link amzn.to>` + `(link de afiliado: posso ganhar comissão, sem custo extra para você)`. Omita se `affiliate_link` for nulo.
-3. Capítulos: o primeiro em `00:00`, no mínimo 3 capítulos, cada um com ≥ 10 s (regra do YouTube).
-4. Resumo em 3–5 linhas + a opinião do canal.
-5. `🎙️ Narração gerada por IA.` e os créditos de música (YouTube Audio Library).
-6. 3 hashtags no máximo.
-
-Títulos: ≤ 60 caracteres, com curiosidade + benefício, sem clickbait enganoso. Tags: 10–15, mistura de cauda curta e longa em PT-BR.
+Títulos: ≤ 60 caracteres, curiosidade + benefício, sem clickbait enganoso. Tags: 10–15, cauda curta e longa em PT-BR. Hashtags: no máximo 3.

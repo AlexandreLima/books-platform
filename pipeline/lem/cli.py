@@ -12,11 +12,14 @@ from .io import load_script, require_approved, save_book
 from .models import Book
 from .stages import align as align_stage
 from .stages import approve as approve_stage
+from .stages import metadata as metadata_stage
 from .stages import pending
+from .stages import publish as publish_stage
 from .stages import render as render_stage
 from .stages import research as research_stage
 from .stages import script as script_stage
 from .stages import shorts as shorts_stage
+from .stages import thumbnails as thumbnails_stage
 from .stages import timeline as timeline_stage
 from .stages import tts as tts_stage
 
@@ -181,6 +184,64 @@ def shorts(
         console.print(f"[green]Short pronto:[/] {video}")
 
 
+@app.command()
+def thumbnails(slug: str) -> None:
+    """M6 — 3 variações de thumbnail (1280x720) em out/thumb-1..3.png, com as cores do tema."""
+    report = thumbnails_stage.run(slug)
+    console.print(f"[green]Thumbnails prontas[/] ({report.title!r}):")
+    for image in report.images:
+        console.print(f"  {image}")
+
+
+@app.command()
+def metadata(slug: str) -> None:
+    """M6 — títulos, descrição com capítulos, tags, comentário fixado e enquete em out/metadata.json."""
+    try:
+        report = metadata_stage.run(slug)
+    except ValueError as e:
+        console.print(f"[red]{e}[/]")
+        raise typer.Exit(1) from e
+    for warning in report.warnings:
+        console.print(f"[yellow]Atenção:[/] {warning}")
+    if report.waiting_for_draft:
+        console.print(
+            f"Modo manual: prompt salvo em projects/{slug}/{metadata_stage.PROMPT_FILE}.\n"
+            f"No Claude Code, rode [bold]/metadados-youtube {slug}[/] para gravar {report.path} "
+            f"e depois rode de novo: lem metadata {slug}"
+        )
+        return
+    console.print(f"[green]Metadados prontos:[/] {report.path}")
+
+
+@app.command()
+def publish(
+    slug: str,
+    thumb: int = typer.Option(1, "--thumb", min=1, max=3, help="Thumbnail escolhida (out/thumb-N.png)."),
+    with_shorts: bool = typer.Option(False, "--shorts", help="Envia também os Shorts (out/short-<id>.mp4)."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Só mostra o que seria enviado (sem rede)."),
+    yes: bool = typer.Option(False, "--yes", help="Não pede confirmação antes do upload."),
+) -> None:
+    """M7 — upload SEMPRE privado para o YouTube (título, descrição, tags, thumbnail, legenda, IA marcada)."""
+    plan_report = publish_stage.run(slug, thumbnail=thumb, include_shorts=with_shorts, dry_run=True)
+    for item in plan_report.plan:
+        mark = "[dim](já enviado)[/]" if item.key in plan_report.skipped else ""
+        extras = ", ".join(x for x in ["thumbnail" if item.thumbnail else "", "legenda" if item.srt else ""] if x)
+        console.print(f"• {item.key}: {item.body['snippet']['title']!r} · {item.video.name} · {extras} {mark}")
+    pending_items = [i for i in plan_report.plan if i.key not in plan_report.skipped]
+    if dry_run or not pending_items:
+        console.print("Nada enviado." if dry_run else "Tudo já foi enviado (out/published.json).")
+        return
+    if not yes and not typer.confirm(f"Enviar {len(pending_items)} vídeo(s) como PRIVADO?"):
+        raise typer.Exit(1)
+    report = publish_stage.run(slug, thumbnail=thumb, include_shorts=with_shorts)
+    for key, video_id in report.uploaded.items():
+        console.print(f"[green]{key}[/] enviado (privado): {report.url(video_id)}")
+    console.print(
+        f"Custo total do projeto: US$ {report.total_usd:.3f}. Revise e publique/agende no YouTube Studio "
+        "(veja a skill /publicar-youtube)."
+    )
+
+
 STAGES = {
     "tts": tts,
     "align": align,
@@ -188,6 +249,9 @@ STAGES = {
     "timeline": timeline,
     "render": render,
     "shorts": lambda slug: shorts(slug, only=None, no_render=False),
+    "thumbnails": thumbnails,
+    "metadata": metadata,
+    "publish": publish,
 }
 
 
