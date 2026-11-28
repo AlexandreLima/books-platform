@@ -34,4 +34,4 @@ O pipeline divide o trabalho em duas partes:
 }
 ```
 
-Títulos: ≤ 60 caracteres, curiosidade + benefício, sem clickbait enganoso. Tags: 10–15, cauda curta e longa em PT-BR. Hashtags: no máximo 3.
+Títulos: ≤ 70 caracteres, **sempre começando pelo nome exato do livro** (ex.: "A Arte da Guerra: como vencer sem lutar | Resumo"), depois um gancho curto; sem clickbait enganoso. Shorts: "<Livro>: <gancho> #shorts". O `lem metadata` prefixa o nome do livro se faltar. Tags: 10–15, cauda curta e longa em PT-BR. Hashtags: no máximo 3.

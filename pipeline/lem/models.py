@@ -307,7 +307,7 @@ class ComplianceReview(BaseModel):
 
 # --------------------------------------------------------------------------- metadados do YouTube
 
-TITLE_MAX = 60
+TITLE_MAX = 70  # o nome do livro abre o título; o YouTube corta perto de 70 na busca
 TAGS_MAX_CHARS = 500  # limite do YouTube para a soma das tags
 
 
@@ -320,7 +320,11 @@ class MainMetadataDraft(BaseModel):
     """Parte criativa dos metadados do vídeo principal (LLM ou Claude Code); o pipeline monta a descrição."""
 
     titles: list[str] = Field(
-        min_length=3, max_length=3, description="3 títulos ≤ 60 caracteres: curiosidade, benefício, número/lista."
+        min_length=3,
+        max_length=3,
+        description=(
+            "3 títulos ≤ 70 caracteres, todos começando pelo nome do livro: promessa, autor + benefício, número/lista."
+        ),
     )
     intro: str = Field(
         description="2 linhas de abertura da descrição: promessa do vídeo + título do livro e autor (palavra-chave)."
@@ -355,7 +359,9 @@ class MainMetadataDraft(BaseModel):
 
 class ShortMetadataDraft(BaseModel):
     id: str
-    title: str = Field(max_length=100, description="Título do Short terminando em #shorts.")
+    title: str = Field(
+        max_length=100, description="Título do Short começando pelo nome do livro e terminando em #shorts."
+    )
     description: str = Field(description="1 a 2 linhas que funcionam sozinhas e apontam para o vídeo completo.")
 
 
