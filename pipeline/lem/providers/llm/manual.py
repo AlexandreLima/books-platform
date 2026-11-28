@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ...models import Book, BookResearch, MetadataDraft, Script
+from ...models import Book, BookResearch, ComplianceReview, MetadataDraft, Script
 
 
 class ManualLLM:
@@ -14,6 +14,9 @@ class ManualLLM:
 
     def generate_metadata(self, prompt: str, *, slug: str) -> MetadataDraft | None:
         return None  # a etapa `metadata` grava PROMPT_METADADOS.md; a skill /metadados-youtube escreve o rascunho
+
+    def review_compliance(self, prompt: str, *, slug: str) -> ComplianceReview | None:
+        return None  # modo grátis: só as checagens determinísticas; a skill /revisar-conformidade faz o resto
 
     def complete_text(self, prompt: str, *, aux: bool = True) -> str:
         raise RuntimeError("Modo manual: use a skill /metadados-youtube no Claude Code.")

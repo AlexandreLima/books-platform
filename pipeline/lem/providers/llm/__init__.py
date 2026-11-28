@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Protocol
 
-from ...models import Book, BookResearch, MetadataDraft, Script
+from ...models import Book, BookResearch, ComplianceReview, MetadataDraft, Script
 
 
 class LLMProvider(Protocol):
@@ -18,6 +18,10 @@ class LLMProvider(Protocol):
 
     def generate_metadata(self, prompt: str, *, slug: str) -> MetadataDraft | None:
         """Metadados criativos do YouTube. None no modo manual (o Claude Code grava out/metadata.draft.json)."""
+        ...
+
+    def review_compliance(self, prompt: str, *, slug: str) -> ComplianceReview | None:
+        """Revisão de políticas (YouTube, Amazon, direitos autorais). None no modo manual."""
         ...
 
     def complete_text(self, prompt: str, *, aux: bool = True) -> str:

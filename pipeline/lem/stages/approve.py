@@ -62,6 +62,18 @@ def run(slug: str, *, assume_yes: bool = False) -> bool:
                 console.print("[red]Reprovado.[/] Edite o script.json e rode de novo.")
                 return False
     script.status = "approved"
+    script.approved_by = "human"
     save_script(slug, script)
     console.print("[green]Roteiro aprovado.[/]")
+    return True
+
+
+def approve_automatically(slug: str, report) -> bool:
+    """Portão automático: aprova só se a revisão de conformidade da fase `script` passou sem bloqueios."""
+    if report.phase != "script" or not report.passed:
+        return False
+    script = load_script(slug)
+    script.status = "approved"
+    script.approved_by = "auto:compliance"
+    save_script(slug, script)
     return True

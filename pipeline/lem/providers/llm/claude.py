@@ -19,7 +19,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from ... import cost
-from ...models import Book, BookResearch, MetadataDraft, Script
+from ...models import Book, BookResearch, ComplianceReview, MetadataDraft, Script
 
 # US$ por 1M de tokens (entrada, saída). Atualize junto com a tabela de preços da Anthropic.
 PRICES = {
@@ -231,6 +231,26 @@ class ClaudeLLM:
         if response.stop_reason == "max_tokens" or response.parsed_output is None:
             raise RuntimeError(f"Resposta incompleta do Claude (stop_reason={response.stop_reason}). Rode de novo.")
         self._record(slug, "metadata", self.aux_model, response.usage)
+        return response.parsed_output
+
+    # ------------------------------------------------------------------ conformidade
+
+    def review_compliance(self, prompt: str, *, slug: str) -> ComplianceReview | None:
+        # modelo principal: é um julgamento de risco; instruções fixas no system (cacheáveis)
+        instructions, _, data = prompt.partition("## Material para revisar")
+        response = self.client.beta.messages.parse(
+            model=self.model,
+            max_tokens=8000,
+            system=[{"type": "text", "text": instructions.strip(), "cache_control": {"type": "ephemeral"}}],
+            messages=[{"role": "user", "content": f"## Material para revisar{data}" if data else prompt}],
+            output_format=ComplianceReview,
+            betas=[FALLBACK_BETA],
+            fallbacks="default",
+        )
+        _check_stop(response, "revisar a conformidade")
+        self._record(slug, "compliance", self.model, response.usage)
+        if response.parsed_output is None:
+            raise RuntimeError("A revisão de conformidade veio vazia. Rode de novo: lem compliance " + slug)
         return response.parsed_output
 
     def complete_text(self, prompt: str, *, aux: bool = True, slug: str | None = None) -> str:

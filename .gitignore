@@ -32,3 +32,8 @@ projects/*/timeline.json
 Thumbs.db
 .vscode/
 .idea/
+
+# vídeo diário
+logs/
+.lem-daily.lock
+.cache/
