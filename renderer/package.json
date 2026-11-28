@@ -1,0 +1,26 @@
+{
+  "name": "livro-em-minutos-renderer",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Renderer Remotion: vídeo principal 16:9, Shorts 9:16 e thumbnails",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:main": "remotion render src/index.ts MainVideo",
+    "render:short": "remotion render src/index.ts Short",
+    "still:thumb": "remotion still src/index.ts Thumbnail",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/zod-types": "4.0.547",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.547",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "typescript": "^5.5.0"
+  }
+}

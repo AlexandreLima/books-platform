@@ -1,0 +1,41 @@
+# Configuração global do LivroEmMinutos.
+# "mode" aplica um preset (ver presets abaixo). Campos definidos fora de presets sobrescrevem o preset.
+mode: free                # free | low_cost | premium
+
+presets:
+  free:
+    llm:   { provider: manual }                    # Claude Code escreve o script.json (skill /gerar-roteiro)
+    tts:   { provider: kokoro, voice: pm_alex }    # pf_dora (F) | pm_alex (M) | pm_santa (M)
+    image: { provider: none }                      # motion graphics + ícones
+  low_cost:
+    llm:   { provider: claude, model: claude-sonnet-5-5, aux_model: claude-haiku-5-5 }
+    tts:   { provider: azure, voice: pt-BR-AntonioNeural }
+    image: { provider: none }
+  premium:
+    llm:   { provider: claude, model: claude-opus-5-5, aux_model: claude-haiku-5-5 }
+    tts:   { provider: elevenlabs, voice: "" }     # preencha com o voice_id da sua voz
+    image: { provider: fal, model: fal-ai/flux/dev }
+
+tts_common:
+  speed: 1.0
+  target_lufs: -16
+
+video:
+  fps: 30
+  main:      { width: 1920, height: 1080, min_duration_s: 180, max_duration_s: 300 }
+  short:     { width: 1080, height: 1920, max_duration_s: 59, count: 3 }
+  thumbnail: { width: 1280, height: 720, variants: 3 }
+
+music:
+  library: assets/music
+  ducking_db: -20
+
+whisper:
+  model: small            # tiny | base | small | medium
+  language: pt
+
+youtube:
+  privacy_status: private # o pipeline NUNCA publica como public
+  category_id: "27"       # Educação
+  default_language: pt-BR
+  synthetic_media: true   # marcar conteúdo alterado/sintético quando usar voz de IA realista

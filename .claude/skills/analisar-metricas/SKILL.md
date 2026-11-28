@@ -1,0 +1,15 @@
+---
+name: analisar-metricas
+description: Analisa métricas do YouTube Analytics coladas ou exportadas pelo usuário (CTR, retenção, views, RPM, comentários) de um ou mais vídeos e propõe ajustes concretos nas diretrizes de roteiro, nos Shorts e nas thumbnails. Use quando o usuário trouxer números do canal.
+argument-hint: "<slug ou 'canal'>"
+---
+
+# Analisar métricas
+
+1. Peça (ou leia) os dados: CTR de impressões, duração média de visualização, % de retenção aos 30 s e no quiz, gráfico de retenção (pontos de queda em mm:ss), views de Shorts → inscritos, RPM e cliques no link de afiliado.
+2. Grave em `projects/<slug>/analytics.json`, com a data.
+3. Delegue ao agente **analista-canal**, passando os caminhos de analytics, script e timeline.
+4. Entregue até 5 recomendações priorizadas, cada uma com: o problema (com número), a hipótese, a mudança concreta (arquivo + trecho, ex.: `pipeline/lem/prompts/roteiro.md.j2`) e como medir.
+5. Só edite prompts ou temas com o OK do usuário.
+
+Referências de saúde (aproximadas): CTR 4–10%, retenção aos 30 s > 70%, retenção média > 40% em vídeos de 3–5 min.

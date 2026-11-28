@@ -1,0 +1,38 @@
+# LivroEmMinutos
+
+Gerador de **vídeos interativos de resumo de livros** (3–5 min, PT-BR) e **Shorts verticais** para YouTube, construído para ser desenvolvido e operado com o **Claude Code**.
+
+- Roteiro estruturado com quiz, autoavaliação e desafio
+- Narração por TTS plugável: Kokoro (grátis), Azure/OpenAI (barato) ou ElevenLabs (premium)
+- Animação em motion graphics com Remotion: vídeo 16:9, Shorts 9:16 e thumbnails
+- Revisão humana obrigatória e regras editoriais validadas em código, para evitar a política de "conteúdo repetitivo" do YouTube
+
+## Começo rápido
+```bash
+cd pipeline && uv sync && uv run pytest && uv run lem validate a-arte-da-guerra
+cd ../renderer && npm install && npm run studio
+```
+Depois, no Claude Code: `/implementar-milestone` para continuar o desenvolvimento e `/novo-livro` para começar um vídeo.
+
+## Documentação
+| Arquivo | Conteúdo |
+|---|---|
+| [`docs/04-guia-passo-a-passo.md`](docs/04-guia-passo-a-passo.md) | **Comece aqui:** contas, serviços pagos, API do YouTube, afiliação Amazon, monetização |
+| [`docs/02-SDD.md`](docs/02-SDD.md) | Especificação técnica: requisitos, arquitetura, schema, milestones |
+| [`docs/01-pesquisa-de-mercado.md`](docs/01-pesquisa-de-mercado.md) | Ferramentas grátis e baratas, custos, regras do YouTube |
+| [`docs/03-afiliados-e-impulsionamento.md`](docs/03-afiliados-e-impulsionamento.md) | Amazon Associados e custo de impulsionar vídeos |
+| [`prompts/00-prompts-de-construcao.md`](prompts/00-prompts-de-construcao.md) | Prompts por milestone (usados pela skill `/implementar-milestone`) |
+| [`CLAUDE.md`](CLAUDE.md) | Regras permanentes para o Claude Code |
+
+## Status
+| Milestone | Estado |
+|---|---|
+| M0 Setup (monorepo, CLI, CI, renderer base) | ✅ pronto |
+| M1 Roteiro (schema + validação + modo manual + aprovação) | ✅ modo manual pronto · ⏳ provider Claude API |
+| M2 Áudio (TTS + Whisper) | ⏳ |
+| M3 Render do vídeo principal | 🟡 composições prontas; falta gerar o timeline a partir do pipeline |
+| M4 Interatividade (quiz, checklist, capítulos) | 🟡 componentes prontos; faltam capítulos e SFX |
+| M5 Variação visual (temas, variantes) | 🟡 3 temas; faltam fontes e variantes |
+| M6 Shorts, thumbnails e metadados | 🟡 composições prontas; faltam as etapas do pipeline |
+| M7 Publicação via API | ⏳ |
+| M8 Imagens geradas por IA (opcional) | ⏳ |

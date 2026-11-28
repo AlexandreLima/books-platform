@@ -1,0 +1,30 @@
+"""Provedores de LLM. Selecionados por config.yaml -> llm.provider."""
+
+from __future__ import annotations
+
+from typing import Any, Protocol
+
+from ...models import Book, Script
+
+
+class LLMProvider(Protocol):
+    def generate_script(self, book: Book, prompt: str) -> Script | None:
+        """Retorna o Script, ou None quando a geração é manual (o humano/Claude Code grava o arquivo)."""
+        ...
+
+    def complete_text(self, prompt: str, *, aux: bool = True) -> str:
+        """Tarefas auxiliares (títulos, descrição, tags). aux=True usa o modelo barato."""
+        ...
+
+
+def get_llm(cfg: dict[str, Any]) -> LLMProvider:
+    name = cfg["llm"]["provider"]
+    if name == "manual":
+        from .manual import ManualLLM
+
+        return ManualLLM()
+    if name == "claude":
+        from .claude import ClaudeLLM
+
+        return ClaudeLLM(model=cfg["llm"]["model"], aux_model=cfg["llm"].get("aux_model", "claude-haiku-5-5"))
+    raise ValueError(f"llm.provider desconhecido: {name}")

@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "status": "draft",
+  "book": {
+    "title": "A Arte da Guerra",
+    "author": "Sun Tzu"
+  },
+  "angle": "Cinco estratégias de 2.500 anos para vencer conflitos do dia a dia sem brigar",
+  "theme_id": "midnight-focus",
+  "target_duration_s": 240,
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "narration": "E se a melhor forma de ganhar uma discussão fosse nunca começar a briga? Um general chinês escreveu isso há dois mil e quinhentos anos. Hoje você vai aprender cinco estratégias dele para usar no trabalho e na vida.",
+      "on_screen_text": "Vencer sem lutar",
+      "emphasis_words": [
+        "nunca"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "chess knight",
+        "layout": "center-burst"
+      },
+      "chapter": "Introdução"
+    },
+    {
+      "id": "s02",
+      "type": "context",
+      "narration": "A Arte da Guerra é atribuída a Sun Tzu, estrategista da China antiga. O livro é curto, direto e virou leitura obrigatória em escolas de negócios, no esporte e até na política.",
+      "on_screen_text": "Sun Tzu, China antiga",
+      "visual": {
+        "kind": "illustration",
+        "query": "ancient scroll",
+        "layout": "split-left"
+      }
+    },
+    {
+      "id": "s03",
+      "type": "idea",
+      "narration": "Primeira estratégia: conheça a si mesmo antes de conhecer o outro. Sun Tzu dizia que quem conhece o inimigo e a si mesmo não teme cem batalhas. Antes de uma reunião difícil, anote o que você quer, o que aceita ceder e onde você costuma perder a calma. Esse mapa interno evita decisões no impulso.",
+      "on_screen_text": "Conheça a si mesmo",
+      "emphasis_words": [
+        "si mesmo"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "mirror person",
+        "layout": "split-right"
+      },
+      "chapter": "1. Autoconhecimento",
+      "short_candidate": true
+    },
+    {
+      "id": "s04",
+      "type": "idea",
+      "narration": "Segunda estratégia: a vitória suprema é vencer sem lutar. Num conflito com um colega, a pergunta não é como ganhar a briga, e sim como resolver o problema sem criar um inimigo. Às vezes isso significa propor uma alternativa antes que a discussão esquente. Pense num cliente irritado: discutir quem tem razão só prolonga o problema. Ouvir, reconhecer o ponto dele e oferecer uma saída concreta costuma encerrar a conversa em minutos.",
+      "on_screen_text": "Vencer sem lutar",
+      "emphasis_words": [
+        "sem lutar"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "handshake",
+        "layout": "big-number"
+      },
+      "chapter": "2. Evitar o conflito"
+    },
+    {
+      "id": "s05",
+      "type": "quiz",
+      "narration": "Pause o vídeo e responda: para Sun Tzu, qual é a maior vitória possível?",
+      "visual": {
+        "kind": "quiz_card",
+        "query": "",
+        "layout": "three-options"
+      },
+      "chapter": "Quiz rápido",
+      "quiz": {
+        "question": "Qual é a maior vitória para Sun Tzu?",
+        "options": [
+          "Destruir o rival",
+          "Vencer sem lutar",
+          "Ter o maior exército"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "Isso mesmo, vencer sem lutar. Para ele, a batalha é o último recurso, porque até quem vence perde recursos e aliados."
+      },
+      "short_candidate": true
+    },
+    {
+      "id": "s06",
+      "type": "idea",
+      "narration": "Terceira estratégia: quem planeja mais, vence. Sun Tzu fazia cálculos antes de qualquer batalha. Para você, isso vira uma regra simples: antes de uma entrevista ou de pedir um aumento, liste três argumentos, duas objeções prováveis e uma resposta para cada uma.",
+      "on_screen_text": "Planeje antes",
+      "emphasis_words": [
+        "planeja"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "plan list",
+        "layout": "list-reveal"
+      },
+      "chapter": "3. Planejamento"
+    },
+    {
+      "id": "s07",
+      "type": "idea",
+      "narration": "Quarta estratégia: seja como a água. A água muda de forma conforme o recipiente. Um plano rígido quebra quando o cenário muda. Defina o objetivo com firmeza, mas deixe o caminho flexível. Por exemplo, se o seu objetivo é mudar de área, um curso cancelado não é o fim. Talvez o caminho seja um projeto paralelo, um mentor ou uma vaga interna. O destino continua o mesmo.",
+      "on_screen_text": "Seja como a água",
+      "emphasis_words": [
+        "água"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "water wave",
+        "layout": "full-bleed"
+      },
+      "chapter": "4. Adaptação"
+    },
+    {
+      "id": "s08",
+      "type": "idea",
+      "narration": "Quinta estratégia: escolha o terreno. Não aceite discutir tudo no lugar e na hora que o outro escolheu. Uma conversa importante rende mais num momento calmo, com dados na mão, do que no corredor, cinco minutos antes do almoço. No livro, o terreno decide batalhas antes mesmo do primeiro movimento. No escritório, terreno é contexto: hora, lugar, pessoas presentes e informação disponível.",
+      "on_screen_text": "Escolha o terreno",
+      "emphasis_words": [
+        "terreno"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "map pin",
+        "layout": "split-left"
+      },
+      "chapter": "5. Terreno"
+    },
+    {
+      "id": "s09",
+      "type": "self_check",
+      "narration": "Agora um teste rápido. Conte mentalmente quantos destes hábitos você já tem. Se marcou três ou mais, você já pensa como um estrategista.",
+      "on_screen_text": "Quantos você já faz?",
+      "visual": {
+        "kind": "checklist",
+        "query": "",
+        "layout": "list-reveal"
+      },
+      "chapter": "Autoavaliação",
+      "checklist": [
+        "Sei meus limites antes de negociar",
+        "Evito brigas desnecessárias",
+        "Preparo argumentos",
+        "Mudo o plano sem perder o objetivo",
+        "Escolho o momento da conversa"
+      ]
+    },
+    {
+      "id": "s10",
+      "type": "recap",
+      "narration": "Recapitulando: conheça a si mesmo, vença sem lutar, planeje antes, adapte-se como a água e escolha o terreno. Na minha opinião, o livro brilha quando lido como manual de preparo, e não como desculpa para tratar colegas como inimigos.",
+      "on_screen_text": "5 estratégias",
+      "visual": {
+        "kind": "checklist",
+        "query": "",
+        "layout": "list-reveal"
+      },
+      "chapter": "Resumo"
+    },
+    {
+      "id": "s11",
+      "type": "cta",
+      "narration": "Me conta nos comentários: qual dessas estratégias você vai testar esta semana? O link do livro está na descrição.",
+      "on_screen_text": "Qual você vai testar?",
+      "visual": {
+        "kind": "icon",
+        "query": "chat bubble",
+        "layout": "center-burst"
+      }
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short1",
+      "title": "A maior vitória segundo Sun Tzu #shorts",
+      "hook_narration": "Você sabe qual é a maior vitória possível? Responda antes do tempo acabar.",
+      "scene_ids": [
+        "s05"
+      ]
+    },
+    {
+      "id": "short2",
+      "title": "O primeiro passo antes de qualquer negociação #shorts",
+      "hook_narration": "Antes de negociar qualquer coisa, faça isso.",
+      "scene_ids": [
+        "s03"
+      ]
+    }
+  ],
+  "sources": [
+    "A Arte da Guerra, caps. 1, 3 e 6 (domínio público)"
+  ],
+  "personal_take": "Útil como lente para negociação e carreira, mas perigoso se lido ao pé da letra: a melhor leitura é sobre preparo e autoconhecimento, não agressividade."
+}

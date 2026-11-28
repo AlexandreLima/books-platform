@@ -1,0 +1,251 @@
+"""Modelos de dados do pipeline (fonte da verdade dos schemas).
+
+Qualquer mudança em Timeline* precisa ser espelhada em renderer/src/schema.ts
+(o teste de contrato garante a sincronia).
+"""
+
+from __future__ import annotations
+
+import re
+from enum import StrEnum
+from typing import Literal
+
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+SCHEMA_VERSION = "1.0"
+WORDS_PER_MINUTE = 150
+MIN_WORDS, MAX_WORDS = 450, 750
+MAX_QUOTES, MAX_QUOTE_WORDS = 2, 25
+SHORT_MAX_SECONDS = 59
+
+
+def count_words(text: str) -> int:
+    return len(re.findall(r"\b[\wÀ-ÿ'-]+\b", text))
+
+
+# --------------------------------------------------------------------------- livro
+
+
+class Book(BaseModel):
+    slug: str
+    title: str
+    author: str
+    year: int | None = None
+    category: str = "desenvolvimento pessoal"
+    notes: str = Field("", description="Suas notas e destaques de leitura (entrada humana obrigatória).")
+    personal_take: str = Field("", description="Sua opinião: o que gostou, críticas, para quem é.")
+    affiliate_link: str | None = Field(None, description="Link amzn.to do Amazon Associados.")
+    public_domain: bool = False
+
+
+# --------------------------------------------------------------------------- roteiro
+
+
+class SceneType(StrEnum):
+    HOOK = "hook"
+    CONTEXT = "context"
+    IDEA = "idea"
+    STORY = "story"
+    QUIZ = "quiz"
+    SELF_CHECK = "self_check"
+    CHALLENGE = "challenge"
+    RECAP = "recap"
+    CTA = "cta"
+
+
+VisualKind = Literal["icon", "illustration", "generated_image", "chart", "quote_card", "quiz_card", "checklist"]
+
+
+class Visual(BaseModel):
+    kind: VisualKind = "icon"
+    query: str = Field("", description="2–4 palavras em inglês (ícone ou prompt de imagem).")
+    layout: str = "center-burst"
+
+
+class Quiz(BaseModel):
+    question: str
+    options: list[str] = Field(min_length=3, max_length=3)
+    correct_index: int = Field(ge=0, le=2)
+    reveal_narration: str
+
+
+class Scene(BaseModel):
+    id: str
+    type: SceneType
+    narration: str
+    on_screen_text: str = ""
+    emphasis_words: list[str] = Field(default_factory=list, max_length=3)
+    visual: Visual = Field(default_factory=Visual)
+    chapter: str | None = None
+    quiz: Quiz | None = None
+    checklist: list[str] | None = None
+    quote: str | None = Field(None, description="Citação literal (≤ 25 palavras), se houver.")
+    confidence: Literal["high", "low"] = "high"
+    short_candidate: bool = False
+
+    @field_validator("on_screen_text")
+    @classmethod
+    def _short_on_screen(cls, v: str) -> str:
+        if count_words(v) > 7:
+            raise ValueError("on_screen_text deve ter no máximo 7 palavras")
+        return v
+
+    @model_validator(mode="after")
+    def _type_payload(self) -> Scene:
+        if self.type == SceneType.QUIZ and self.quiz is None:
+            raise ValueError(f"cena {self.id}: type=quiz exige o campo 'quiz'")
+        if self.type == SceneType.SELF_CHECK and not self.checklist:
+            raise ValueError(f"cena {self.id}: type=self_check exige 'checklist'")
+        if self.quote and count_words(self.quote) > MAX_QUOTE_WORDS:
+            raise ValueError(f"cena {self.id}: citação com mais de {MAX_QUOTE_WORDS} palavras")
+        return self
+
+    @property
+    def spoken_text(self) -> str:
+        extra = self.quiz.reveal_narration if self.quiz else ""
+        return f"{self.narration} {extra}".strip()
+
+
+class ShortSpec(BaseModel):
+    """Short vertical derivado do vídeo principal (reaproveita o áudio das cenas)."""
+
+    id: str
+    title: str = Field(max_length=100)
+    hook_narration: str = Field(description="Gancho próprio do Short, ≤ 15 palavras, sintetizado à parte.")
+    scene_ids: list[str] = Field(min_length=1, max_length=3)
+    cta_narration: str = "O resumo completo está no canal."
+
+    @field_validator("hook_narration")
+    @classmethod
+    def _hook_len(cls, v: str) -> str:
+        if count_words(v) > 15:
+            raise ValueError("hook_narration do Short deve ter no máximo 15 palavras")
+        return v
+
+
+class BookRef(BaseModel):
+    title: str
+    author: str
+    year: int | None = None
+
+
+class Script(BaseModel):
+    schema_version: str = SCHEMA_VERSION
+    status: Literal["draft", "approved"] = "draft"
+    book: BookRef
+    angle: str
+    theme_id: str = "warm-editorial"
+    target_duration_s: int = 270
+    scenes: list[Scene]
+    shorts: list[ShortSpec] = Field(default_factory=list, max_length=3)
+    sources: list[str] = Field(default_factory=list)
+    personal_take: str
+    affiliate_link: str | None = None
+
+    # ---------------- regras editoriais (SDD §6) ----------------
+    @model_validator(mode="after")
+    def _structure(self) -> Script:
+        errors: list[str] = []
+        types = [s.type for s in self.scenes]
+        ids = [s.id for s in self.scenes]
+
+        if len(set(ids)) != len(ids):
+            errors.append("ids de cena duplicados")
+        if not types or types[0] != SceneType.HOOK:
+            errors.append("a primeira cena deve ser 'hook'")
+        elif count_words(self.scenes[0].narration) > 40:
+            errors.append("o hook deve ter no máximo 40 palavras (≈ 15 s)")
+        n_ideas = types.count(SceneType.IDEA)
+        if not 3 <= n_ideas <= 5:
+            errors.append(f"são necessárias 3 a 5 cenas 'idea' (há {n_ideas})")
+        if SceneType.QUIZ not in types:
+            errors.append("é necessário pelo menos 1 'quiz'")
+        if SceneType.SELF_CHECK not in types and SceneType.CHALLENGE not in types:
+            errors.append("é necessário pelo menos 1 'self_check' ou 'challenge'")
+        if SceneType.RECAP not in types or SceneType.CTA not in types:
+            errors.append("o roteiro precisa de 'recap' e 'cta'")
+        elif types.index(SceneType.RECAP) > types.index(SceneType.CTA):
+            errors.append("'recap' deve vir antes do 'cta'")
+        if not self.personal_take.strip():
+            errors.append("personal_take é obrigatório (antídoto contra conteúdo repetitivo)")
+
+        words = self.total_words
+        if not MIN_WORDS <= words <= MAX_WORDS:
+            errors.append(f"narração com {words} palavras; o intervalo é {MIN_WORDS}–{MAX_WORDS}")
+
+        quotes = [s for s in self.scenes if s.quote]
+        if len(quotes) > MAX_QUOTES:
+            errors.append(f"no máximo {MAX_QUOTES} citações literais (há {len(quotes)})")
+
+        for short in self.shorts:
+            missing = set(short.scene_ids) - set(ids)
+            if missing:
+                errors.append(f"short {short.id} referencia cenas inexistentes: {sorted(missing)}")
+
+        if errors:
+            raise ValueError("Roteiro inválido:\n- " + "\n- ".join(errors))
+        return self
+
+    @property
+    def total_words(self) -> int:
+        return sum(count_words(s.spoken_text) for s in self.scenes)
+
+    @property
+    def estimated_duration_s(self) -> float:
+        return self.total_words / WORDS_PER_MINUTE * 60
+
+    def scene(self, scene_id: str) -> Scene:
+        return next(s for s in self.scenes if s.id == scene_id)
+
+
+# --------------------------------------------------------------------------- timeline (contrato com o renderer)
+
+
+class TimelineWord(BaseModel):
+    text: str
+    start_frame: int
+    end_frame: int
+
+
+class TimelineScene(BaseModel):
+    id: str
+    type: SceneType
+    start_frame: int
+    duration_frames: int
+    audio_src: str | None = None
+    on_screen_text: str = ""
+    emphasis_words: list[str] = Field(default_factory=list)
+    visual: Visual
+    layout_variant: int = 0
+    asset_src: str | None = None
+    quiz: Quiz | None = None
+    checklist: list[str] | None = None
+    words: list[TimelineWord] = Field(default_factory=list)
+
+
+class Theme(BaseModel):
+    id: str
+    name: str
+    background: str
+    surface: str
+    primary: str
+    accent: str
+    text: str
+    font_heading: str
+    font_body: str
+    icon_style: str = "line"
+
+
+class Timeline(BaseModel):
+    schema_version: str = SCHEMA_VERSION
+    format: Literal["main", "short"] = "main"
+    fps: int = 30
+    width: int
+    height: int
+    duration_frames: int
+    title: str
+    theme: Theme
+    music_src: str | None = None
+    ducking_db: float = -20
+    chapters: list[tuple[int, str]] = Field(default_factory=list)
+    scenes: list[TimelineScene]

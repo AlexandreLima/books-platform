@@ -1,0 +1,32 @@
+# Segredos
+.env
+*.env.local
+client_secret*.json
+token*.json
+.secrets/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Remotion
+node_modules/
+renderer/out/
+renderer/public/projects/
+
+# Artefatos gerados por projeto (o roteiro e o book.yaml ficam versionados)
+projects/*/audio/
+projects/*/images/
+projects/*/out/
+projects/*/.cache/
+projects/*/words/
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

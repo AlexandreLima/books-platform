@@ -1,0 +1,38 @@
+"""Etapa 2: gera o roteiro (script.json) a partir do book.yaml."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+
+from ..config import PROMPTS_DIR, THEMES_DIR, load_config, project_dir
+from ..io import load_book, save_script
+from ..models import Book, Script
+from ..providers.llm import get_llm
+
+
+def theme_ids() -> list[str]:
+    return sorted(p.stem for p in THEMES_DIR.glob("*.json"))
+
+
+def render_prompt(book: Book) -> str:
+    env = Environment(loader=FileSystemLoader(PROMPTS_DIR), undefined=StrictUndefined, autoescape=False)
+    schema = json.dumps(Script.model_json_schema(), ensure_ascii=False, indent=1)
+    body = env.get_template("roteiro.md.j2").render(book=book, themes=theme_ids())
+    return f"{body}\n\n## JSON Schema de `Script`\n```json\n{schema}\n```\n"
+
+
+def run(slug: str) -> Path:
+    book = load_book(slug)
+    if not book.notes.strip() or not book.personal_take.strip():
+        raise ValueError("Preencha 'notes' e 'personal_take' no book.yaml antes de gerar o roteiro.")
+    prompt = render_prompt(book)
+    prompt_file = project_dir(slug) / "PROMPT_ROTEIRO.md"
+    prompt_file.write_text(prompt, encoding="utf-8")
+
+    script = get_llm(load_config()).generate_script(book, prompt)
+    if script is None:  # modo manual
+        return prompt_file
+    return save_script(slug, script)
