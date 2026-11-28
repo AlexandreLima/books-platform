@@ -272,6 +272,8 @@ def publish(
     report = publish_stage.run(slug, thumbnail=thumb, include_shorts=with_shorts)
     for key, video_id in report.uploaded.items():
         console.print(f"[green]{key}[/] enviado (privado): {report.url(video_id)}")
+        for warning in report.warnings.get(key, []):
+            console.print(f"  [yellow]aviso:[/] {warning}")
     console.print(
         f"Custo total do projeto: US$ {report.total_usd:.3f}. Revise e publique/agende no YouTube Studio "
         "(veja a skill /publicar-youtube)."

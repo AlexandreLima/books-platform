@@ -171,7 +171,11 @@ class Daily:
             slug, include_shorts=bool(self.auto.get("shorts", True)), publish_at=when, thumbnail=1
         )
         urls = {key: publish_stage.PublishReport.url(vid) for key, vid in report.uploaded.items()}
-        return DailyResult(slug, "scheduled" if when else "uploaded", urls=urls, publish_at=when)
+        warnings = [f"{key}: {w}" for key, ws in getattr(report, "warnings", {}).items() for w in ws]
+        for w in warnings:
+            self.log(f"aviso: {w}")
+        status = "scheduled" if when else "uploaded"
+        return DailyResult(slug, status, "\n".join(warnings), urls=urls, publish_at=when)
 
     # ------------------------------------------------------------------ fluxo
 

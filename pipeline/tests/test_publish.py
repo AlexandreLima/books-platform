@@ -207,3 +207,33 @@ def test_publish_refuses_unapproved(ready_project):
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     with pytest.raises(PermissionError):
         publish.build_plan(SLUG, CFG)
+
+
+def test_thumbnail_refused_is_a_warning_and_video_is_recorded(ready_project, ledger):
+    """403 em thumbnails.set (canal não verificado) não pode perder o vídeo nem barrar os Shorts."""
+
+    class NoThumbs(FakeYouTube):
+        def thumbnails(self):
+            outer = self
+
+            class T:
+                def set(self, videoId, media_body):  # noqa: N803
+                    outer.log.append(f"thumbnails.set:{videoId}")
+
+                    class R:
+                        def execute(self):
+                            raise HttpError(403)
+
+                    return R()
+
+            return T()
+
+    report = publish.run(
+        SLUG, cfg=CFG, include_shorts=True, youtube=NoThumbs(), media=fake_media, ledger=ledger, sleep=lambda s: None
+    )
+    assert set(report.uploaded) == {"main", "short1", "short2"}
+    assert "youtube.com/verify" in report.warnings["main"][0]
+    published = json.loads(publish.published_path(SLUG).read_text(encoding="utf-8"))
+    assert published["main"]["video_id"] == report.uploaded["main"]
+    assert published["main"]["warnings"] == report.warnings["main"]
+    assert ledger.units == 3 * 400  # thumbnail recusada não conta na cota
