@@ -1,6 +1,6 @@
 """Implementações de TTS: kokoro (grátis), azure, openai, elevenlabs. Milestone M2.
 
-Prontos: openai (openai_tts.py) e azure (azure_tts.py). Pendentes: kokoro, elevenlabs.
+Prontos: kokoro (kokoro_tts.py), openai (openai_tts.py) e azure (azure_tts.py). Pendente: elevenlabs.
 
 Regras: um WAV por cena, aplicar pronunciation.yaml antes, normalizar para -16 LUFS depois
 (as duas últimas ficam na etapa `lem.stages.tts`, comuns a todos os provedores).
@@ -28,6 +28,10 @@ class _NotYet:
 
 
 def build(name: str, tts_cfg: dict[str, Any]) -> TTSProvider:
+    if name == "kokoro":
+        from .kokoro_tts import KokoroTTS
+
+        return KokoroTTS.from_config(tts_cfg)
     if name == "openai":
         from .openai_tts import OpenAITTS
 
