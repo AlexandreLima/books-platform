@@ -1,48 +1,57 @@
 # CLAUDE.md — LivroEmMinutos
 
 Gerador de vídeos interativos (3–5 min, 16:9) de resumo de livros em **português do Brasil** + **Shorts verticais** (9:16, ≤ 59 s) + thumbnails, para YouTube.
-Especificação: `docs/02-SDD.md`. Pesquisa: `docs/01-pesquisa-de-mercado.md`. Passo a passo operacional: `docs/04-guia-passo-a-passo.md`. **Leia o SDD antes de implementar qualquer etapa.**
+Especificação: `docs/02-SDD.md`. Pesquisa: `docs/01-pesquisa-de-mercado.md`. Passo a passo operacional: `docs/04-guia-passo-a-passo.md`. Vídeo diário automático: `docs/05-automacao-diaria.md`. **Leia o SDD antes de implementar qualquer etapa.**
 
 ## Estrutura
 ```
 pipeline/            Python (uv): CLI `lem`, modelos, etapas, providers
-  lem/models.py      fonte da verdade: Book, Script (+ShortSpec), Timeline
-  lem/stages/        research, script, approve (prontos) · pending.py lista o que falta
-  lem/providers/     llm/ tts/ image/ (Protocol + implementações plugáveis)
-  lem/prompts/       pesquisa.md.j2 (pesquisa pelo nome), roteiro.md.j2 (diretrizes do roteirista)
+  lem/models.py      fonte da verdade: Book, Script (+ShortSpec), ComplianceReview, MetadataDraft, Timeline
+  lem/stages/        research, script, compliance, approve, tts, align, timeline, render, shorts,
+                     thumbnails, metadata, publish · pending.py lista o que falta
+  lem/daily.py       `lem daily`: orquestra o vídeo do dia de ponta a ponta
+  lem/backlog.py     backlog no GitHub Project (GraphQL)
+  lem/providers/     llm/ (claude, manual) tts/ (azure, openai, kokoro) image/
+  lem/prompts/       pesquisa.md.j2, roteiro.md.j2, conformidade.md.j2, metadados.md.j2
   lem/themes/        temas visuais (paleta + fontes)
 renderer/            Remotion 4 (React/TS): MainVideo, Short, Thumbnail
   src/schema.ts      espelho zod de Timeline (manter em sincronia com models.py)
 projects/<slug>/     book.yaml, script.json (versionados) + audio/, out/ (ignorados)
-.claude/skills/      fluxos: /novo-livro /gerar-roteiro /revisar-conformidade /produzir-video
-                     /criar-shorts /metadados-youtube /publicar-youtube /analisar-metricas
-                     /implementar-milestone
-.claude/agents/      roteirista, revisor-conformidade, editor-shorts, especialista-seo-youtube,
-                     dev-pipeline, dev-remotion, analista-canal
+.github/workflows/   ci.yml · video-diario.yml (lem daily todo dia às 06:00 de Brasília)
+.claude/skills/      fluxos: /video-diario /novo-livro /gerar-roteiro /revisar-conformidade
+                     /produzir-video /criar-shorts /metadados-youtube /publicar-youtube
+                     /analisar-metricas /implementar-milestone
+.claude/agents/      orquestrador-pipeline, roteirista, revisor-conformidade, editor-shorts,
+                     especialista-seo-youtube, dev-pipeline, dev-remotion, analista-canal
 ```
 
 ## Comandos
 - `cd pipeline && uv sync` (+ `--extra free|low_cost|premium|youtube` conforme o preset)
 - `uv run lem new "<nome do livro>"` (pesquisa automática) · `uv run lem research <slug>`
-- `uv run lem --help` · `uv run lem validate <slug>` · `uv run lem approve <slug>`
+- `uv run lem --help` · `uv run lem validate <slug>` · `uv run lem approve <slug> [--auto]`
+- `uv run lem compliance <slug> [--phase script|final]` · `uv run lem daily [--book "<nome>"] [--dry-run]`
+- `uv run lem backlog list|add|check` · `uv run lem youtube-login`
 - `uv run pytest` · `uv run ruff check . && uv run ruff format --check .`
 - `cd renderer && npm install && npm run studio` (preview) · `npx tsc --noEmit`
 - Still para conferência visual: `npx remotion still src/index.ts <MainVideo|Short|Thumbnail> out/x.png --frame=N`
 
 ## Regras do projeto
-- Provedores (LLM, TTS, imagem) são plugáveis via `config.yaml` (`mode: free | low_cost | premium`). Nunca acople uma etapa a um fornecedor.
+- Provedores (LLM, TTS, imagem) são plugáveis via `config.yaml` (`mode: free | low_cost | premium`; padrão `low_cost` = Claude + Azure Speech; `LEM_MODE=free` sobrescreve). Nunca acople uma etapa a um fornecedor.
 - Etapas idempotentes: artefatos em `projects/<slug>/`, cache por hash do input. Custos registrados com `lem.cost.record`.
-- **Portão humano obrigatório:** nada após `script` roda sem `status: approved` (`require_approved`). Nenhum agente ou skill marca `approved` sozinho. O upload é sempre `private`; a publicação é manual.
+- **Portão de aprovação:** nada após `script` roda sem `status: approved` (`require_approved`). Só dois caminhos aprovam: `lem approve` (checklist humano, `approved_by: human`) ou a revisão automática de conformidade sem bloqueios (`lem approve --auto` / `lem daily`, `approved_by: auto:compliance`). Nenhum agente ou skill edita `approved` à mão nem ignora um `blocker`.
+- **Publicação:** o upload é sempre `private`. No `lem daily` ele sai agendado (`publishAt`, dia seguinte às 12h de Brasília) e o usuário pode vetar no YouTube Studio; nunca publique como `public` direto por código.
+- Vídeo com link de afiliado precisa da declaração "Como Associado da Amazon, ganho com compras qualificadas"; narração por IA sempre com `containsSyntheticMedia` e aviso na descrição.
 - Livro criado só pelo nome = `content_origin: ai_draft`: notas e análise geradas por pesquisa, com `sources`. A opinião é **do canal**; nunca invente leitura ou experiência pessoal do apresentador.
 - O roteiro precisa de `personal_take`, 3–5 ideias, quiz, self_check/challenge, recap antes do cta, 450–750 palavras e ≤ 2 citações curtas. Tudo isso é validado em `models.py`.
 - Shorts: 1–3 por livro, gancho ≤ 15 palavras, reaproveitam cenas do vídeo principal, funcionam sozinhos e ficam com ≤ 59 s.
 - Mudou `Timeline` em `models.py`? Mude `renderer/src/schema.ts` junto e mantenha o teste de contrato.
-- Segredos só em `.env` / `.secrets/` (ignorados). Nunca leia nem commite esses arquivos.
+- Segredos só em `.env` / `.secrets/` (ignorados) e nos secrets do repositório (Actions). Nunca leia nem commite esses arquivos.
+- PRs pequenos direto contra a `main`; não empilhe PRs.
 - Só use libs, modelos, fontes, ícones e músicas com **uso comercial** permitido; registre em `assets/LICENSES.md`. Proibidos em produção: edge-tts, XTTS v2, F5-TTS, Fish Speech open.
 - Conteúdo do livro: só paráfrase. Nada de capa original como arte principal.
 
 ## Modelos Claude (quando `llm.provider = claude`)
-Roteiro: `claude-sonnet-5-5` (low_cost) ou `claude-opus-5-5` (premium). Auxiliares (títulos, tags): `claude-haiku-5-5`. Use o SDK `anthropic` com structured outputs e prompt caching. Consulte a skill `claude-api` antes de escrever a integração.
+Pesquisa (com `web_search`), roteiro e revisão de conformidade: `claude-sonnet-5-5` (low_cost) ou `claude-opus-5-5` (premium). Auxiliares (títulos, tags): `claude-haiku-5-5`. Use o SDK `anthropic` com structured outputs e prompt caching. Consulte a skill `claude-api` antes de escrever a integração.
 
 ## Estilo de código
 Python tipado (Pydantic v2), funções pequenas, testes com mocks de rede. TypeScript estrito; animações só com `useCurrentFrame`/`spring`/`interpolate`. Mensagens de erro em português e acionáveis.
