@@ -25,7 +25,7 @@ from lem.providers.tts.openai_tts import (
 )
 from lem.stages import tts as tts_stage
 
-EXAMPLE_DIR = Path(__file__).resolve().parents[2] / "projects" / "a-arte-da-guerra"
+EXAMPLE_DIR = Path(__file__).resolve().parent / "fixtures" / "projects" / "a-arte-da-guerra"
 
 
 def tone(seconds: float, rate: int = SAMPLE_RATE, amp: float = 0.3) -> bytes:

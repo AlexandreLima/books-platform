@@ -15,7 +15,10 @@ from lem.audio import write_wav
 from lem.io import load_script
 from lem.stages.tts import MANIFEST, narration_items
 
-EXAMPLE_DIR = Path(__file__).resolve().parents[2] / "projects" / "a-arte-da-guerra"
+# Cópia fixa do exemplo: o `lem daily` reescreve projects/<slug>/ na main, então os testes
+# não leem a pasta real de projetos.
+FIXTURE_PROJECTS = Path(__file__).resolve().parent / "fixtures" / "projects"
+EXAMPLE_DIR = FIXTURE_PROJECTS / "a-arte-da-guerra"
 RATE = 16000
 
 
@@ -25,6 +28,21 @@ def speech_like(seconds: float, lead: float = 0.2, tail: float = 0.2, rate: int 
     n = int(seconds * rate)
     tone = b"".join(struct.pack("<h", int(0.3 * 32767 * math.sin(2 * math.pi * 220 * i / rate))) for i in range(n))
     return silent(lead) + tone + silent(tail)
+
+
+@pytest.fixture(scope="session")
+def _projects_copy(tmp_path_factory) -> Path:
+    dest = tmp_path_factory.mktemp("projects")
+    shutil.copytree(FIXTURE_PROJECTS, dest, dirs_exist_ok=True)
+    return dest
+
+
+@pytest.fixture(autouse=True)
+def isolated_projects(monkeypatch, tmp_path_factory, _projects_copy):
+    """Cada teste vê uma cópia limpa dos projetos de exemplo, nunca a pasta real."""
+    dest = tmp_path_factory.mktemp("projects")
+    shutil.copytree(_projects_copy, dest, dirs_exist_ok=True)
+    monkeypatch.setattr(config, "PROJECTS_DIR", dest)
 
 
 @pytest.fixture(autouse=True)
