@@ -10,6 +10,6 @@ argument-hint: "<slug ou 'canal'>"
 2. Grave em `projects/<slug>/analytics.json`, com a data.
 3. Delegue ao agente **analista-canal**, passando os caminhos de analytics, script e timeline.
 4. Entregue até 5 recomendações priorizadas, cada uma com: o problema (com número), a hipótese, a mudança concreta (arquivo + trecho, ex.: `pipeline/lem/prompts/roteiro.md.j2`) e como medir.
-5. Só edite prompts ou temas com o OK do usuário.
+5. Só edite prompts ou temas com o OK do usuário. Mudança nas diretrizes afeta todos os próximos vídeos do `lem daily`; mudanças de política vão em `pipeline/lem/prompts/conformidade.md.j2`.
 
 Referências de saúde (aproximadas): CTR 4–10%, retenção aos 30 s > 70%, retenção média > 40% em vídeos de 3–5 min.

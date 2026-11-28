@@ -6,6 +6,8 @@ argument-hint: "<nome do livro> | <slug>"
 
 # Novo livro
 
+> No pipeline diário, livros novos entram pelo backlog: `cd pipeline && uv run lem backlog add "<nome>"` (o `lem daily` pesquisa sozinho). Com `mode: low_cost`, `uv run lem new "<nome>"` já pesquisa pela API (Claude + busca na web) e grava o book.yaml; os passos abaixo são do modo grátis (`LEM_MODE=free`).
+
 O usuário pode dar **só o nome do livro**. O sistema descobre o resto. A diferença em relação ao canal "genérico" (política de conteúdo inautêntico do YouTube) vem de: pesquisa com fontes reais, uma **análise crítica do canal** e a revisão humana na aprovação.
 
 ## Passos
@@ -23,7 +25,7 @@ O usuário pode dar **só o nome do livro**. O sistema descobre o resto. A difer
    - `sources`: as URLs consultadas · `uncertainties`: o que não foi confirmado
    - `content_origin: ai_draft`
 4. Mostre ao usuário um resumo curto (autor, ano, ideias, análise, incertezas) e siga direto para `/gerar-roteiro <slug>`, a não ser que ele peça para parar e revisar antes.
-5. Lembre que a aprovação final é dele: `uv run lem approve <slug>`. O checklist inclui confirmar a análise gerada por IA.
+5. Aprovação: `uv run lem approve <slug> --auto` (revisão automática de conformidade) ou o checklist humano `uv run lem approve <slug>`.
 
 ## Se o usuário quiser dar a opinião dele
 Se ele disser que leu o livro ou quiser opinar: rode `lem new "<nome>" --entrevista`, faça a pesquisa dos metadados mesmo assim e entreviste-o (uma pergunta por vez): ideias que marcaram, do que discorda, para quem recomenda. Grave as respostas com as palavras dele e use `content_origin: human`. Opinião humana real é sempre melhor para o canal: ofereça isso uma vez, sem insistir.

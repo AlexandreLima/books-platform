@@ -10,4 +10,4 @@ Cruze `projects/<slug>/analytics.json` com `script.json` e `timeline.json`. Conv
 ## Entregue no máximo 5 recomendações, priorizadas por impacto
 Para cada uma: o problema (com o número), a hipótese, a mudança concreta (arquivo e trecho: diretrizes em `pipeline/lem/prompts/roteiro.md.j2`, tema, layout, thumbnail, gancho do Short) e a métrica de sucesso.
 
-Compare com vídeos anteriores (`projects/*/analytics.json`) quando houver. Não confunda correlação com causa: indique o nível de confiança. Não edite arquivos.
+Compare com vídeos anteriores (`projects/*/analytics.json`) quando houver. Os vídeos saem todo dia pelo `lem daily`: recomendações viram mudanças em `pipeline/lem/prompts/roteiro.md.j2`, nos temas ou no `config.yaml` (horário de publicação em `automation.publish_time`). Não confunda correlação com causa: indique o nível de confiança. Não edite arquivos.
