@@ -1,0 +1,153 @@
+"""Etapa metadata: rascunho (manual ou Claude mockado) + montagem determinística da descrição."""
+
+from __future__ import annotations
+
+import json
+from types import SimpleNamespace
+
+import pytest
+from pydantic import ValidationError
+
+from lem.models import MetadataDraft
+from lem.providers.llm.claude import ClaudeLLM, estimate_usd
+from lem.providers.llm.manual import ManualLLM
+from lem.stages import align, metadata, timeline
+
+SLUG = "a-arte-da-guerra"
+CFG = {
+    "whisper": {"aligner": "proportional"},
+    "video": {"fps": 30},
+    "music": {"library": "assets/music-que-nao-existe", "ducking_db": -20},
+}
+
+DRAFT = {
+    "main": {
+        "titles": ["Como vencer sem lutar?", "A Arte da Guerra em 4 minutos", "5 lições de Sun Tzu para hoje"],
+        "intro": "As lições de A Arte da Guerra, de Sun Tzu, para o trabalho.\nResumo em poucos minutos.",
+        "summary": "Sun Tzu defende conhecer a si mesmo e evitar conflitos inúteis.\nPara o canal, vale a releitura.",
+        "tags": [f"tag {i}" for i in range(12)],
+        "hashtags": ["ArteDaGuerra", "#livros"],
+        "pinned_comment": "Qual lição você vai aplicar primeiro?",
+        "community_poll": {"question": "Qual livro no próximo vídeo?", "options": ["O Príncipe", "Meditações"]},
+    },
+    "shorts": [{"id": "short1", "title": "A maior vitória #shorts", "description": "Sun Tzu responde."}],
+}
+
+
+class FakeLLM:
+    def __init__(self, draft=None) -> None:
+        self.draft = draft
+        self.prompts: list[str] = []
+
+    def generate_metadata(self, prompt: str, *, slug: str):
+        self.prompts.append(prompt)
+        return self.draft
+
+
+@pytest.fixture
+def timed_project(narrated_project):
+    align.run(SLUG, cfg=CFG)
+    timeline.run(SLUG, cfg=CFG)
+    return narrated_project
+
+
+def test_draft_validation_rules():
+    MetadataDraft.model_validate(DRAFT)
+    bad = json.loads(json.dumps(DRAFT))
+    bad["main"]["titles"][0] = "x" * 61
+    with pytest.raises(ValidationError, match="60 caracteres"):
+        MetadataDraft.model_validate(bad)
+    assert MetadataDraft.model_validate(DRAFT).main.hashtags == ["#ArteDaGuerra", "#livros"]
+
+
+def test_manual_mode_writes_prompt_and_waits(timed_project):
+    report = metadata.run(SLUG, cfg=CFG, llm=ManualLLM())
+    assert report.waiting_for_draft
+    prompt = (timed_project / metadata.PROMPT_FILE).read_text(encoding="utf-8")
+    assert "Sun Tzu" in prompt and "MetadataDraft" in prompt
+    assert not (timed_project / "out" / "metadata.json").exists()
+
+
+def test_manual_mode_composes_from_draft(timed_project):
+    (timed_project / "out" / metadata.DRAFT_FILE).write_text(json.dumps(DRAFT), encoding="utf-8")
+    report = metadata.run(SLUG, cfg=CFG, llm=ManualLLM())
+    data = json.loads(report.path.read_text(encoding="utf-8"))
+    desc = data["main"]["description"]
+    assert desc.startswith("As lições de A Arte da Guerra")
+    assert metadata.AI_NOTICE in desc
+    assert desc.rstrip().endswith("#ArteDaGuerra #livros")
+    assert desc.index(metadata.AI_NOTICE) > desc.index("Para o canal")
+    assert data["main"]["selected_title"] == 0
+    assert [s["id"] for s in data["shorts"]] == ["short1", "short2"]
+    assert data["shorts"][1]["title"].endswith("#shorts")  # sem rascunho: usa o título do roteiro
+
+
+def test_affiliate_link_comes_with_notice(timed_project):
+    book = timed_project / "book.yaml"
+    book.write_text(book.read_text(encoding="utf-8") + "affiliate_link: https://amzn.to/abc\n", encoding="utf-8")
+    data = json.loads(metadata.run(SLUG, cfg=CFG, llm=FakeLLM(MetadataDraft.model_validate(DRAFT))).path.read_text())
+    desc = data["main"]["description"]
+    assert f"📚 Livro: https://amzn.to/abc\n{metadata.AFFILIATE_NOTICE}" in desc
+
+
+def test_invalid_chapters_are_omitted_with_warning(timed_project):
+    # o vídeo de teste é curto: capítulos com < 10 s
+    report = metadata.run(SLUG, cfg=CFG, llm=FakeLLM(MetadataDraft.model_validate(DRAFT)))
+    data = json.loads(report.path.read_text(encoding="utf-8"))
+    assert "00:00" not in data["main"]["description"]
+    assert any("capítulos omitidos" in w for w in report.warnings)
+
+
+def test_chapter_rules():
+    tl = SimpleNamespace(fps=30, duration_frames=30 * 200, chapters=[(0, "A"), (30 * 60, "B"), (30 * 120, "C")])
+    assert metadata.chapter_problems(tl) == []
+    tl.chapters = [(0, "A"), (30 * 5, "B"), (30 * 120, "C")]
+    assert "menos de 10 s" in metadata.chapter_problems(tl)[0]
+    tl.chapters = [(0, "A")]
+    assert "mínimo 3" in metadata.chapter_problems(tl)[0]
+
+
+def test_music_without_credit_is_refused(tmp_path):
+    tl = SimpleNamespace(music_src="projects/x/music/faixa.mp3")
+    with pytest.raises(ValueError, match="CREDITS.yaml"):
+        metadata.music_credit(tl, tmp_path)
+    (tmp_path / "CREDITS.yaml").write_text('faixa.mp3: "Música: Faixa — Autor (CC0)"\n', encoding="utf-8")
+    assert metadata.music_credit(tl, tmp_path) == "Música: Faixa — Autor (CC0)"
+
+
+class FakeMessages:
+    def __init__(self, stop_reason="end_turn") -> None:
+        self.kwargs = {}
+        self.stop_reason = stop_reason
+
+    def parse(self, **kwargs):
+        self.kwargs = kwargs
+        usage = SimpleNamespace(input_tokens=1000, output_tokens=500, cache_read_input_tokens=0)
+        return SimpleNamespace(
+            stop_reason=self.stop_reason, usage=usage, parsed_output=MetadataDraft.model_validate(DRAFT)
+        )
+
+
+def test_claude_provider_uses_haiku_structured_output_and_records_cost(timed_project):
+    messages = FakeMessages()
+    llm = ClaudeLLM("claude-sonnet-5-5", "claude-haiku-5-5", client=SimpleNamespace(messages=messages))
+    report = metadata.run(SLUG, cfg=CFG, llm=llm)
+    assert report.path.exists() and (timed_project / "out" / metadata.DRAFT_FILE).exists()
+    assert messages.kwargs["model"] == "claude-haiku-5-5"
+    assert messages.kwargs["output_format"] is MetadataDraft
+    assert messages.kwargs["system"][0]["cache_control"] == {"type": "ephemeral"}
+    assert "## Livro" in messages.kwargs["messages"][0]["content"]
+    assert "JSON Schema" not in messages.kwargs["messages"][0]["content"]
+    cost = json.loads((timed_project / "cost.json").read_text(encoding="utf-8"))
+    assert cost["entries"][-1]["stage"] == "metadata"
+
+
+def test_claude_provider_refusal_raises(timed_project):
+    llm = ClaudeLLM("m", "claude-haiku-5-5", client=SimpleNamespace(messages=FakeMessages("refusal")))
+    with pytest.raises(RuntimeError, match="recusou"):
+        metadata.run(SLUG, cfg=CFG, llm=llm)
+
+
+def test_estimate_usd():
+    usage = SimpleNamespace(input_tokens=1_000_000, output_tokens=1_000_000, cache_read_input_tokens=0)
+    assert estimate_usd("claude-haiku-5-5", usage) == pytest.approx(0.6)
