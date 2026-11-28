@@ -5,7 +5,6 @@ from __future__ import annotations
 from ..io import require_approved
 
 MILESTONES = {
-    "tts": "M2 — narração por cena (providers/tts)",
     "align": "M2 — timestamps palavra a palavra (faster-whisper)",
     "visuals": "M3/M8 — ícones, ilustrações ou imagens geradas",
     "timeline": "M3 — timeline.json (contrato com o renderer)",
