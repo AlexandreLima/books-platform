@@ -1,0 +1,32 @@
+{
+  "entries": [
+    {
+      "at": "2026-11-28T22:47:15+00:00",
+      "stage": "script",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.0796,
+      "input_tokens": 8142,
+      "output_tokens": 6332,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-11-28T22:47:23+00:00",
+      "stage": "compliance",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.01754,
+      "input_tokens": 1766,
+      "output_tokens": 884,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-11-28T22:47:30+00:00",
+      "stage": "tts",
+      "provider": "azure",
+      "usd": 0.05155,
+      "chars": 3222,
+      "files": 16,
+      "cache_key": "pt-BR-AntonioNeural|speed=1.0|pause=250"
+    }
+  ],
+  "total_usd": 0.1487
+}
