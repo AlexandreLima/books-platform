@@ -1,25 +1,35 @@
 ---
 name: novo-livro
-description: Inicia um novo vídeo de resumo de livro. Cria projects/<slug>/book.yaml com `lem new` e entrevista o usuário para preencher notas, destaques, opinião pessoal e link de afiliado. Use quando o usuário disser "novo livro", "quero fazer o vídeo do livro X" ou similar.
-argument-hint: "<título do livro> [autor]"
+description: Inicia um novo vídeo de resumo de livro a partir só do nome. Roda `lem new`, pesquisa na web autor, ano, categoria, ideias-chave e críticas, e grava o book.yaml como rascunho de IA (ou entrevista o usuário, se ele quiser dar a própria opinião). Use quando o usuário disser "novo livro", "quero fazer o vídeo do livro X" ou só mandar o nome de um livro.
+argument-hint: "<nome do livro> | <slug>"
 ---
 
 # Novo livro
 
-Objetivo: sair daqui com um `book.yaml` rico em **entrada humana**. É ela que diferencia o canal de "conteúdo repetitivo" (política do YouTube) e alimenta o roteiro.
+O usuário pode dar **só o nome do livro**. O sistema descobre o resto. A diferença em relação ao canal "genérico" (política de conteúdo inautêntico do YouTube) vem de: pesquisa com fontes reais, uma **análise crítica do canal** e a revisão humana na aprovação.
 
 ## Passos
-1. Se faltar título ou autor, pergunte. Rode:
-   `cd pipeline && uv run lem new "<título>" --author "<autor>" [--year AAAA] [--category "<categoria>"]`
-2. Abra `projects/<slug>/book.yaml` e **entreviste o usuário** (uma pergunta por vez, em português):
-   - Quais 3 a 5 ideias do livro mais te marcaram? Tem algum exemplo da sua vida?
-   - O que você discorda ou acha exagerado no livro?
-   - Para quem você recomendaria e para quem não?
-   - Quer incluir link de afiliado (amzn.to)? Ainda não tem? Siga sem ele (veja docs/04-guia-passo-a-passo.md, fase 6).
-   - O livro está em domínio público?
-3. Grave as respostas em `notes` (lista com marcadores) e `personal_take` (2 a 4 frases, no tom do usuário). **Não invente opinião:** se o usuário não souber, deixe claro no arquivo que falta preencher.
-4. Mostre o book.yaml final e indique o próximo passo: `/gerar-roteiro <slug>` (modo grátis) ou `uv run lem script <slug>` (modo API).
+1. Se ainda não existe `projects/<slug>/book.yaml`, rode:
+   `cd pipeline && uv run lem new "<nome do livro>"`
+   (isso grava `projects/<slug>/PROMPT_PESQUISA.md`). Se o book.yaml já existe, rode `uv run lem research <slug>`.
+2. Leia **inteiro** o `PROMPT_PESQUISA.md` e siga-o:
+   - Pesquise com WebSearch (e WebFetch quando precisar). No mínimo 2 fontes confiáveis.
+   - Confirme título pt-BR, autor, ano original, categoria e domínio público.
+   - Escreva 5 a 8 ideias-chave **parafraseadas** e a análise do canal (2 a 4 frases, com pelo menos uma crítica real).
+3. Grave no `book.yaml` (mantenha `slug` e `affiliate_link`):
+   - `title`, `author`, `year`, `category`, `public_domain`
+   - `notes`: as ideias-chave, uma por linha com "- "
+   - `personal_take`: a análise do canal
+   - `sources`: as URLs consultadas · `uncertainties`: o que não foi confirmado
+   - `content_origin: ai_draft`
+4. Mostre ao usuário um resumo curto (autor, ano, ideias, análise, incertezas) e siga direto para `/gerar-roteiro <slug>`, a não ser que ele peça para parar e revisar antes.
+5. Lembre que a aprovação final é dele: `uv run lem approve <slug>`. O checklist inclui confirmar a análise gerada por IA.
+
+## Se o usuário quiser dar a opinião dele
+Se ele disser que leu o livro ou quiser opinar: rode `lem new "<nome>" --entrevista`, faça a pesquisa dos metadados mesmo assim e entreviste-o (uma pergunta por vez): ideias que marcaram, do que discorda, para quem recomenda. Grave as respostas com as palavras dele e use `content_origin: human`. Opinião humana real é sempre melhor para o canal: ofereça isso uma vez, sem insistir.
 
 ## Regras
-- Não copie trechos do livro para as notas: resuma com as palavras do usuário.
-- Se o usuário só tiver lido um resumo, registre isso nas notas. O roteiro deve ter cautela com detalhes.
+- **Nunca invente experiência pessoal** ("quando li", "mudou minha vida", "eu apliquei"). Em `ai_draft`, a opinião é do canal, baseada em pesquisa.
+- Nada de memória sem fonte: se não achar fontes sobre o livro, pare e diga ao usuário.
+- Não copie trechos do livro nem de resenhas. Paráfrase sempre; frases longas e literárias são sinal de cópia.
+- Não preencha `affiliate_link` sem o usuário fornecer o link.

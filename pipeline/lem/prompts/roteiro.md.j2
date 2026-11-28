@@ -10,11 +10,21 @@ Entregar **uma promessa clara** (o "ângulo") e as ideias essenciais do livro, d
 - Título: {{ book.title }}
 - Autor: {{ book.author }}{% if book.year %} ({{ book.year }}){% endif %}
 - Categoria: {{ book.category }}
+{% if book.content_origin == "ai_draft" %}
+- Ideias-chave (rascunho pesquisado por IA a partir do nome do livro, revisado pelo apresentador):
+{{ book.notes }}
+- Análise do canal (use como base do `personal_take`):
+{{ book.personal_take }}
+{% if book.uncertainties %}- Pontos **não confirmados** na pesquisa (não os afirme no roteiro; se precisar citar, use `"confidence": "low"`):
+{% for u in book.uncertainties %}  - {{ u }}
+{% endfor %}{% endif %}
+**Importante:** o apresentador não escreveu notas de leitura próprias. Escreva a visão própria como **análise do canal** ("o ponto forte do livro é…", "a crítica mais comum é…", "na nossa leitura…"). **Nunca** invente experiência pessoal ou leitura ("quando eu li", "isso mudou minha vida", "eu apliquei e funcionou").
+{% else %}
 - Notas e destaques do apresentador:
 {{ book.notes }}
 - Opinião pessoal do apresentador (use como base do `personal_take`, mantendo o tom dele):
 {{ book.personal_take }}
-
+{% endif %}
 ## Estrutura obrigatória (nesta ordem)
 1. **hook** (≤ 15 s, ≤ 40 palavras): comece com uma pergunta provocativa, um dado surpreendente ou uma situação do dia a dia, e então faça a promessa do vídeo. Nunca comece com "Olá, pessoal" nem com "Neste vídeo".
 2. **context** (≤ 20 s): por que este livro importa, quem é o autor, uma frase.

@@ -109,7 +109,7 @@ Na pasta do projeto, abra o Claude Code (`claude`) e siga este fluxo:
 
 1. **Desenvolvimento (uma vez):** `/implementar-milestone` repetidamente, até os milestones M2–M6 estarem prontos (narração, render, interatividade, variação visual, Shorts, thumbnails, metadados). M7 (upload automático) e M8 (imagens IA) são opcionais.
 2. **Para cada livro:**
-   1. `/novo-livro "Título" Autor`: entrevista você e preenche suas notas e opinião
+   1. `/novo-livro "Nome do livro"`: pesquisa o livro só pelo nome (autor, ano, ideias-chave, análise crítica com fontes). Se você leu o livro e quer dar sua opinião, peça a entrevista
    2. `/gerar-roteiro <slug>`: escreve e valida o roteiro + Shorts
    3. `/revisar-conformidade <slug>`: políticas, direitos autorais e fatos
    4. **Você** revisa e aprova: `cd pipeline && uv run lem approve <slug>`

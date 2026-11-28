@@ -33,7 +33,7 @@
 ### 2.1 Funcionais
 | ID | Requisito |
 |---|---|
-| RF01 | Cadastrar um livro (título, autor, ano, categoria, notas/destaques do usuário, opinião pessoal). |
+| RF01 | Cadastrar um livro só pelo nome: a pesquisa preenche autor, ano, categoria, ideias-chave e uma análise crítica do canal (`content_origin: ai_draft`, com fontes). Alternativa: notas e opinião escritas pelo usuário (`human`). |
 | RF02 | Gerar um **roteiro estruturado em JSON** (schema da seção 6) com cenas tipadas: `hook`, `context`, `idea`, `story`, `quiz`, `self_check`, `challenge`, `recap`, `cta`. |
 | RF03 | **Portão de revisão humana:** o roteiro só avança com `status: approved`. Edição via arquivo ou CLI. |
 | RF04 | Sintetizar a narração por cena (TTS plugável) e gravar WAV + duração. |
@@ -163,7 +163,7 @@ class ImageProvider(Protocol):
 
 ## 5. Etapas do pipeline (detalhe)
 
-1. **ingest:** `lem new "Como Fazer Amigos e Influenciar Pessoas" --author "Dale Carnegie"` cria `book.yaml` com campos para **suas notas, destaques e opinião**. Essa entrada humana é o principal antídoto contra "conteúdo genérico".
+1. **ingest:** `lem new "Como Fazer Amigos e Influenciar Pessoas"` cria `book.yaml` e dispara a **pesquisa** (`lem research`): autor, ano, categoria, ideias-chave parafraseadas e uma análise crítica do canal, com fontes e incertezas registradas (`content_origin: ai_draft`). No modo grátis, a skill `/novo-livro` faz a pesquisa no Claude Code. O antídoto contra "conteúdo genérico" passa a ser a análise crítica com fontes + a revisão humana em `lem approve`, que pede confirmação extra para rascunhos de IA. Com `--entrevista`, o usuário escreve notas e opinião (`human`), o que continua sendo o melhor caso.
 2. **script:** o LLM gera `script.json` seguindo o schema (seção 6) e as diretrizes editoriais (`prompts/roteiro-system-prompt.md`). Validação Pydantic; se falhar, até 2 tentativas com o erro de validação no prompt. A duração estimada é de 150 palavras/min e precisa caber em 3–5 min.
 3. **review:** `lem approve <slug>` mostra o roteiro formatado no terminal e um checklist (fatos corretos? há opinião própria? citações ≤ 2 e curtas?). Só então grava `status: approved`.
 4. **tts:** um WAV por cena (cache por hash de texto+voz). Normaliza o áudio (−16 LUFS) e aplica um dicionário de pronúncia (`pronunciation.yaml`, ex.: "Carnegie" → "Cárnegui").

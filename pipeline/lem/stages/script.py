@@ -26,8 +26,12 @@ def render_prompt(book: Book) -> str:
 
 def run(slug: str) -> Path:
     book = load_book(slug)
-    if not book.notes.strip() or not book.personal_take.strip():
-        raise ValueError("Preencha 'notes' e 'personal_take' no book.yaml antes de gerar o roteiro.")
+    missing = book.missing_for_script()
+    if missing:
+        raise ValueError(
+            f"book.yaml incompleto: falta {', '.join(missing)}. "
+            f"Rode a pesquisa automática (lem research {slug} ou /novo-livro no Claude Code) ou preencha à mão."
+        )
     prompt = render_prompt(book)
     prompt_file = project_dir(slug) / "PROMPT_ROTEIRO.md"
     prompt_file.write_text(prompt, encoding="utf-8")
