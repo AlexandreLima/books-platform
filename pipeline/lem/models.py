@@ -283,6 +283,65 @@ class Script(BaseModel):
         return next(s for s in self.scenes if s.id == scene_id)
 
 
+# --------------------------------------------------------------------------- metadados do YouTube
+
+TITLE_MAX = 60
+TAGS_MAX_CHARS = 500  # limite do YouTube para a soma das tags
+
+
+class CommunityPoll(BaseModel):
+    question: str = Field(max_length=200)
+    options: list[str] = Field(min_length=2, max_length=5)
+
+
+class MainMetadataDraft(BaseModel):
+    """Parte criativa dos metadados do vídeo principal (LLM ou Claude Code); o pipeline monta a descrição."""
+
+    titles: list[str] = Field(
+        min_length=3, max_length=3, description="3 títulos ≤ 60 caracteres: curiosidade, benefício, número/lista."
+    )
+    intro: str = Field(
+        description="2 linhas de abertura da descrição: promessa do vídeo + título do livro e autor (palavra-chave)."
+    )
+    summary: str = Field(description="Resumo em 3 a 5 linhas, parafraseado, incluindo a opinião do canal.")
+    tags: list[str] = Field(min_length=10, max_length=15, description="10 a 15 tags em PT-BR, sem '#'.")
+    hashtags: list[str] = Field(default_factory=list, max_length=3, description="Até 3 hashtags, com '#'.")
+    pinned_comment: str = Field(description="Comentário fixado que repete a pergunta do CTA do vídeo.")
+    community_poll: CommunityPoll
+
+    @field_validator("titles")
+    @classmethod
+    def _titles_len(cls, v: list[str]) -> list[str]:
+        long = [t for t in v if len(t) > TITLE_MAX]
+        if long:
+            raise ValueError(f"títulos com mais de {TITLE_MAX} caracteres: {long}")
+        return v
+
+    @field_validator("tags")
+    @classmethod
+    def _tags_total(cls, v: list[str]) -> list[str]:
+        v = [t.lstrip("#").strip() for t in v]
+        if sum(len(t) for t in v) > TAGS_MAX_CHARS:
+            raise ValueError(f"as tags somam mais de {TAGS_MAX_CHARS} caracteres")
+        return v
+
+    @field_validator("hashtags")
+    @classmethod
+    def _hash(cls, v: list[str]) -> list[str]:
+        return [h if h.startswith("#") else f"#{h}" for h in (x.strip().replace(" ", "") for x in v)]
+
+
+class ShortMetadataDraft(BaseModel):
+    id: str
+    title: str = Field(max_length=100, description="Título do Short terminando em #shorts.")
+    description: str = Field(description="1 a 2 linhas que funcionam sozinhas e apontam para o vídeo completo.")
+
+
+class MetadataDraft(BaseModel):
+    main: MainMetadataDraft
+    shorts: list[ShortMetadataDraft] = Field(default_factory=list)
+
+
 # --------------------------------------------------------------------------- timeline (contrato com o renderer)
 
 

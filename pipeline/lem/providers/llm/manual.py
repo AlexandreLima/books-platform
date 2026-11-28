@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ...models import Book, BookResearch, Script
+from ...models import Book, BookResearch, MetadataDraft, Script
 
 
 class ManualLLM:
@@ -11,6 +11,9 @@ class ManualLLM:
 
     def research_book(self, book: Book, prompt: str) -> BookResearch | None:
         return None  # a etapa `research` grava PROMPT_PESQUISA.md; a skill /novo-livro faz a pesquisa
+
+    def generate_metadata(self, prompt: str, *, slug: str) -> MetadataDraft | None:
+        return None  # a etapa `metadata` grava PROMPT_METADADOS.md; a skill /metadados-youtube escreve o rascunho
 
     def complete_text(self, prompt: str, *, aux: bool = True) -> str:
         raise RuntimeError("Modo manual: use a skill /metadados-youtube no Claude Code.")

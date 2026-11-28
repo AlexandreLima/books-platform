@@ -12,6 +12,7 @@ from .io import load_script, require_approved, save_book
 from .models import Book
 from .stages import align as align_stage
 from .stages import approve as approve_stage
+from .stages import metadata as metadata_stage
 from .stages import pending
 from .stages import render as render_stage
 from .stages import research as research_stage
@@ -191,6 +192,26 @@ def thumbnails(slug: str) -> None:
         console.print(f"  {image}")
 
 
+@app.command()
+def metadata(slug: str) -> None:
+    """M6 — títulos, descrição com capítulos, tags, comentário fixado e enquete em out/metadata.json."""
+    try:
+        report = metadata_stage.run(slug)
+    except ValueError as e:
+        console.print(f"[red]{e}[/]")
+        raise typer.Exit(1) from e
+    for warning in report.warnings:
+        console.print(f"[yellow]Atenção:[/] {warning}")
+    if report.waiting_for_draft:
+        console.print(
+            f"Modo manual: prompt salvo em projects/{slug}/{metadata_stage.PROMPT_FILE}.\n"
+            f"No Claude Code, rode [bold]/metadados-youtube {slug}[/] para gravar {report.path} "
+            f"e depois rode de novo: lem metadata {slug}"
+        )
+        return
+    console.print(f"[green]Metadados prontos:[/] {report.path}")
+
+
 STAGES = {
     "tts": tts,
     "align": align,
@@ -199,6 +220,7 @@ STAGES = {
     "render": render,
     "shorts": lambda slug: shorts(slug, only=None, no_render=False),
     "thumbnails": thumbnails,
+    "metadata": metadata,
 }
 
 
