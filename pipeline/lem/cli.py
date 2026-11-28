@@ -14,6 +14,7 @@ from .stages import align as align_stage
 from .stages import approve as approve_stage
 from .stages import metadata as metadata_stage
 from .stages import pending
+from .stages import publish as publish_stage
 from .stages import render as render_stage
 from .stages import research as research_stage
 from .stages import script as script_stage
@@ -212,6 +213,35 @@ def metadata(slug: str) -> None:
     console.print(f"[green]Metadados prontos:[/] {report.path}")
 
 
+@app.command()
+def publish(
+    slug: str,
+    thumb: int = typer.Option(1, "--thumb", min=1, max=3, help="Thumbnail escolhida (out/thumb-N.png)."),
+    with_shorts: bool = typer.Option(False, "--shorts", help="Envia também os Shorts (out/short-<id>.mp4)."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Só mostra o que seria enviado (sem rede)."),
+    yes: bool = typer.Option(False, "--yes", help="Não pede confirmação antes do upload."),
+) -> None:
+    """M7 — upload SEMPRE privado para o YouTube (título, descrição, tags, thumbnail, legenda, IA marcada)."""
+    plan_report = publish_stage.run(slug, thumbnail=thumb, include_shorts=with_shorts, dry_run=True)
+    for item in plan_report.plan:
+        mark = "[dim](já enviado)[/]" if item.key in plan_report.skipped else ""
+        extras = ", ".join(x for x in ["thumbnail" if item.thumbnail else "", "legenda" if item.srt else ""] if x)
+        console.print(f"• {item.key}: {item.body['snippet']['title']!r} · {item.video.name} · {extras} {mark}")
+    pending_items = [i for i in plan_report.plan if i.key not in plan_report.skipped]
+    if dry_run or not pending_items:
+        console.print("Nada enviado." if dry_run else "Tudo já foi enviado (out/published.json).")
+        return
+    if not yes and not typer.confirm(f"Enviar {len(pending_items)} vídeo(s) como PRIVADO?"):
+        raise typer.Exit(1)
+    report = publish_stage.run(slug, thumbnail=thumb, include_shorts=with_shorts)
+    for key, video_id in report.uploaded.items():
+        console.print(f"[green]{key}[/] enviado (privado): {report.url(video_id)}")
+    console.print(
+        f"Custo total do projeto: US$ {report.total_usd:.3f}. Revise e publique/agende no YouTube Studio "
+        "(veja a skill /publicar-youtube)."
+    )
+
+
 STAGES = {
     "tts": tts,
     "align": align,
@@ -221,6 +251,7 @@ STAGES = {
     "shorts": lambda slug: shorts(slug, only=None, no_render=False),
     "thumbnails": thumbnails,
     "metadata": metadata,
+    "publish": publish,
 }
 
 

@@ -34,5 +34,5 @@ Depois, no Claude Code: `/implementar-milestone` para continuar o desenvolviment
 | M4 Interatividade (quiz, checklist, capítulos) | 🟡 componentes prontos; faltam capítulos e SFX |
 | M5 Variação visual (temas, variantes) | 🟡 3 temas; faltam fontes e variantes |
 | M6 Shorts, thumbnails e metadados | ✅ `lem shorts`, `lem thumbnails` e `lem metadata` (manual ou Claude Haiku) |
-| M7 Publicação via API | ⏳ |
+| M7 Publicação via API | ✅ `lem publish` (sempre privado, com `--dry-run`) |
 | M8 Imagens geradas por IA (opcional) | ⏳ |
