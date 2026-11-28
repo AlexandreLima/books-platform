@@ -151,3 +151,21 @@ def test_claude_provider_refusal_raises(timed_project):
 def test_estimate_usd():
     usage = SimpleNamespace(input_tokens=1_000_000, output_tokens=1_000_000, cache_read_input_tokens=0)
     assert estimate_usd("claude-haiku-5-5", usage) == pytest.approx(0.6)
+
+
+def test_channel_link_in_descriptions():
+    from conftest import EXAMPLE_DIR
+
+    from lem.models import Script
+
+    script = Script.model_validate_json((EXAMPLE_DIR / "script.json").read_text(encoding="utf-8"))
+    meta = metadata.compose(
+        script,
+        MetadataDraft.model_validate(DRAFT),
+        affiliate_link=None,
+        chapters=None,
+        music=None,
+        channel="@falandosobrelivros",
+    )
+    assert "https://www.youtube.com/@falandosobrelivros?sub_confirmation=1" in meta["main"]["description"]
+    assert all("youtube.com/@falandosobrelivros" in s["description"] for s in meta["shorts"])

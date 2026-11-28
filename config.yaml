@@ -52,6 +52,7 @@ whisper:
   aligner: auto           # auto (whisper se instalado, senão proporcional) | whisper | proportional
 
 youtube:
+  channel_handle: "@falandosobrelivros"   # https://www.youtube.com/@falandosobrelivros (link de inscrição na descrição)
   privacy_status: private # o pipeline NUNCA publica como public
   category_id: "27"       # Educação
   default_language: pt-BR
@@ -68,6 +69,6 @@ automation:
   max_script_attempts: 2    # roteiros gerados por dia antes de marcar o livro como Bloqueado
   backlog:                  # GitHub Project "books platform project" (token em GH_PROJECT_TOKEN no .env)
     owner: AlexandreLima
-    project_number: 0       # número na URL: github.com/users/AlexandreLima/projects/<número>
+    project_number: 2       # número na URL: github.com/users/AlexandreLima/projects/<número>
     status_field: Status
     statuses: { backlog: Backlog, in_progress: Em produção, scheduled: Agendado, blocked: Bloqueado }
