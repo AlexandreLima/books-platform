@@ -18,18 +18,25 @@ class AudioResult:
 class TTSProvider(Protocol):
     name: str
 
-    def synthesize(self, text: str, out_path: Path) -> AudioResult: ...
+    @property
+    def cache_key(self) -> str:
+        """Tudo o que muda o áudio além do texto (voz, modelo, instruções, velocidade)."""
+        ...
+
+    def synthesize(self, text: str, out_path: Path) -> AudioResult:
+        """Gera um WAV mono 16-bit em `out_path`."""
+        ...
 
 
-# Preço aproximado por 1M de caracteres (para cost.json). Confira a página oficial.
-PRICE_PER_MCHARS = {"kokoro": 0.0, "azure": 16.0, "openai": 15.0, "elevenlabs": 100.0}
+PROVIDERS = ("kokoro", "azure", "openai", "elevenlabs")
 
 
 def get_tts(cfg: dict[str, Any]) -> TTSProvider:
-    name = cfg["tts"]["provider"]
-    voice = cfg["tts"].get("voice", "")
-    if name not in PRICE_PER_MCHARS:
-        raise ValueError(f"tts.provider desconhecido: {name}")
+    tts_cfg = dict(cfg["tts"])
+    name = tts_cfg.get("provider", "")
+    if name not in PROVIDERS:
+        raise ValueError(f"tts.provider desconhecido: {name!r}. Opções: {', '.join(PROVIDERS)}")
+    tts_cfg.setdefault("speed", cfg.get("tts_common", {}).get("speed", 1.0))
     from . import impl
 
-    return impl.build(name, voice, speed=cfg.get("tts_common", {}).get("speed", 1.0))
+    return impl.build(name, tts_cfg)

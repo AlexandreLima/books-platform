@@ -7,3 +7,8 @@ Registre aqui **todo** asset adicionado em `assets/` (música, efeitos, fontes, 
 | _exemplo_ `music/calm-focus.mp3` | música | YouTube Audio Library | Livre para monetização | Ver a faixa |
 
 Fontes recomendadas: Google Fonts (OFL). Ícones: Iconify / Lucide (MIT) / Tabler (MIT). Música: YouTube Audio Library, Pixabay Music.
+
+## Vozes (TTS)
+| Provedor | Uso comercial | Observações |
+|---|---|---|
+| OpenAI TTS (`gpt-4o-mini-tts`, `tts-1`, `tts-1-hd`) | Permitido (o áudio gerado pertence a quem gera) | As políticas da OpenAI exigem informar ao público que a voz é gerada por IA: mantenha `youtube.synthetic_media: true` e "Narração gerada por IA" na descrição. Modelos desligados em 2027-01-06. |

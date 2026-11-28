@@ -9,12 +9,24 @@ presets:
     image: { provider: none }                      # motion graphics + ícones
   low_cost:
     llm:   { provider: claude, model: claude-sonnet-5-5, aux_model: claude-haiku-5-5 }
-    tts:   { provider: azure, voice: pt-BR-AntonioNeural }
+    tts:   { provider: azure, voice: pt-BR-AntonioNeural }   # alternativa: veja "TTS da OpenAI" abaixo
     image: { provider: none }
   premium:
     llm:   { provider: claude, model: claude-opus-5-5, aux_model: claude-haiku-5-5 }
     tts:   { provider: elevenlabs, voice: "" }     # preencha com o voice_id da sua voz
     image: { provider: fal, model: fal-ai/flux/dev }
+
+# --- TTS da OpenAI (opcional) -------------------------------------------------------------
+# Para usar em QUALQUER preset, descomente o bloco abaixo: ele sobrescreve o tts do preset.
+# Requer OPENAI_API_KEY no .env e `uv sync --extra low_cost`. Custo ≈ US$ 0,015/min (~US$ 0,07 por vídeo).
+# ATENÇÃO: a OpenAI desliga tts-1, tts-1-hd e gpt-4o-mini-tts em 2027-01-06.
+# tts:
+#   provider: openai
+#   voice: onyx               # alloy | ash | ballad | coral | echo | fable | onyx | nova | sage | shimmer | verse | marin | cedar
+#   model: gpt-4o-mini-tts    # gpt-4o-mini-tts (aceita instructions) | tts-1 | tts-1-hd (aceitam tts_common.speed)
+#   instructions: >-
+#     Fale em português do Brasil, com sotaque brasileiro neutro. Tom de narrador de vídeo educativo:
+#     caloroso, confiante e claro, ritmo moderado e pausas naturais entre as frases.
 
 tts_common:
   speed: 1.0

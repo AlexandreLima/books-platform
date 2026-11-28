@@ -28,7 +28,7 @@ premium = ["anthropic>=1.0", "elevenlabs>=1.0", "fal-client>=0.4", "faster-whisp
 youtube = ["google-api-python-client>=2.130", "google-auth-oauthlib>=1.2"]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "ruff>=0.6", "pyloudnorm>=0.1", "numpy>=1.26"]
 
 [project.scripts]
 lem = "lem.cli:app"

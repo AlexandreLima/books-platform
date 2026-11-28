@@ -13,6 +13,7 @@ from .models import Book
 from .stages import approve as approve_stage
 from .stages import pending
 from .stages import script as script_stage
+from .stages import tts as tts_stage
 
 app = typer.Typer(help="LivroEmMinutos: vídeos interativos de resumo de livros + Shorts.", no_args_is_help=True)
 console = Console()
@@ -72,6 +73,20 @@ def approve(slug: str, yes: bool = typer.Option(False, "--yes", help="Pula o che
         raise typer.Exit(1)
 
 
+@app.command()
+def tts(slug: str) -> None:
+    """M2 — narração por cena (providers/tts): um WAV por cena em projects/<slug>/audio/."""
+    report = tts_stage.run(slug)
+    console.print(
+        f"[green]Narração pronta[/] em {report.audio_dir} · {len(report.synthesized)} gerados, "
+        f"{len(report.cached)} do cache · {report.total_duration_s / 60:.1f} min de áudio · "
+        f"{report.chars} caracteres · ~US$ {report.usd:.3f}"
+    )
+
+
+STAGES = {"tts": tts}
+
+
 def _stage_cmd(stage: str):
     def cmd(slug: str) -> None:
         pending.run(stage, slug)
@@ -81,7 +96,8 @@ def _stage_cmd(stage: str):
 
 
 for _stage in [*ORDER, "publish"]:
-    app.command(name=_stage)(_stage_cmd(_stage))
+    if _stage not in STAGES:
+        app.command(name=_stage)(_stage_cmd(_stage))
 
 
 @app.command()
@@ -89,7 +105,10 @@ def run(slug: str) -> None:
     """Roda todas as etapas após a aprovação (até metadata; publish é sempre manual)."""
     for stage in ORDER:
         console.rule(stage)
-        pending.run(stage, slug)
+        if stage in STAGES:
+            STAGES[stage](slug)
+        else:
+            pending.run(stage, slug)
 
 
 @app.command()
