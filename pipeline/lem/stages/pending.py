@@ -5,10 +5,7 @@ from __future__ import annotations
 from ..io import require_approved
 
 MILESTONES = {
-    "align": "M2 — timestamps palavra a palavra (faster-whisper)",
     "visuals": "M3/M8 — ícones, ilustrações ou imagens geradas",
-    "timeline": "M3 — timeline.json (contrato com o renderer)",
-    "render": "M3 — render do vídeo principal com Remotion",
     "shorts": "M6 — timelines verticais + render dos Shorts",
     "thumbnails": "M6 — 3 variações de thumbnail (renderStill)",
     "metadata": "M6 — títulos, descrição com capítulos, tags, comentário fixado",

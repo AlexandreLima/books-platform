@@ -8,12 +8,15 @@ from rich.console import Console
 from slugify import slugify
 
 from .config import load_config, project_dir
-from .io import load_script, save_book
+from .io import load_script, require_approved, save_book
 from .models import Book
+from .stages import align as align_stage
 from .stages import approve as approve_stage
 from .stages import pending
+from .stages import render as render_stage
 from .stages import research as research_stage
 from .stages import script as script_stage
+from .stages import timeline as timeline_stage
 from .stages import tts as tts_stage
 
 app = typer.Typer(help="LivroEmMinutos: vídeos interativos de resumo de livros + Shorts.", no_args_is_help=True)
@@ -120,7 +123,46 @@ def tts(slug: str) -> None:
     )
 
 
-STAGES = {"tts": tts}
+@app.command()
+def align(slug: str) -> None:
+    """M2 — timestamps palavra a palavra de cada WAV (faster-whisper ou proporcional) em words/."""
+    report = align_stage.run(slug)
+    console.print(
+        f"[green]Legendas alinhadas[/] em {report.words_dir} · alinhador={report.aligner or '-'} · "
+        f"{len(report.aligned)} alinhados, {len(report.cached)} do cache"
+    )
+
+
+@app.command()
+def visuals(slug: str) -> None:
+    """M3/M8 — ícones, ilustrações ou imagens geradas (com image.provider=none, o renderer usa só o tema)."""
+    require_approved(slug)
+    provider = load_config().get("image", {}).get("provider", "none")
+    if provider != "none":
+        pending.run("visuals", slug)
+    console.print("image.provider=none: sem imagens geradas; as cenas usam o tema e o ícone padrão.")
+
+
+@app.command()
+def timeline(slug: str) -> None:
+    """M3 — monta timeline.json (contrato com o renderer) e out/chapters.txt."""
+    report = timeline_stage.run(slug)
+    console.print(
+        f"[green]Timeline pronta[/] em {report.path} · {report.duration_s:.1f} s · "
+        f"música={report.music or 'nenhuma (assets/music vazio)'}"
+    )
+    if report.warning:
+        console.print(f"[yellow]Atenção:[/] {report.warning}. Ajuste o roteiro antes de publicar.")
+
+
+@app.command()
+def render(slug: str) -> None:
+    """M3 — renderiza o vídeo principal com o Remotion em out/video.mp4."""
+    out = render_stage.run(slug)
+    console.print(f"[green]Vídeo pronto:[/] {out}")
+
+
+STAGES = {"tts": tts, "align": align, "visuals": visuals, "timeline": timeline, "render": render}
 
 
 def _stage_cmd(stage: str):

@@ -49,6 +49,7 @@ music:
 whisper:
   model: small            # tiny | base | small | medium
   language: pt
+  aligner: auto           # auto (whisper se instalado, senão proporcional) | whisper | proportional
 
 youtube:
   privacy_status: private # o pipeline NUNCA publica como public

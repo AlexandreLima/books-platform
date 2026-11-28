@@ -8,7 +8,10 @@ export const KaraokeCaption: React.FC<{ words: TimelineScene["words"]; theme: Th
 }) => {
   const frame = useCurrentFrame();
   if (words.length === 0) return null;
-  const current = Math.max(0, words.findIndex((w) => frame >= w.start_frame && frame < w.end_frame));
+  // Última palavra já iniciada: nas pausas entre palavras a legenda fica onde estava (não volta ao começo).
+  let current = 0;
+  for (let i = 0; i < words.length && words[i].start_frame <= frame; i++) current = i;
+  const speaking = frame >= words[current].start_frame && frame < words[current].end_frame;
   const start = Math.floor(current / 7) * 7;
   const windowWords = words.slice(start, start + 7);
   return (
@@ -18,7 +21,7 @@ export const KaraokeCaption: React.FC<{ words: TimelineScene["words"]; theme: Th
       color: theme.text, textShadow: "0 4px 18px rgba(0,0,0,.45)",
     }}>
       {windowWords.map((w, i) => {
-        const active = start + i === current;
+        const active = speaking && start + i === current;
         return (
           <span key={`${w.start_frame}-${i}`} style={{
             color: active ? theme.primary : theme.text, marginRight: "0.28em",
