@@ -33,6 +33,6 @@ Depois, no Claude Code: `/implementar-milestone` para continuar o desenvolviment
 | M3 Render do vídeo principal | 🟡 composições prontas; falta gerar o timeline a partir do pipeline |
 | M4 Interatividade (quiz, checklist, capítulos) | 🟡 componentes prontos; faltam capítulos e SFX |
 | M5 Variação visual (temas, variantes) | 🟡 3 temas; faltam fontes e variantes |
-| M6 Shorts, thumbnails e metadados | 🟡 composições prontas; faltam as etapas do pipeline |
+| M6 Shorts, thumbnails e metadados | 🟡 `lem shorts` pronto · ⏳ thumbnails e metadados |
 | M7 Publicação via API | ⏳ |
 | M8 Imagens geradas por IA (opcional) | ⏳ |

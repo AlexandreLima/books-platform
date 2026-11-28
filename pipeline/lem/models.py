@@ -184,6 +184,9 @@ class ShortSpec(BaseModel):
     id: str
     title: str = Field(max_length=100)
     hook_narration: str = Field(description="Gancho próprio do Short, ≤ 15 palavras, sintetizado à parte.")
+    hook_text: str = Field(
+        "", description="Texto grande na tela durante o gancho (≤ 7 palavras). Vazio: o pipeline deriva do gancho."
+    )
     scene_ids: list[str] = Field(min_length=1, max_length=3)
     cta_narration: str = "O resumo completo está no canal."
 
@@ -192,6 +195,13 @@ class ShortSpec(BaseModel):
     def _hook_len(cls, v: str) -> str:
         if count_words(v) > 15:
             raise ValueError("hook_narration do Short deve ter no máximo 15 palavras")
+        return v
+
+    @field_validator("hook_text")
+    @classmethod
+    def _hook_text_len(cls, v: str) -> str:
+        if count_words(v) > 7:
+            raise ValueError("hook_text do Short deve ter no máximo 7 palavras")
         return v
 
 

@@ -45,3 +45,23 @@ def test_python_timeline_matches_zod_schema(narrated_project):
     )
     assert result.returncode == 0, result.stderr or result.stdout
     assert result.stdout.startswith("ok:")
+
+
+def test_python_short_timeline_matches_zod_schema(narrated_project):
+    from lem.stages import shorts
+
+    reason = _node_ready()
+    if reason:
+        if os.environ.get("LEM_REQUIRE_CONTRACT") == "1":
+            pytest.fail(f"teste de contrato obrigatório: {reason}")
+        pytest.skip(reason)
+
+    align.run(SLUG, cfg=CFG)
+    for path in shorts.run(SLUG, cfg=CFG, render=False).timelines:
+        result = subprocess.run(
+            ["node", "--experimental-strip-types", "--no-warnings", "scripts/validate-timeline.mjs", str(path)],
+            cwd=RENDERER,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == 0, result.stderr or result.stdout

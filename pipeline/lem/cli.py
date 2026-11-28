@@ -16,6 +16,7 @@ from .stages import pending
 from .stages import render as render_stage
 from .stages import research as research_stage
 from .stages import script as script_stage
+from .stages import shorts as shorts_stage
 from .stages import timeline as timeline_stage
 from .stages import tts as tts_stage
 
@@ -162,7 +163,32 @@ def render(slug: str) -> None:
     console.print(f"[green]Vídeo pronto:[/] {out}")
 
 
-STAGES = {"tts": tts, "align": align, "visuals": visuals, "timeline": timeline, "render": render}
+@app.command()
+def shorts(
+    slug: str,
+    only: str = typer.Option(None, "--only", help="Gera só o Short com este id (ex.: short1)."),
+    no_render: bool = typer.Option(False, "--no-render", help="Só monta e valida os timelines verticais."),
+) -> None:
+    """M6 — Shorts verticais (gancho + cenas reaproveitadas + CTA, ≤ 59 s) em out/short-<id>.mp4."""
+    try:
+        report = shorts_stage.run(slug, only=only, render=not no_render)
+    except ValueError as e:
+        console.print(f"[red]{e}[/]")
+        raise typer.Exit(1) from e
+    for short_id, seconds in report.durations_s.items():
+        console.print(f"[green]{short_id}[/] · {seconds:.1f} s")
+    for video in report.videos:
+        console.print(f"[green]Short pronto:[/] {video}")
+
+
+STAGES = {
+    "tts": tts,
+    "align": align,
+    "visuals": visuals,
+    "timeline": timeline,
+    "render": render,
+    "shorts": lambda slug: shorts(slug, only=None, no_render=False),
+}
 
 
 def _stage_cmd(stage: str):

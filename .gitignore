@@ -24,6 +24,8 @@ projects/*/images/
 projects/*/out/
 projects/*/.cache/
 projects/*/words/
+projects/*/shorts/
+projects/*/timeline.json
 
 # SO / editores
 .DS_Store
