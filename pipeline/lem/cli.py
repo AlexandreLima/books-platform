@@ -17,6 +17,7 @@ from .stages import render as render_stage
 from .stages import research as research_stage
 from .stages import script as script_stage
 from .stages import shorts as shorts_stage
+from .stages import thumbnails as thumbnails_stage
 from .stages import timeline as timeline_stage
 from .stages import tts as tts_stage
 
@@ -181,6 +182,15 @@ def shorts(
         console.print(f"[green]Short pronto:[/] {video}")
 
 
+@app.command()
+def thumbnails(slug: str) -> None:
+    """M6 — 3 variações de thumbnail (1280x720) em out/thumb-1..3.png, com as cores do tema."""
+    report = thumbnails_stage.run(slug)
+    console.print(f"[green]Thumbnails prontas[/] ({report.title!r}):")
+    for image in report.images:
+        console.print(f"  {image}")
+
+
 STAGES = {
     "tts": tts,
     "align": align,
@@ -188,6 +198,7 @@ STAGES = {
     "timeline": timeline,
     "render": render,
     "shorts": lambda slug: shorts(slug, only=None, no_render=False),
+    "thumbnails": thumbnails,
 }
 
 
