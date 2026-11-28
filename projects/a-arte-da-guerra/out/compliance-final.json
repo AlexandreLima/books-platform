@@ -1,0 +1,22 @@
+{
+  "slug": "a-arte-da-guerra",
+  "phase": "final",
+  "at": "2026-11-28T23:28:55+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Nenhum blocker encontrado: título, descrição e shorts correspondem ao conteúdo, a voz sintética é avisada e não há link de afiliado da Amazon, então a declaração de Associado não é exigida. Há duas melhorias de metadados recomendadas (frase de palavra-chave na descrição e tags redundantes), que não impedem a publicação.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "\"A palavra-chave aqui é A Arte da Guerra, Sun Tzu: um clássico lido como guia de preparo e autoconhecimento.\"",
+      "fix": "Remover a frase que expõe a palavra-chave e deixar o título e o nome do livro aparecerem naturalmente no texto da descrição."
+    },
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Tags: \"resumo A Arte da Guerra\", \"A Arte da Guerra resumo\", \"livro Sun Tzu resumo\" (variações quase idênticas)",
+      "fix": "Manter apenas uma variação de 'resumo' e cortar tags genéricas como 'livros de negociação' para evitar aparência de tag stuffing."
+    }
+  ]
+}

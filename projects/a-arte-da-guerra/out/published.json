@@ -8,5 +8,17 @@
       "thumbnail não enviada (HTTP 403: o canal ainda não pode usar thumbnail personalizada). Verifique o canal em https://www.youtube.com/verify. Coloque-a no YouTube Studio.",
       "legenda não enviada (o upload parou na thumbnail, run 46199623513). Suba captions.srt no YouTube Studio."
     ]
+  },
+  "short1": {
+    "video_id": "7VOz128PH20",
+    "url": "https://youtu.be/7VOz128PH20",
+    "privacy": "private",
+    "publish_at": "2026-11-29T15:00:00Z"
+  },
+  "short2": {
+    "video_id": "bpd-_DbP7VI",
+    "url": "https://youtu.be/bpd-_DbP7VI",
+    "privacy": "private",
+    "publish_at": "2026-11-29T15:00:00Z"
   }
 }
