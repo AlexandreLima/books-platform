@@ -1,0 +1,16 @@
+{
+  "slug": "habitos-atomicos",
+  "phase": "final",
+  "at": "2026-11-29T13:50:51+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Sem problemas de conformidade nos metadados. O título e a thumbnail correspondem ao conteúdo e as tags são pertinentes. A descrição avisa que a narração é gerada por IA. Não há link de afiliado da Amazon, então as exigências de Amazon Associados e CONAR não se aplicam. O livro é de desenvolvimento pessoal, sem promessa de resultado, e o roteiro traz ressalvas honestas sobre os limites do método.",
+  "issues": [
+    {
+      "policy": "Monetização: mid-roll",
+      "severity": "warning",
+      "evidence": "faixa de 8 min, mas o vídeo tem 7.6 min",
+      "fix": "Abaixo de 8:00 o YouTube não libera anúncios no meio; aumente o roteiro na próxima vez."
+    }
+  ]
+}
