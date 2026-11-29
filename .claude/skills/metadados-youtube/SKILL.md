@@ -8,7 +8,7 @@ argument-hint: "<slug>"
 
 O pipeline divide o trabalho em duas partes:
 - **Criativa** (`out/metadata.draft.json`, schema `MetadataDraft` em `pipeline/lem/models.py`): títulos, abertura, resumo, tags, hashtags, comentário fixado, enquete e textos dos Shorts.
-- **Determinística** (`lem metadata`): monta a descrição final na ordem certa, com link de afiliado + declaração do Amazon Associados, capítulos validados (00:00, ≥ 3, ≥ 10 s cada), "🎙️ Narração gerada por IA." e o crédito da música (`assets/music/CREDITS.yaml`).
+- **Determinística** (`lem metadata`): monta a descrição final na ordem certa, com link de afiliado + declaração do Amazon Associados, capítulos validados (00:00, ≥ 3, ≥ 10 s cada), "🎙️ Narração gerada por IA.", o aviso "⚠️ Conteúdo educativo: não é recomendação de investimento…" quando a categoria do livro é de finanças, e o crédito da música (`assets/music/CREDITS.yaml`).
 
 ## Passos
 1. `cd pipeline && uv run lem metadata <slug>`.

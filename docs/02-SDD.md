@@ -258,6 +258,7 @@ class ImageProvider(Protocol):
 | Direito autoral do livro | O prompt proíbe transcrever trechos longos. No máximo 2 citações de até 25 palavras cada, com crédito. Sem capa original como fundo; arte própria com o título em tipografia. |
 | Licenças de assets | Só fontes OFL, ícones MIT/CC0, música da YouTube Audio Library e modelos Apache/MIT. Um arquivo `assets/LICENSES.md` registra a origem de cada asset. |
 | Fatos errados | Checklist de revisão. O LLM precisa marcar `"confidence": "low"` em afirmações duvidosas. |
+| Livro de finanças lido como recomendação | Categoria com finanças/investimento/dinheiro/economia/renda: `lem metadata` põe "⚠️ Conteúdo educativo: não é recomendação de investimento…" logo depois do link de afiliado; a revisão final bloqueia se faltar e o revisor por IA barra recomendação de ativo, corretora ou produto. |
 
 ---
 

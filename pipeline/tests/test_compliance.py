@@ -146,3 +146,19 @@ def test_final_passes_with_disclosures(produced):
     metadata.run(SLUG, cfg=CFG, llm=FakeLLM(MetadataDraft.model_validate(DRAFT)))
     report = compliance.run(SLUG, "final", cfg=cfg, llm=ReviewLLM())
     assert report.passed, report.issues
+
+
+def test_final_blocks_finance_book_without_notice(produced):
+    cfg = {**CFG, "video": {"fps": 30, "main": {"min_duration_s": 0, "max_duration_s": 9999}}}
+    book_yaml = produced / "book.yaml"
+    book_yaml.write_text(book_yaml.read_text(encoding="utf-8").replace("estratégia", "finanças"), encoding="utf-8")
+    meta_path = produced / "out" / "metadata.json"
+    meta = json.loads(meta_path.read_text())
+    meta["main"]["description"] = meta["main"]["description"].replace(metadata.FINANCE_NOTICE, "")
+    meta_path.write_text(json.dumps(meta, ensure_ascii=False))
+    report = compliance.run(SLUG, "final", cfg=cfg, llm=ReviewLLM())
+    assert any("Finanças" in i.policy for i in report.blockers)
+
+    metadata.run(SLUG, cfg=CFG, llm=FakeLLM(MetadataDraft.model_validate(DRAFT)))
+    report = compliance.run(SLUG, "final", cfg=cfg, llm=ReviewLLM())
+    assert not any("Finanças" in i.policy for i in report.issues)
