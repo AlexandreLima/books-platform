@@ -7,6 +7,13 @@ Gerador de **vídeos interativos de resumo de livros** (3–5 min, PT-BR) e **Sh
 - Animação em motion graphics com Remotion: vídeo 16:9, Shorts 9:16 e thumbnails
 - Revisão humana obrigatória e regras editoriais validadas em código, para evitar a política de "conteúdo repetitivo" do YouTube
 
+## Arquitetura
+![Arquitetura do vídeo diário: GitHub Project → GitHub Actions → lem daily → Remotion → YouTube agendado → @falandosobrelivros](docs/arquitetura.svg)
+
+Todo dia às 06:00 (Brasília) o GitHub Actions pega o próximo livro do backlog no GitHub Project e roda `lem daily`: pesquisa e roteiro com Claude, revisão de conformidade (refaz o roteiro até 2 vezes antes de bloquear), narração no Azure Speech, legendas com faster-whisper e timeline. O Remotion renderiza o vídeo principal, os Shorts e as thumbnails; depois vêm os metadados, a revisão final e o upload **privado com publicação agendada** para o dia seguinte às 12:00, o que deixa uma janela de veto no YouTube Studio. Detalhes em [`docs/05-automacao-diaria.md`](docs/05-automacao-diaria.md).
+
+Para editar o desenho, abra [excalidraw.com](https://excalidraw.com) e use **Abrir** com [`docs/arquitetura.excalidraw`](docs/arquitetura.excalidraw) (o próprio `arquitetura.svg` também carrega a cena). Depois exporte de novo como SVG com "Incorporar cena" ligado.
+
 ## Começo rápido
 ```bash
 cd pipeline && uv sync && uv run pytest && uv run lem validate a-arte-da-guerra
@@ -18,6 +25,7 @@ Depois, no Claude Code: `/implementar-milestone` para continuar o desenvolviment
 | Arquivo | Conteúdo |
 |---|---|
 | [`docs/04-guia-passo-a-passo.md`](docs/04-guia-passo-a-passo.md) | **Comece aqui:** contas, serviços pagos, API do YouTube, afiliação Amazon, monetização |
+| [`docs/05-automacao-diaria.md`](docs/05-automacao-diaria.md) | Vídeo diário automático: backlog, Actions, conformidade, agendamento |
 | [`docs/02-SDD.md`](docs/02-SDD.md) | Especificação técnica: requisitos, arquitetura, schema, milestones |
 | [`docs/01-pesquisa-de-mercado.md`](docs/01-pesquisa-de-mercado.md) | Ferramentas grátis e baratas, custos, regras do YouTube |
 | [`docs/03-afiliados-e-impulsionamento.md`](docs/03-afiliados-e-impulsionamento.md) | Amazon Associados e custo de impulsionar vídeos |
