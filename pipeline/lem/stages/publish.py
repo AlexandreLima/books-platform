@@ -161,6 +161,24 @@ def _status(yt: dict[str, Any], publish_at: str | None = None) -> dict[str, Any]
     return status
 
 
+def _paid_placement(yt: dict[str, Any], entry: dict[str, Any]) -> dict[str, Any] | None:
+    """Marca "inclui promoção paga" (paidProductPlacementDetails) quando há link de afiliado na descrição.
+
+    A comissão do Amazon Associados é uma forma de endosso remunerado; o YouTube pede essa marcação além do
+    aviso na descrição. Desligue com youtube.paid_promotion_with_affiliate: false.
+    """
+    if entry.get("affiliate") and yt.get("paid_promotion_with_affiliate", True):
+        return {"hasPaidProductPlacement": True}
+    return None
+
+
+def _body(snippet: dict[str, Any], status: dict[str, Any], paid: dict[str, Any] | None) -> dict[str, Any]:
+    body = {"snippet": snippet, "status": status}
+    if paid:
+        body["paidProductPlacementDetails"] = paid
+    return body
+
+
 def _snippet(title: str, description: str, tags: list[str], yt: dict[str, Any]) -> dict[str, Any]:
     lang = yt.get("default_language", "pt-BR")
     return {
@@ -205,7 +223,11 @@ def build_plan(
         Upload(
             "main",
             out / "video.mp4",
-            {"snippet": _snippet(title, main["description"], main["tags"], yt), "status": _status(yt, publish_at)},
+            _body(
+                _snippet(title, main["description"], main["tags"], yt),
+                _status(yt, publish_at),
+                _paid_placement(yt, main),
+            ),
             srt,
             thumb,
         )
@@ -219,7 +241,7 @@ def build_plan(
             short_srt = out / f"captions-{short['id']}.srt"
             short_srt.write_text(timeline_srt(Timeline.model_validate_json(tl_file.read_text("utf-8"))), "utf-8")
             snippet = _snippet(short["title"], short["description"], short["tags"], yt)
-            body = {"snippet": snippet, "status": _status(yt, publish_at)}
+            body = _body(snippet, _status(yt, publish_at), _paid_placement(yt, short))
             plan.append(Upload(short["id"], video, body, short_srt))
     return plan
 
@@ -301,7 +323,9 @@ def resumable_upload(request: Any, *, sleep: Callable[[float], None] = time.slee
 
 def upload_video(youtube: Any, item: Upload, ledger: QuotaLedger, *, media=media_file, sleep=time.sleep) -> str:
     request = youtube.videos().insert(
-        part="snippet,status", body=item.body, media_body=media(item.video, "video/mp4", resumable=True)
+        part=",".join(item.body),  # snippet,status[,paidProductPlacementDetails]
+        body=item.body,
+        media_body=media(item.video, "video/mp4", resumable=True),
     )
     response = resumable_upload(request, sleep=sleep)
     ledger.add(inserts=1)

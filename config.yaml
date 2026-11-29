@@ -57,6 +57,7 @@ youtube:
   category_id: "27"       # Educação
   default_language: pt-BR
   synthetic_media: true   # marcar conteúdo alterado/sintético quando usar voz de IA realista
+  paid_promotion_with_affiliate: true   # com link de afiliado, marca "inclui promoção paga" no upload
 
 # --- Vídeo diário automático (lem daily) ------------------------------------------------------
 automation:

@@ -31,9 +31,10 @@ from ..models import (
     Visual,
     count_words,
 )
+from ..palette import video_theme
 from .metadata import short_title
 from .render import RENDERER_DIR, render_timeline
-from .timeline import SCENE_PADDING_S, load_theme, music_src, place, scene_audio
+from .timeline import SCENE_PADDING_S, music_src, place, scene_audio
 
 END_PADDING_S = 0.6
 CTA_TEXT = "Resumo completo no canal"
@@ -108,7 +109,7 @@ def build(slug: str, script: Script, spec: ShortSpec, cfg: dict[str, Any]) -> Ti
         height=int(short.get("height", 1920)),
         duration_frames=cursor,
         title=short_title(script.book.title),  # faixa do topo: só o nome do livro, sem o subtítulo
-        theme=load_theme(script.theme_id),
+        theme=video_theme(slug, script.theme_id),
         music_src=music_src(slug, cfg),
         ducking_db=float(cfg.get("music", {}).get("ducking_db", -20)),
         chapters=[],

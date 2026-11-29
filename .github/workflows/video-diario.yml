@@ -8,7 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       book:
-        description: "Opcional: produzir este livro em vez do próximo do backlog"
+        description: "Opcional: produzir este livro em vez do próximo do backlog (\"Livro — Autor\")"
+        required: false
+        default: ""
+      affiliate_link:
+        description: "Opcional: link amzn.to do livro (vai na descrição do vídeo e dos Shorts, com a divulgação)"
         required: false
         default: ""
 
@@ -70,8 +74,12 @@ jobs:
         working-directory: pipeline
         env:
           BOOK: ${{ inputs.book }}
+          AFFILIATE_LINK: ${{ inputs.affiliate_link }}
         run: |
-          if [ -n "$BOOK" ]; then uv run lem daily --book "$BOOK"; else uv run lem daily; fi
+          args=()
+          [ -n "$BOOK" ] && args+=(--book "$BOOK")
+          [ -n "$AFFILIATE_LINK" ] && args+=(--affiliate-link "$AFFILIATE_LINK")
+          uv run lem daily "${args[@]}"
 
       - name: Guardar o estado no repositório
         if: always()

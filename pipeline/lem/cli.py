@@ -326,7 +326,12 @@ def youtube_login() -> None:
 
 @app.command()
 def daily(
-    book: str = typer.Option(None, "--book", help="Produz este livro em vez de pegar o próximo do backlog."),
+    book: str = typer.Option(
+        None, "--book", help='Produz este livro em vez do próximo do backlog ("Livro" ou "Livro — Autor").'
+    ),
+    affiliate_link: str = typer.Option(
+        None, "--affiliate-link", help="Link amzn.to do livro (grava em affiliate_link no book.yaml)."
+    ),
     dry_run: bool = typer.Option(False, "--dry-run", help="Só mostra qual livro seria produzido hoje."),
 ) -> None:
     """Vídeo do dia de ponta a ponta: backlog → pesquisa → roteiro → conformidade → vídeo → upload agendado."""
@@ -337,7 +342,7 @@ def daily(
         item = Backlog(load_config()).next_item()
         console.print(f"Próximo: [bold]{item.title}[/] ({item.status})" if item else "Backlog vazio.")
         return
-    result = Daily(console=console).run(book=book)
+    result = Daily(console=console, affiliate_link=affiliate_link).run(book=book)
     if result.status == "blocked":
         raise typer.Exit(2)
     for key, url in result.urls.items():

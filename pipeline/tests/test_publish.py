@@ -237,3 +237,20 @@ def test_thumbnail_refused_is_a_warning_and_video_is_recorded(ready_project, led
     assert published["main"]["video_id"] == report.uploaded["main"]
     assert published["main"]["warnings"] == report.warnings["main"]
     assert ledger.units == 3 * 400  # thumbnail recusada não conta na cota
+
+
+def test_affiliate_marks_paid_promotion_on_main_and_shorts(ready_project):
+    meta_path = ready_project / "out" / "metadata.json"
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    meta["main"]["affiliate"] = True
+    for short in meta["shorts"]:
+        short["affiliate"] = True
+    meta_path.write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    plan = publish.build_plan(SLUG, CFG, include_shorts=True)
+    assert all(u.body["paidProductPlacementDetails"] == {"hasPaidProductPlacement": True} for u in plan)
+    off = {**CFG, "youtube": {**CFG.get("youtube", {}), "paid_promotion_with_affiliate": False}}
+    assert all("paidProductPlacementDetails" not in u.body for u in publish.build_plan(SLUG, off, include_shorts=True))
+
+
+def test_no_affiliate_no_paid_promotion(ready_project):
+    assert all("paidProductPlacementDetails" not in u.body for u in publish.build_plan(SLUG, CFG, include_shorts=True))

@@ -114,8 +114,10 @@ class Daily:
         console: Console | None = None,
         stages: dict[str, Callable[..., Any]] | None = None,
         now: datetime | None = None,
+        affiliate_link: str | None = None,
     ) -> None:
         self.cfg = cfg or load_config()
+        self.affiliate_link = (affiliate_link or "").strip() or None
         self.auto = self.cfg.get("automation", {})
         self.console = console or Console()
         self.now = now
@@ -143,6 +145,10 @@ class Daily:
         if not book_path(slug).exists():
             save_book(Book(slug=slug, title=title, author=author))
         book = load_book(slug)
+        if self.affiliate_link and book.affiliate_link != self.affiliate_link:
+            self.log(f"link de afiliado: {self.affiliate_link}")
+            book = book.model_copy(update={"affiliate_link": self.affiliate_link})
+            save_book(book)
         if book.missing_for_script():
             self.log(f"pesquisa: {title}")
             out = self.stages["research"](slug)
@@ -209,9 +215,7 @@ class Daily:
     def run(self, backlog: Backlog | None = None, *, book: str | None = None) -> DailyResult:
         with single_run():
             if book:
-                from slugify import slugify
-
-                return self.run_slug(slugify(book), book)
+                return self.run_requested(book, backlog)
             backlog = backlog or Backlog(self.cfg)
             done = published_books()
             for item in backlog.candidates():
@@ -232,6 +236,26 @@ class Daily:
                 return self.run_item(backlog, item)
             self.log("backlog vazio: nada para produzir hoje")
             return DailyResult("", "idle", "Backlog vazio.")
+
+    def run_requested(self, book: str, backlog: Backlog | None = None) -> DailyResult:
+        """Livro pedido à mão (--book), mesmo fora do backlog: usa o card dele ou cria um, para o
+        acompanhamento no Project ser igual ao do vídeo diário. Sem acesso ao Project, produz assim mesmo."""
+        from slugify import slugify
+
+        title, _, author = (x.strip() for x in book.partition(" — "))
+        try:
+            backlog = backlog or Backlog(self.cfg)
+            key = book_key(title)
+            item = next((i for i in backlog.items() if book_key(i.book_title) == key), None)
+            if item is None:
+                card = f"{title} — {author}" if author else title
+                item_id = backlog.add(card, "Pedido à mão (lem daily --book).")
+                item = Item(item_id, card, None, "DraftIssue", "", body="Pedido à mão (lem daily --book).")
+                self.log(f"card criado no Project: {card}")
+        except Exception as e:  # noqa: BLE001 - sem token/permissão: o vídeo não depende do card
+            self.log(f"aviso: sem card no Project ({e})")
+            return self.run_slug(slugify(title), title, author)
+        return self.run_item(backlog, item)
 
     def run_item(self, backlog: Backlog, item: Item) -> DailyResult:
         self.log(f"livro do dia: [bold]{item.title}[/] ({item.slug})")

@@ -90,6 +90,10 @@ def test_affiliate_link_comes_with_notice(timed_project):
     data = json.loads(metadata.run(SLUG, cfg=CFG, llm=FakeLLM(MetadataDraft.model_validate(DRAFT))).path.read_text())
     desc = data["main"]["description"]
     assert f"📚 Livro: https://amzn.to/abc\n{metadata.AFFILIATE_NOTICE}" in desc
+    assert data["main"]["affiliate"] is True
+    for short in data["shorts"]:  # o Short também leva o link com a divulgação de afiliado
+        assert f"📚 Livro: https://amzn.to/abc\n{metadata.AFFILIATE_NOTICE}" in short["description"]
+        assert short["affiliate"] is True
 
 
 def test_invalid_chapters_are_omitted_with_warning(timed_project):

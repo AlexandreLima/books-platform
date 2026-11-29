@@ -31,7 +31,8 @@ PROMPT_FILE = "PROMPT_METADADOS.md"
 DRAFT_FILE = "metadata.draft.json"
 AI_NOTICE = "🎙️ Narração gerada por IA."
 AFFILIATE_NOTICE = (
-    "Link de afiliado. Como Associado da Amazon, ganho com compras qualificadas (sem custo extra para você)."
+    "Link de afiliado: posso receber comissão por compras feitas por ele, sem custo extra para você. "
+    "Como Associado da Amazon, ganho com compras qualificadas."
 )
 FINANCE_NOTICE = (
     "⚠️ Conteúdo educativo: não é recomendação de investimento nem consultoria financeira. "
@@ -183,11 +184,20 @@ def compose(
         if "#shorts" not in title.lower():
             title = f"{title} #shorts"[:100]
         full = f"▶ Resumo completo no canal: {channel_url(channel)}" if channel else "▶ Resumo completo no canal."
-        lines = [d.description.strip() if d else "", full, AI_NOTICE]
+        lines = [d.description.strip() if d else ""]
+        if affiliate_link:  # divulgação junto do link, também no Short
+            lines.append(f"📚 Livro: {affiliate_link}\n{AFFILIATE_NOTICE}")
+        lines += [full, AI_NOTICE]
         if music:
             lines.append(f"🎵 {music}")
         shorts.append(
-            {"id": spec.id, "title": title, "description": "\n".join(x for x in lines if x), "tags": main.tags}
+            {
+                "id": spec.id,
+                "title": title,
+                "description": "\n".join(x for x in lines if x),
+                "tags": main.tags,
+                "affiliate": bool(affiliate_link),
+            }
         )
 
     return {
@@ -198,6 +208,7 @@ def compose(
             "tags": main.tags,
             "pinned_comment": main.pinned_comment,
             "community_poll": main.community_poll.model_dump(),
+            "affiliate": bool(affiliate_link),
         },
         "shorts": shorts,
     }
