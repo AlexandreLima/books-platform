@@ -367,6 +367,26 @@ class Script(BaseModel):
         return next(s for s in self.scenes if s.id == scene_id)
 
 
+class ScriptDraft(Script):
+    """Schema enviado ao Claude (structured outputs) para gerar o roteiro.
+
+    A API recusa schemas com mais de 24 campos opcionais ("Schema is too complex"). Aqui os campos que o
+    modelo sempre deve escrever viram obrigatórios; o resultado é convertido em `Script`.
+    """
+
+    title_hook: str = Field(
+        description="Gancho do título, escrito ANTES do roteiro: resultado + condição que surpreende, 3 a 8 "
+        "palavras. O título final é '<nome do livro>: <title_hook>' e o hook espelha essa promessa."
+    )
+    target_minutes: int = Field(
+        ge=MIN_TARGET_MINUTES,
+        le=MAX_TARGET_MINUTES,
+        description="Faixa de duração do vídeo: N a N+1 minutos (use a do livro).",
+    )
+    thumbnail_text: str = Field(max_length=40, description="Texto grande da thumbnail (2–4 palavras).")
+    sources: list[str] = Field(description="URLs que sustentam o roteiro (as mesmas do book.yaml).")
+
+
 # --------------------------------------------------------------------------- conformidade
 
 

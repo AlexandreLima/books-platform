@@ -8,7 +8,7 @@ import pytest
 from pydantic import ValidationError
 
 from lem import config
-from lem.models import Book, BookResearch, Script
+from lem.models import Book, BookResearch, Script, ScriptDraft
 from lem.providers.llm.claude import ClaudeLLM, estimate_usd
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -69,7 +69,8 @@ def test_script_comes_back_as_draft_with_fallback_enabled():
     out = llm_with(beta).generate_script(BOOK, "prompt")
     assert out.status == "draft"
     call = beta.parse_calls[0]
-    assert call["output_format"] is Script and call["fallbacks"] == "default"
+    assert call["output_format"] is ScriptDraft and call["fallbacks"] == "default"
+    assert type(out) is Script
     assert call["model"] == "claude-sonnet-5-5"
 
 
@@ -141,3 +142,35 @@ def test_research_without_web_results_fails():
 def test_estimate_includes_web_searches():
     usage = SimpleNamespace(input_tokens=0, output_tokens=0, server_tool_use=SimpleNamespace(web_search_requests=3))
     assert estimate_usd("claude-sonnet-5-5", usage) == pytest.approx(0.03)
+
+
+def _schema_counts(model) -> tuple[int, int]:
+    """(campos opcionais, uniões) do schema que o SDK envia em output_format."""
+    from anthropic.lib._parse._transform import transform_schema
+
+    optional = unions = 0
+
+    def walk(node):
+        nonlocal optional, unions
+        if isinstance(node, dict):
+            unions += "anyOf" in node
+            if "properties" in node:
+                optional += len(set(node["properties"]) - set(node.get("required", [])))
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    walk(transform_schema(model))
+    return optional, unions
+
+
+def test_structured_output_schemas_fit_api_limits():
+    """A API recusa com 'Schema is too complex' acima de 24 opcionais ou 16 uniões (quebrou o daily de 29/11)."""
+    pytest.importorskip("anthropic")
+    from lem.models import ComplianceReview, MetadataDraft, ScriptDraft
+
+    for model in (ScriptDraft, BookResearch, MetadataDraft, ComplianceReview):
+        optional, unions = _schema_counts(model)
+        assert optional <= 24 and unions <= 16, f"{model.__name__}: {optional} opcionais, {unions} uniões"

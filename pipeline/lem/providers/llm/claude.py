@@ -19,7 +19,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from ... import cost
-from ...models import Book, BookResearch, ComplianceReview, MetadataDraft, Script
+from ...models import Book, BookResearch, ComplianceReview, MetadataDraft, Script, ScriptDraft
 
 # US$ por 1M de tokens (entrada, saída). Atualize junto com a tabela de preços da Anthropic.
 PRICES = {
@@ -126,7 +126,7 @@ class ClaudeLLM:
                     max_tokens=16000,
                     system=SCRIPT_SYSTEM,
                     messages=messages,
-                    output_format=Script,
+                    output_format=ScriptDraft,  # Script tem opcionais demais para a API
                     betas=[FALLBACK_BETA],
                     fallbacks="default",
                 )
@@ -143,9 +143,10 @@ class ClaudeLLM:
                 continue
             _check_stop(response, "gerar o roteiro")
             self._record(book.slug, "script", self.model, response.usage)
-            script = response.parsed_output
-            if script is None:
+            draft = response.parsed_output
+            if draft is None:
                 raise RuntimeError("O Claude não devolveu um roteiro. Rode de novo: lem script " + book.slug)
+            script = Script.model_validate(draft.model_dump())
             script.status = "draft"  # nunca nasce aprovado: quem aprova é o portão (lem approve)
             return script
         raise RuntimeError(f"O roteiro falhou na validação {MAX_SCRIPT_ATTEMPTS} vezes. Último erro:\n{last_error}")
