@@ -41,6 +41,21 @@ class FakeBeta:
             raise result
         return result
 
+    def stream(self, **kw):
+        beta = self
+
+        class _Stream:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def get_final_message(self):
+                return beta.parse(**kw)
+
+        return _Stream()
+
     def create(self, **kw):
         self.create_calls.append(kw)
         return self.create_results.pop(0)
@@ -72,6 +87,7 @@ def test_script_comes_back_as_draft_with_fallback_enabled():
     assert call["output_format"] is ScriptDraft and call["fallbacks"] == "default"
     assert type(out) is Script
     assert call["model"] == "claude-sonnet-5-5"
+    assert call["max_tokens"] == 64000  # o thinking adaptativo conta em max_tokens
 
 
 def test_script_retries_with_the_validation_errors():

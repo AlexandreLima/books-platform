@@ -66,6 +66,11 @@ def _check_stop(response: Any, what: str) -> None:
         raise RuntimeError(f"Resposta cortada ao {what} (max_tokens). Rode de novo.")
 
 
+# O Sonnet/Opus 5.5 pensam por padrão (thinking adaptativo) e o raciocínio conta em max_tokens.
+# Com 16k o roteiro de 5–9 min era cortado; 64k exige streaming para não estourar o timeout HTTP.
+MAX_OUTPUT_TOKENS = 64000
+
+
 def _text(response: Any) -> str:
     return "\n".join(b.text for b in response.content if getattr(b, "type", "") == "text").strip()
 
@@ -114,6 +119,11 @@ class ClaudeLLM:
             cache_read_input_tokens=getattr(usage, "cache_read_input_tokens", 0) or 0,
         )
 
+    def _parse_streamed(self, **kwargs: Any) -> Any:
+        """messages.parse com streaming: permite max_tokens alto sem timeout HTTP."""
+        with self.client.beta.messages.stream(max_tokens=MAX_OUTPUT_TOKENS, **kwargs) as stream:
+            return stream.get_final_message()
+
     # ------------------------------------------------------------------ roteiro
 
     def generate_script(self, book: Book, prompt: str) -> Script | None:
@@ -121,9 +131,8 @@ class ClaudeLLM:
         last_error = ""
         for _attempt in range(MAX_SCRIPT_ATTEMPTS):
             try:
-                response = self.client.beta.messages.parse(
+                response = self._parse_streamed(
                     model=self.model,
-                    max_tokens=16000,
                     system=SCRIPT_SYSTEM,
                     messages=messages,
                     output_format=ScriptDraft,  # Script tem opcionais demais para a API
@@ -188,9 +197,8 @@ class ClaudeLLM:
         if not visited or not report:
             raise RuntimeError(f"A pesquisa de '{book.title}' não encontrou fontes na web. Confira o nome do livro.")
 
-        parsed = self.client.beta.messages.parse(
+        parsed = self._parse_streamed(
             model=self.model,
-            max_tokens=8000,
             system=RESEARCH_SYSTEM,
             messages=[
                 {
@@ -220,7 +228,7 @@ class ClaudeLLM:
         data = data.split("## JSON Schema", 1)[0]
         response = self.client.messages.parse(
             model=self.aux_model,
-            max_tokens=4000,
+            max_tokens=16000,  # o Haiku 5.5 também pensa por padrão
             system=[{"type": "text", "text": instructions.strip(), "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": f"## Livro{data}" if data else prompt}],
             output_format=MetadataDraft,
@@ -239,9 +247,8 @@ class ClaudeLLM:
     def review_compliance(self, prompt: str, *, slug: str) -> ComplianceReview | None:
         # modelo principal: é um julgamento de risco; instruções fixas no system (cacheáveis)
         instructions, _, data = prompt.partition("## Material para revisar")
-        response = self.client.beta.messages.parse(
+        response = self._parse_streamed(
             model=self.model,
-            max_tokens=8000,
             system=[{"type": "text", "text": instructions.strip(), "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": f"## Material para revisar{data}" if data else prompt}],
             output_format=ComplianceReview,
