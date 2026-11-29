@@ -16,6 +16,7 @@ Idempotente: rodar de novo retoma de onde parou (as etapas usam cache). Um lock 
 from __future__ import annotations
 
 import fcntl
+import json
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
@@ -25,7 +26,8 @@ from zoneinfo import ZoneInfo
 
 from rich.console import Console
 
-from .backlog import Backlog, Item
+from . import config
+from .backlog import Backlog, Item, book_key
 from .config import ROOT, load_config
 from .io import book_path, load_book, load_script, save_book, script_path
 from .models import Book
@@ -56,6 +58,25 @@ class DailyResult:
     message: str = ""
     urls: dict[str, str] = field(default_factory=dict)
     publish_at: str | None = None
+
+
+def published_books() -> dict[str, str]:
+    """book_key -> slug dos livros cujo vídeo principal já subiu (out/published.json com "main")."""
+    done: dict[str, str] = {}
+    for pub in config.PROJECTS_DIR.glob("*/out/published.json"):
+        try:
+            if "main" not in json.loads(pub.read_text(encoding="utf-8")):
+                continue
+        except (OSError, ValueError):
+            continue
+        slug = pub.parent.parent.name
+        try:
+            title = load_book(slug).title
+        except Exception:  # noqa: BLE001 - book.yaml ausente/antigo: usa o slug
+            title = slug
+        done[book_key(title)] = slug
+        done.setdefault(book_key(slug), slug)
+    return done
 
 
 def publish_at(cfg: dict[str, Any], now: datetime | None = None) -> str:
@@ -192,11 +213,25 @@ class Daily:
 
                 return self.run_slug(slugify(book), book)
             backlog = backlog or Backlog(self.cfg)
-            item = backlog.next_item()
-            if item is None:
-                self.log("backlog vazio: nada para produzir hoje")
-                return DailyResult("", "idle", "Backlog vazio.")
-            return self.run_item(backlog, item)
+            done = published_books()
+            for item in backlog.candidates():
+                key = book_key(item.book_title)
+                if key in done or item.slug in done.values():
+                    slug = done.get(key, item.slug)
+                    self.log(f"pulando [bold]{item.title}[/]: o livro já foi publicado ({slug})")
+                    backlog.set_status(item, "scheduled")
+                    try:  # comentar numa issue pode exigir uma permissão que o token não tem
+                        backlog.note(
+                            item,
+                            f"### Pulado em {datetime.now():%d/%m/%Y %H:%M}\nEste livro já foi publicado "
+                            f"(projects/{slug}/out/published.json). Para refazer, apague esse registro.",
+                        )
+                    except Exception as e:  # noqa: BLE001
+                        self.log(f"aviso: não consegui anotar o card ({e})")
+                    continue
+                return self.run_item(backlog, item)
+            self.log("backlog vazio: nada para produzir hoje")
+            return DailyResult("", "idle", "Backlog vazio.")
 
     def run_item(self, backlog: Backlog, item: Item) -> DailyResult:
         self.log(f"livro do dia: [bold]{item.title}[/] ({item.slug})")
