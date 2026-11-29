@@ -98,12 +98,27 @@ def is_finance(category: str | None) -> bool:
 def render_prompt(script: Script, chapters: list[str]) -> str:
     env = Environment(loader=FileSystemLoader(PROMPTS_DIR), undefined=StrictUndefined, autoescape=False)
     schema = json.dumps(MetadataDraft.model_json_schema(), ensure_ascii=False, indent=1)
-    body = env.get_template("metadados.md.j2").render(script=script, chapters=chapters)
+    body = env.get_template("metadados.md.j2").render(
+        script=script, chapters=chapters, book_name=short_title(script.book.title)
+    )
     return f"{body}\n## JSON Schema de `MetadataDraft`\n```json\n{schema}\n```\n"
 
 
 def _fold(text: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).casefold()
+
+
+def short_title(title: str) -> str:
+    """Nome do livro sem o subtítulo: "Hábitos Atômicos: um método fácil..." vira "Hábitos Atômicos".
+
+    É o termo que as pessoas buscam e cabe no título de 70 caracteres junto com o gancho.
+    """
+    title = title.strip()
+    for sep in (":", " — ", " – ", " - ", " | "):
+        head = title.split(sep, 1)[0].strip()
+        if head and head != title:
+            title = head
+    return title
 
 
 def book_first(title: str, book_title: str, *, limit: int = 100) -> str:
@@ -121,10 +136,11 @@ def book_first(title: str, book_title: str, *, limit: int = 100) -> str:
 def main_titles(script: Script, titles: list[str]) -> list[str]:
     """Títulos do vídeo com o nome do livro na frente. Se o roteiro trouxe `title_hook` (escrito antes do
     roteiro, e que o hook espelha), a 1ª opção é "<Livro>: <title_hook>", desde que caiba em 70 caracteres."""
-    out = [book_first(t, script.book.title) for t in titles]
+    name = short_title(script.book.title)
+    out = [book_first(t, name) for t in titles]
     hook = script.title_hook.strip().rstrip(".")
     if hook:
-        packaged = book_first(f"{script.book.title}: {hook}", script.book.title)
+        packaged = book_first(f"{name}: {hook}", name)
         if len(packaged) <= TITLE_MAX:
             out = [packaged] + [t for t in out if _fold(t) != _fold(packaged)][: len(titles) - 1]
     return out
@@ -163,7 +179,7 @@ def compose(
     shorts = []
     for spec in script.shorts:
         d = by_id.get(spec.id)
-        title = book_first(d.title if d else spec.title, script.book.title)
+        title = book_first(d.title if d else spec.title, short_title(script.book.title))
         if "#shorts" not in title.lower():
             title = f"{title} #shorts"[:100]
         full = f"▶ Resumo completo no canal: {channel_url(channel)}" if channel else "▶ Resumo completo no canal."

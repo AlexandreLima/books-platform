@@ -193,3 +193,26 @@ def test_title_hook_becomes_first_title():
     titles = meta["main"]["titles"]
     assert titles[0] == "A Arte da Guerra: Vencer sem brigar no trabalho"
     assert len(titles) == 3 and all(t.startswith("A Arte da Guerra") for t in titles)
+
+
+def test_long_subtitle_is_dropped_from_titles():
+    """book.yaml traz o título com subtítulo; o título do vídeo usa só o nome (cabe em 70 caracteres)."""
+    from test_models import modern
+
+    from lem.models import TITLE_MAX, MetadataDraft, Script
+    from lem.stages.metadata import compose, render_prompt, short_title
+
+    long_title = "Hábitos Atômicos: um método fácil e comprovado de criar bons hábitos e se livrar dos maus"
+    assert short_title(long_title) == "Hábitos Atômicos"
+    assert short_title("A Arte da Guerra") == "A Arte da Guerra"
+    assert short_title("Essencialismo — A disciplinada busca por menos") == "Essencialismo"
+
+    data = modern(5)
+    data["book"] = {**data["book"], "title": long_title}
+    script = Script.model_validate(data)
+    assert '"Hábitos Atômicos"' in render_prompt(script, [])
+    meta = compose(script, MetadataDraft.model_validate(DRAFT), affiliate_link=None, chapters=None, music=None)
+    titles = meta["main"]["titles"]
+    assert all(t.startswith("Hábitos Atômicos: ") and "um método" not in t for t in titles)
+    assert len(titles[0]) <= TITLE_MAX
+    assert all(s["title"].startswith("Hábitos Atômicos: ") for s in meta["shorts"])
