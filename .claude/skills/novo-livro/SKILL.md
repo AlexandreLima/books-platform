@@ -23,6 +23,7 @@ O usuário pode dar **só o nome do livro**. O sistema descobre o resto. A difer
    - `notes`: as ideias-chave, uma por linha com "- "
    - `personal_take`: a análise do canal
    - `sources`: as URLs consultadas · `uncertainties`: o que não foi confirmado
+   - `target_minutes`: faixa de duração de 5 a 8 (o vídeo terá de N a N+1 min; critérios no prompt) · `angle_hint`: ângulo e tipo de abertura
    - `content_origin: ai_draft`
 4. Mostre ao usuário um resumo curto (autor, ano, ideias, análise, incertezas) e siga direto para `/gerar-roteiro <slug>`, a não ser que ele peça para parar e revisar antes.
 5. Aprovação: `uv run lem approve <slug> --auto` (revisão automática de conformidade) ou o checklist humano `uv run lem approve <slug>`.

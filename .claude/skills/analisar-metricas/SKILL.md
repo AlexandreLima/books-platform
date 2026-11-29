@@ -12,4 +12,4 @@ argument-hint: "<slug ou 'canal'>"
 4. Entregue até 5 recomendações priorizadas, cada uma com: o problema (com número), a hipótese, a mudança concreta (arquivo + trecho, ex.: `pipeline/lem/prompts/roteiro.md.j2`) e como medir.
 5. Só edite prompts ou temas com o OK do usuário. Mudança nas diretrizes afeta todos os próximos vídeos do `lem daily`; mudanças de política vão em `pipeline/lem/prompts/conformidade.md.j2`.
 
-Referências de saúde (aproximadas): CTR 4–10%, retenção aos 30 s > 70%, retenção média > 40% em vídeos de 3–5 min.
+Referências de saúde (aproximadas): CTR 4–10%, retenção aos 30 s > 70%, retenção aos 30 s abaixo de 60% = gancho falhou; duração média assistida > 40% (meta de 60%+ na faixa ágil de 5–7 min).

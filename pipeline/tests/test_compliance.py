@@ -146,3 +146,56 @@ def test_final_passes_with_disclosures(produced):
     metadata.run(SLUG, cfg=CFG, llm=FakeLLM(MetadataDraft.model_validate(DRAFT)))
     report = compliance.run(SLUG, "final", cfg=cfg, llm=ReviewLLM())
     assert report.passed, report.issues
+
+
+def _modern_project(project, **update):
+    from test_models import modern
+
+    data = modern(5)
+    data.update(update)
+    (project / "script.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    return load_script(SLUG)
+
+
+def test_generic_opening_blocks(project):
+    script = _modern_project(project)
+    script.scenes[0].narration = "No mundo moderno, todo mundo briga. Hoje você aprende a vencer sem lutar."
+    save_script(SLUG, script)
+    report = compliance.run(SLUG, "script", cfg={}, llm=ReviewLLM())
+    assert any("abertura genérica" in i.policy for i in report.blockers)
+    assert "abertura genérica" in report.feedback()
+
+
+def test_vague_statistics_block(project):
+    script = load_script(SLUG)
+    script.scenes[3].narration += " Estudos mostram que isso funciona."
+    save_script(SLUG, script)
+    report = compliance.run(SLUG, "script", cfg={}, llm=ReviewLLM())
+    assert any("fonte vaga" in i.policy for i in report.blockers)
+
+
+def test_style_slop_only_warns(project):
+    script = load_script(SLUG)
+    script.scenes[2].narration += " Sem pressa. Sem medo. Sem desculpas. Um método poderoso e revolucionário."
+    script.scenes[3].narration += " Aqui está o que ninguém te conta sobre estratégia."
+    save_script(SLUG, script)
+    report = compliance.run(SLUG, "script", cfg={}, llm=ReviewLLM())
+    slop = [i for i in report.issues if i.policy == "Qualidade: anti-slop"]
+    assert report.passed
+    assert {"warning"} == {i.severity for i in slop}
+    text = " ".join(i.evidence for i in slop)
+    assert "Sem pressa" in text and "poderoso" in text and "Aqui está o que" in text
+
+
+def test_clean_example_has_no_slop_blockers(project):
+    report = compliance.run(SLUG, "script", cfg={}, llm=ReviewLLM())
+    assert not [i for i in report.blockers if "abertura" in i.policy or "vaga" in i.policy]
+
+
+def test_review_prompt_shows_title_hook_and_tier(project):
+    _modern_project(project)
+    llm = ReviewLLM()
+    compliance.run(SLUG, "script", cfg={}, llm=llm)
+    assert "Vencer sem brigar no trabalho" in llm.reviews[0]
+    assert "5 a 6 min" in llm.reviews[0]
+    assert "anti-slop" in llm.reviews[0]

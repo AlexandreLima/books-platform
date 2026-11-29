@@ -1,6 +1,6 @@
 ---
 name: roteirista
-description: Roteirista de vídeos de resumo de livros em PT-BR. Escreve ou reescreve o script.json (vídeo principal de 3–5 min + Shorts) a partir do PROMPT_ROTEIRO.md e do book.yaml, seguindo o schema e as regras editoriais. No pipeline diário o roteiro sai pela API (lem script); use este agente no modo grátis ou para corrigir um roteiro bloqueado pela conformidade.
+description: Roteirista de vídeos de resumo de livros em PT-BR. Escreve ou reescreve o script.json (vídeo principal de 5–9 min + Shorts) a partir do PROMPT_ROTEIRO.md e do book.yaml, seguindo o schema e as regras editoriais. No pipeline diário o roteiro sai pela API (lem script); use este agente no modo grátis ou para corrigir um roteiro bloqueado pela conformidade.
 tools: Read, Write, Edit, Bash, Grep, Glob
 model: opus
 ---

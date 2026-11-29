@@ -114,6 +114,8 @@ def research(sources):
         key_ideas=["Conheça a si e ao inimigo.", "Vença sem lutar.", "Planeje antes de agir."],
         critical_take="Clássico conciso. A crítica comum é a linguagem militar. Vale para quem gosta de estratégia.",
         sources=sources,
+        target_minutes=5,
+        angle_hint="Aplicar os princípios a conflitos de trabalho.",
     )
 
 

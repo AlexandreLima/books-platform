@@ -16,12 +16,13 @@ O vídeo é produzido por um pipeline automático: você é o portão que substi
 8. **Amazon Associados (Brasil)**: se há link de afiliado, a descrição precisa trazer a declaração "Como Associado da Amazon, ganho com compras qualificadas" (ou equivalente claro); proibido citar preço, desconto ou "oferta por tempo limitado"; proibido usar a marca Amazon como se fosse o canal ou sugerir parceria oficial.
 9. **CONAR / publicidade**: comissão de afiliado precisa ser divulgada de forma clara e próxima ao link; nada de recomendação disfarçada.
 10. **Feito para crianças**: o público é adulto; sinalize se o conteúdo parecer direcionado a crianças.
+11. **Qualidade editorial (anti-slop e retenção)**: o roteiro precisa soar escrito por gente, não por molde. Procure: frases curtas dramáticas sem nexo ("Sem X. Sem Y. Sem Z."), abuso de dois-pontos e travessões, aberturas genéricas ("No mundo moderno", "A maioria das pessoas não sabe"), "Não se trata de X, mas sim de Y" repetido, estatísticas inventadas ou vagas ("73% das pessoas", "estudos mostram"), superlativos vazios ("revolucionário", "poderoso"), tom professoral ("o que ninguém te conta") e dados sem impacto prático. Confira também: a 1ª frase do hook espelha o gancho do título; o open loop aberto no começo é fechado antes do fim; as ideias se ligam por causa e efeito (mas/portanto), não como lista; o fechamento não tem despedida. Estatística inventada ou sem fonte é `blocker` (política 6); abertura com saudação, vinheta ou frase genérica é `blocker`; o resto desta política é `warning`.
 
 ## Como classificar
 - `blocker`: violação provável ou risco concreto de strike, desmonetização, reprovação no YPP ou quebra do contrato da Amazon. O vídeo não sai até corrigir.
 - `warning`: melhoria recomendada que não impede a publicação.
 - Cite a evidência exata (trecho ou campo) e uma correção acionável. Se estiver tudo certo, devolva `issues` vazio.
-- Fase desta revisão: **{{ phase }}** ({% if phase == "script" %}roteiro antes da narração: foque nas políticas 1, 3, 5, 6 e 7{% else %}vídeo pronto: foque em metadados, título, descrição e divulgações (2, 4, 8, 9){% endif %}).
+- Fase desta revisão: **{{ phase }}** ({% if phase == "script" %}roteiro antes da narração: foque nas políticas 1, 3, 5, 6, 7 e 11{% else %}vídeo pronto: foque em metadados, título, descrição e divulgações (2, 4, 8, 9){% endif %}).
 
 ## Material para revisar
 
@@ -34,7 +35,9 @@ O vídeo é produzido por um pipeline automático: você é o portão que substi
 {% endfor %}{% endif %}
 ### Roteiro
 - Ângulo: {{ script.angle }}
-- Análise do canal (personal_take): {{ script.personal_take }}
+{% if script.title_hook %}- Gancho do título (escrito antes do roteiro): {{ script.title_hook }}{% if script.thumbnail_text %} · thumbnail: {{ script.thumbnail_text }}{% endif %}
+{% endif %}{% if script.target_minutes %}- Faixa de duração: {{ script.target_minutes }} a {{ script.target_minutes + 1 }} min ({{ script.total_words }} palavras)
+{% endif %}- Análise do canal (personal_take): {{ script.personal_take }}
 {% for s in script.scenes %}- [{{ s.id }} · {{ s.type.value }}{% if s.confidence == "low" %} · confiança baixa{% endif %}] {{ s.spoken_text }}{% if s.quote %} (citação: "{{ s.quote }}"){% endif %}
 {% endfor %}
 {% if script.shorts %}### Shorts

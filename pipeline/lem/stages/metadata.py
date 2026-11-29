@@ -22,7 +22,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from ..config import PROMPTS_DIR, ROOT, load_config, project_dir
 from ..io import load_book, require_approved, write_json
-from ..models import MetadataDraft, Script, Timeline
+from ..models import TITLE_MAX, MetadataDraft, Script, Timeline
 from ..providers.llm import get_llm
 from .timeline import chapters_txt, timeline_path
 
@@ -105,6 +105,18 @@ def book_first(title: str, book_title: str, *, limit: int = 100) -> str:
     return f"{book_title}: {title}"[:limit]
 
 
+def main_titles(script: Script, titles: list[str]) -> list[str]:
+    """Títulos do vídeo com o nome do livro na frente. Se o roteiro trouxe `title_hook` (escrito antes do
+    roteiro, e que o hook espelha), a 1ª opção é "<Livro>: <title_hook>", desde que caiba em 70 caracteres."""
+    out = [book_first(t, script.book.title) for t in titles]
+    hook = script.title_hook.strip().rstrip(".")
+    if hook:
+        packaged = book_first(f"{script.book.title}: {hook}", script.book.title)
+        if len(packaged) <= TITLE_MAX:
+            out = [packaged] + [t for t in out if _fold(t) != _fold(packaged)][: len(titles) - 1]
+    return out
+
+
 def channel_url(handle: str) -> str:
     return f"https://www.youtube.com/{handle if handle.startswith('@') else '@' + handle}"
 
@@ -148,7 +160,7 @@ def compose(
 
     return {
         "main": {
-            "titles": [book_first(t, script.book.title) for t in main.titles],
+            "titles": main_titles(script, main.titles),
             "selected_title": 0,
             "description": "\n\n".join(blocks) + "\n",
             "tags": main.tags,

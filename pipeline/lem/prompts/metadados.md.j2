@@ -4,7 +4,9 @@ Gere os metadados criativos do vídeo e dos Shorts abaixo. O pipeline monta a de
 
 ## Regras
 - `titles`: exatamente 3, cada um com no máximo 70 caracteres e **todos começando pelo nome exato do livro** ("{{ script.book.title }}"), porque é o que as pessoas buscam. Depois do nome vem um gancho curto:
-  1. promessa do vídeo: `{{ script.book.title }}: <ideia central em poucas palavras> | Resumo`
+{% if script.title_hook %}  1. o título já escolhido antes do roteiro (o vídeo abre espelhando essa promessa): `{{ script.book.title }}: {{ script.title_hook }}`
+{% else %}  1. promessa do vídeo: `{{ script.book.title }}: <resultado + condição que surpreende, 3 a 8 palavras>`
+{% endif %}
   2. autor + benefício: `{{ script.book.title }} ({{ script.book.author }}): <o que a pessoa ganha>`
   3. número/lista: `{{ script.book.title }}: <N> lições/ideias para <situação real>`
   Nada de clickbait que o vídeo não entrega, nem caixa alta.

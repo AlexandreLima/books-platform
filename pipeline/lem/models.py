@@ -12,15 +12,39 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"  # roteiro (script.json)
+TIMELINE_SCHEMA_VERSION = "1.0"  # contrato com renderer/src/schema.ts
 WORDS_PER_MINUTE = 150
-MIN_WORDS, MAX_WORDS = 450, 750
+# Duração dinâmica (SDD §6.1): o livro cai numa faixa de N a N+1 minutos, N = target_minutes (5 a 8).
+MIN_TARGET_MINUTES, MAX_TARGET_MINUTES = 5, 8
+MIDROLL_MINUTES = 8  # a partir de 8:00 o YouTube libera anúncios no meio do vídeo
+MIN_WORDS, MAX_WORDS = MIN_TARGET_MINUTES * WORDS_PER_MINUTE, (MAX_TARGET_MINUTES + 1) * WORDS_PER_MINUTE
+LEGACY_WORDS = (450, 750)  # roteiros schema 1.0 (vídeos de 3 a 5 min já publicados)
+HOOK_MAX_WORDS, HOOK_FIRST_SENTENCE_MAX_WORDS = 40, 25
+TITLE_HOOK_MAX_WORDS, THUMBNAIL_MAX_WORDS = 8, 4
 MAX_QUOTES, MAX_QUOTE_WORDS = 2, 25
 SHORT_MAX_SECONDS = 59
 
 
 def count_words(text: str) -> int:
     return len(re.findall(r"\b[\wÀ-ÿ'-]+\b", text))
+
+
+def sentences(text: str) -> list[str]:
+    return [p.strip() for p in re.split(r"(?<=[.!?])\s+", text.strip()) if p.strip()]
+
+
+def word_budget(target_minutes: int) -> tuple[int, int]:
+    """Palavras da narração para a faixa de `target_minutes` a `target_minutes + 1` minutos (150 palavras/min)."""
+    return target_minutes * WORDS_PER_MINUTE, (target_minutes + 1) * WORDS_PER_MINUTE
+
+
+TargetMinutes = Field(
+    None,
+    ge=MIN_TARGET_MINUTES,
+    le=MAX_TARGET_MINUTES,
+    description="Faixa de duração do vídeo: N a N+1 minutos (5 = ágil, 8 = estendida com mid-roll).",
+)
 
 
 # --------------------------------------------------------------------------- livro
@@ -52,6 +76,15 @@ class Book(BaseModel):
     uncertainties: list[str] = Field(
         default_factory=list, description="Pontos que a pesquisa não confirmou; o roteiro deve evitá-los."
     )
+    target_minutes: int | None = TargetMinutes
+    angle_hint: str = Field(
+        "", description="Estratégia editorial sugerida pela pesquisa (ângulo, tipo de abertura, o que evitar)."
+    )
+
+    @property
+    def minutes(self) -> int:
+        """Faixa usada no roteiro (padrão: a ágil, 5 a 6 min)."""
+        return self.target_minutes or MIN_TARGET_MINUTES
 
     def missing_for_script(self) -> list[str]:
         """O que falta no book.yaml para gerar o roteiro (lista vazia = pronto)."""
@@ -84,6 +117,16 @@ class BookResearch(BaseModel):
     )
     sources: list[str] = Field(min_length=1)
     uncertainties: list[str] = Field(default_factory=list)
+    target_minutes: int = Field(
+        ge=MIN_TARGET_MINUTES,
+        le=MAX_TARGET_MINUTES,
+        description="Faixa de duração: 5 (tese direta/aforístico) a 8 (bestseller denso, finanças, psicologia; "
+        "libera mid-roll). O vídeo terá de N a N+1 minutos.",
+    )
+    angle_hint: str = Field(
+        description="1 a 2 frases: ângulo editorial, tipo de abertura (dilema, cena no meio da história, custo de "
+        "ignorar o problema) e o que evitar."
+    )
 
     @field_validator("key_ideas")
     @classmethod
@@ -106,6 +149,9 @@ class BookResearch(BaseModel):
                 "sources": self.sources,
                 "uncertainties": self.uncertainties,
                 "content_origin": "ai_draft",
+                # faixa escolhida à mão no book.yaml tem prioridade sobre a da pesquisa
+                "target_minutes": book.target_minutes or self.target_minutes,
+                "angle_hint": self.angle_hint,
             }
         )
 
@@ -219,7 +265,13 @@ class Script(BaseModel):
     )
     book: BookRef
     angle: str
+    title_hook: str = Field(
+        "",
+        description="Gancho do título, escrito ANTES do roteiro: resultado + condição que surpreende, 3 a 8 "
+        "palavras. O título final é '<nome do livro>: <title_hook>' e o hook espelha essa promessa.",
+    )
     theme_id: str = "warm-editorial"
+    target_minutes: int | None = TargetMinutes
     target_duration_s: int = 270
     scenes: list[Scene]
     shorts: list[ShortSpec] = Field(default_factory=list, max_length=3)
@@ -227,8 +279,19 @@ class Script(BaseModel):
     personal_take: str
     affiliate_link: str | None = None
     thumbnail_text: str = Field(
-        "", max_length=40, description="Texto grande da thumbnail (2–5 palavras). Vazio: usa o on_screen_text do hook."
+        "", max_length=40, description="Texto grande da thumbnail (2–4 palavras). Vazio: usa o on_screen_text do hook."
     )
+
+    @property
+    def legacy(self) -> bool:
+        """Roteiro do formato antigo (schema 1.0, 3 a 5 min), mantido válido para o histórico do canal."""
+        return self.schema_version == "1.0"
+
+    @property
+    def word_range(self) -> tuple[int, int]:
+        if self.legacy:
+            return LEGACY_WORDS
+        return word_budget(self.target_minutes or MIN_TARGET_MINUTES)
 
     # ---------------- regras editoriais (SDD §6) ----------------
     @model_validator(mode="after")
@@ -241,8 +304,15 @@ class Script(BaseModel):
             errors.append("ids de cena duplicados")
         if not types or types[0] != SceneType.HOOK:
             errors.append("a primeira cena deve ser 'hook'")
-        elif count_words(self.scenes[0].narration) > 40:
-            errors.append("o hook deve ter no máximo 40 palavras (≈ 15 s)")
+        else:
+            hook = self.scenes[0].narration
+            if count_words(hook) > HOOK_MAX_WORDS:
+                errors.append(f"o hook deve ter no máximo {HOOK_MAX_WORDS} palavras (≈ 15 s)")
+            first = sentences(hook)[:1]
+            if not self.legacy and first and count_words(first[0]) > HOOK_FIRST_SENTENCE_MAX_WORDS:
+                errors.append(
+                    f"a 1ª frase do hook deve ter no máximo {HOOK_FIRST_SENTENCE_MAX_WORDS} palavras (quebra de padrão)"
+                )
         n_ideas = types.count(SceneType.IDEA)
         if not 3 <= n_ideas <= 5:
             errors.append(f"são necessárias 3 a 5 cenas 'idea' (há {n_ideas})")
@@ -258,8 +328,19 @@ class Script(BaseModel):
             errors.append("personal_take é obrigatório (antídoto contra conteúdo repetitivo)")
 
         words = self.total_words
-        if not MIN_WORDS <= words <= MAX_WORDS:
-            errors.append(f"narração com {words} palavras; o intervalo é {MIN_WORDS}–{MAX_WORDS}")
+        lo, hi = self.word_range
+        if not lo <= words <= hi:
+            faixa = "" if self.legacy else f" para a faixa de {self.target_minutes or MIN_TARGET_MINUTES} min"
+            errors.append(f"narração com {words} palavras; o intervalo{faixa} é {lo}–{hi}")
+        if not self.legacy:
+            if self.target_minutes is None:
+                errors.append(f"target_minutes é obrigatório ({MIN_TARGET_MINUTES} a {MAX_TARGET_MINUTES})")
+            if not self.title_hook.strip():
+                errors.append("title_hook é obrigatório (gancho do título, escrito antes do roteiro)")
+            elif count_words(self.title_hook) > TITLE_HOOK_MAX_WORDS:
+                errors.append(f"title_hook deve ter no máximo {TITLE_HOOK_MAX_WORDS} palavras")
+            if count_words(self.thumbnail_text) > THUMBNAIL_MAX_WORDS:
+                errors.append(f"thumbnail_text deve ter no máximo {THUMBNAIL_MAX_WORDS} palavras")
 
         quotes = [s for s in self.scenes if s.quote]
         if len(quotes) > MAX_QUOTES:
@@ -409,7 +490,7 @@ class Theme(BaseModel):
 
 
 class Timeline(BaseModel):
-    schema_version: str = SCHEMA_VERSION
+    schema_version: str = TIMELINE_SCHEMA_VERSION
     format: Literal["main", "short"] = "main"
     fps: int = 30
     width: int

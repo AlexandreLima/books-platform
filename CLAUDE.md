@@ -1,6 +1,6 @@
 # CLAUDE.md — LivroEmMinutos
 
-Gerador de vídeos interativos (3–5 min, 16:9) de resumo de livros em **português do Brasil** + **Shorts verticais** (9:16, ≤ 59 s) + thumbnails, para YouTube.
+Gerador de vídeos interativos (5–9 min conforme o livro, 16:9) de resumo de livros em **português do Brasil** + **Shorts verticais** (9:16, ≤ 59 s) + thumbnails, para YouTube.
 Especificação: `docs/02-SDD.md`. Pesquisa: `docs/01-pesquisa-de-mercado.md`. Passo a passo operacional: `docs/04-guia-passo-a-passo.md`. Vídeo diário automático: `docs/05-automacao-diaria.md`. **Leia o SDD antes de implementar qualquer etapa.**
 
 ## Estrutura
@@ -42,7 +42,7 @@ projects/<slug>/     book.yaml, script.json (versionados) + audio/, out/ (ignora
 - **Publicação:** o upload é sempre `private`. No `lem daily` ele sai agendado (`publishAt`, dia seguinte às 12h de Brasília) e o usuário pode vetar no YouTube Studio; nunca publique como `public` direto por código.
 - Vídeo com link de afiliado precisa da declaração "Como Associado da Amazon, ganho com compras qualificadas"; narração por IA sempre com `containsSyntheticMedia` e aviso na descrição.
 - Livro criado só pelo nome = `content_origin: ai_draft`: notas e análise geradas por pesquisa, com `sources`. A opinião é **do canal**; nunca invente leitura ou experiência pessoal do apresentador.
-- O roteiro precisa de `personal_take`, 3–5 ideias, quiz, self_check/challenge, recap antes do cta, 450–750 palavras e ≤ 2 citações curtas. Tudo isso é validado em `models.py`.
+- O roteiro precisa de `personal_take`, 3–5 ideias, quiz, self_check/challenge, recap antes do cta, `title_hook`, palavras dentro da faixa `target_minutes` (5→750–900 … 8→1.200–1.350) e ≤ 2 citações curtas. Roteiros `schema_version: "1.0"` (3–5 min, 450–750 palavras) continuam válidos como histórico. Tudo isso é validado em `models.py`.
 - Shorts: 1–3 por livro, gancho ≤ 15 palavras, reaproveitam cenas do vídeo principal, funcionam sozinhos e ficam com ≤ 59 s.
 - Mudou `Timeline` em `models.py`? Mude `renderer/src/schema.ts` junto e mantenha o teste de contrato.
 - Segredos só em `.env` / `.secrets/` (ignorados) e nos secrets do repositório (Actions). Nunca leia nem commite esses arquivos.

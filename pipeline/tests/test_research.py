@@ -34,6 +34,8 @@ def research(**over) -> BookResearch:
         ),
         sources=["https://pt.wikipedia.org/wiki/O_Poder_do_H%C3%A1bito"],
         uncertainties=["Não confirmei o número de capítulos."],
+        target_minutes=7,
+        angle_hint="Abordagem investigativa pelos estudos de caso; diferenciar de Hábitos Atômicos.",
     )
     data.update(over)
     return BookResearch(**data)
@@ -67,6 +69,17 @@ def test_research_fills_book_as_ai_draft():
     assert book.title == "O Poder do Hábito"
     assert book.notes.startswith("- Hábitos seguem")
     assert book.missing_for_script() == []
+    assert book.target_minutes == 7 and book.minutes == 7
+    assert "investigativa" in book.angle_hint
+
+
+def test_manual_target_minutes_wins_over_research():
+    book = research().apply_to(Book(slug="x", title="x", target_minutes=8))
+    assert book.target_minutes == 8
+
+
+def test_book_without_target_uses_agile_tier():
+    assert Book(slug="x", title="x").minutes == 5
 
 
 def test_ai_draft_requires_sources():

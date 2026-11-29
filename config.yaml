@@ -38,7 +38,7 @@ tts_common:
 
 video:
   fps: 30
-  main:      { width: 1920, height: 1080, min_duration_s: 180, max_duration_s: 300 }
+  main:      { width: 1920, height: 1080, min_duration_s: 270, max_duration_s: 570 }   # 5–9 min (faixa por livro: target_minutes)
   short:     { width: 1080, height: 1920, max_duration_s: 59, count: 3 }
   thumbnail: { width: 1280, height: 720, variants: 3 }
 
