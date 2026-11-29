@@ -160,11 +160,14 @@ def compose(
     music: str | None,
     channel: str | None = None,
     category: str | None = None,
+    buy_link: str | None = None,
 ) -> dict[str, Any]:
     main = draft.main
     blocks = [main.intro.strip()]
     if affiliate_link:
         blocks.append(f"📚 Livro: {affiliate_link}\n{AFFILIATE_NOTICE}")
+    elif buy_link:  # link comum: sem comissão, sem aviso de afiliado nem marcação de promoção paga
+        blocks.append(f"📚 Livro: {buy_link}")
     if is_finance(category):
         blocks.append(FINANCE_NOTICE)
     if chapters:
@@ -187,6 +190,8 @@ def compose(
         lines = [d.description.strip() if d else ""]
         if affiliate_link:  # divulgação junto do link, também no Short
             lines.append(f"📚 Livro: {affiliate_link}\n{AFFILIATE_NOTICE}")
+        elif buy_link:
+            lines.append(f"📚 Livro: {buy_link}")
         lines += [full, AI_NOTICE]
         if music:
             lines.append(f"🎵 {music}")
@@ -261,6 +266,7 @@ def run(slug: str, *, cfg: dict[str, Any] | None = None, llm=None) -> MetadataRe
         music=music_credit(tl, library),
         channel=channel,
         category=_book_field(slug, "category"),
+        buy_link=_book_field(slug, "buy_link"),
     )
     path = out / "metadata.json"
     write_json(path, metadata)

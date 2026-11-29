@@ -52,7 +52,9 @@ class FakeGitHub:
                 for i, (title, status) in enumerate(self.items)
             ]
             return {"node": {"items": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": nodes}}}
-        return {"addProjectV2DraftIssue": {"projectItem": {"id": "NEW"}}}
+        if "updateProjectV2DraftIssue" in query and not variables.get("id"):
+            raise RuntimeError("GitHub GraphQL: Could not resolve to a node with the global id of ''")
+        return {"addProjectV2DraftIssue": {"projectItem": {"id": "NEW", "content": {"id": "DNEW"}}}}
 
     def statuses(self) -> list[str]:
         names = {o["id"]: o["name"] for o in FIELD["options"]}
@@ -235,6 +237,7 @@ def test_requested_book_outside_backlog_gets_a_card_and_affiliate_link():
     added = [v for q, v in gh.calls if "addProjectV2DraftIssue" in q]
     assert added[0]["title"] == "A Arte da Guerra — Sun Tzu"
     assert gh.statuses() == ["Em produção", "Agendado"]
+    assert "https://youtu.be/abc123" in gh.notes()[-1]  # nota gravada no rascunho recém-criado
     from lem.io import load_book
 
     assert load_book("a-arte-da-guerra").affiliate_link == "https://amzn.to/abc"
@@ -256,3 +259,33 @@ def test_requested_book_runs_even_without_project_access():
 
     d = daily.Daily(CFG, stages=stages.stages(), now=datetime(2026, 11, 28, 18, 0, tzinfo=UTC))
     assert d.run(Backlog(CFG, transport=broken), book="A Arte da Guerra").status == "scheduled"
+
+
+def test_card_link_and_cover_colors_go_to_book_yaml():
+    """Card com link comum da Amazon + print: buy_link limpo, cores da capa e nada de aviso de afiliado."""
+    from test_cover import CARD, fake_cover
+
+    from lem.io import load_book
+
+    stages = FakeStages([0])
+
+    class CardGitHub(FakeGitHub):
+        def __call__(self, query, variables):
+            data = super().__call__(query, variables)
+            if "items(first" in query:
+                data["node"]["items"]["nodes"][0]["content"]["body"] = CARD
+            return data
+
+    gh = CardGitHub([("O Poder do Hábito — Charles Duhigg", "Backlog")])
+    asked: list[str] = []
+    d = daily.Daily(
+        CFG,
+        stages=stages.stages(),
+        now=datetime(2026, 11, 28, 18, 0, tzinfo=UTC),
+        fetch_cover=lambda code: asked.append(code) or fake_cover((254, 221, 63), (230, 30, 50), (20, 20, 20)),
+    )
+    assert d.run(Backlog(CFG, transport=gh)).status == "scheduled"
+    book = load_book("o-poder-do-habito")
+    assert asked == ["8539004119"]
+    assert book.buy_link == "https://www.amazon.com.br/dp/8539004119" and book.affiliate_link is None
+    assert book.cover_palette is not None and book.cover_palette.background.startswith("#F")

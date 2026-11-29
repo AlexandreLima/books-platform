@@ -34,8 +34,13 @@ Custo: **gratuito**, sem mensalidade.
 Isso fica na mesma ordem do AdSense e **funciona antes da monetização do YouTube**.
 
 ### Como encaixar no projeto
-- `book.yaml` → campo `affiliate_link` (amzn.to)
-- A descrição gerada traz o link nas 2 primeiras linhas + aviso de afiliado
+- **Card do livro no GitHub Project:** cole no corpo o link do livro na Amazon (e, se quiser, o print da capa).
+  O `lem daily` lê o link: se for amzn.to ou tiver `tag=`, vira `affiliate_link` (com aviso de comissão,
+  inclusive nos Shorts, e "inclui promoção paga" no upload); link comum vira `buy_link`
+  (`amazon.com.br/dp/<ASIN>`, sem aviso). As cores da capa vêm da imagem do produto pelo ASIN e viram
+  `cover_palette` (o print colado no card não baixa com token de API).
+- `book.yaml` → `affiliate_link` (amzn.to), `buy_link` e `cover_palette`; o que já estiver lá vale mais que o card
+- A descrição gerada traz o link nas 2 primeiras linhas + aviso de afiliado (só quando é link de afiliado)
 - O comentário fixado traz a pergunta do vídeo + link
 - O CTA falado diz "o link do livro está na descrição", sem empurrar a venda
 

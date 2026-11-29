@@ -75,6 +75,9 @@ class Book(BaseModel):
         "rascunhada por IA e revisada pelo usuário, nunca uma experiência pessoal inventada.",
     )
     affiliate_link: str | None = Field(None, description="Link amzn.to do Amazon Associados.")
+    buy_link: str | None = Field(
+        None, description="Link comum do livro na Amazon (sem afiliado): vai na descrição sem aviso de comissão."
+    )
     cover_palette: CoverPalette | None = Field(
         None, description="Cores da capa: substituem as do tema no vídeo, nos Shorts e nas thumbnails."
     )
