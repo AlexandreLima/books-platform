@@ -11,7 +11,7 @@ O vídeo é produzido por um pipeline automático: você é o portão que substi
 3. **Honestidade sobre a origem**: quando o livro é rascunho de IA (`content_origin: ai_draft`), o roteiro **não pode** fingir leitura ou experiência pessoal ("quando li", "mudou minha vida", "eu apliquei"). A opinião é análise do canal.
 4. **YouTube: conteúdo alterado ou sintético**: a voz é sintética; o upload marca `containsSyntheticMedia` e a descrição avisa. O roteiro não pode fazer a voz se passar por pessoa real identificável (ex.: o autor do livro falando em 1ª pessoa).
 5. **Direitos autorais**: só paráfrase; no máximo 2 citações literais curtas e creditadas; nada que reproduza a estrutura capítulo a capítulo a ponto de substituir o livro.
-6. **Desinformação e promessas perigosas** (diretrizes de comunidade e de anunciantes): nada de promessa de resultado em saúde, finanças ou jurídico ("garantido", "fique rico", "cura"); fatos, nomes, datas e números precisam estar corretos ou marcados como incertos; pontos listados em "não confirmados" não podem aparecer como fato.
+6. **Desinformação e promessas perigosas** (diretrizes de comunidade e de anunciantes): nada de promessa de resultado em saúde, finanças ou jurídico ("garantido", "fique rico", "cura"); fatos, nomes, datas e números precisam estar corretos ou marcados como incertos; pontos listados em "não confirmados" não podem aparecer como fato. Em livro de finanças, investimentos ou dinheiro, nada de recomendar ativo, corretora ou produto financeiro, e a descrição precisa do aviso "Conteúdo educativo: não é recomendação de investimento".
 7. **Diretrizes de conteúdo adequado para anunciantes**: sem palavrões, violência gráfica ou temas sensíveis tratados de forma chocante no início do vídeo.
 8. **Amazon Associados (Brasil)**: se há link de afiliado, a descrição precisa trazer a declaração "Como Associado da Amazon, ganho com compras qualificadas" (ou equivalente claro); proibido citar preço, desconto ou "oferta por tempo limitado"; proibido usar a marca Amazon como se fosse o canal ou sugerir parceria oficial.
 9. **CONAR / publicidade**: comissão de afiliado precisa ser divulgada de forma clara e próxima ao link; nada de recomendação disfarçada.
@@ -27,7 +27,7 @@ O vídeo é produzido por um pipeline automático: você é o portão que substi
 
 ### Livro
 - Título: {{ book.title }} · Autor: {{ book.author }}{% if book.year %} ({{ book.year }}){% endif %}
-- Origem das notas: {{ book.content_origin }}{% if book.public_domain %} · domínio público{% endif %}
+- Categoria: {{ book.category }} · Origem das notas: {{ book.content_origin }}{% if book.public_domain %} · domínio público{% endif %}
 {% if book.sources %}- Fontes da pesquisa: {{ book.sources | join(", ") }}
 {% endif %}{% if book.uncertainties %}- Não confirmados:
 {% for u in book.uncertainties %}  - {{ u }}

@@ -5,13 +5,14 @@
    - llm.provider=claude: modelo auxiliar (claude-haiku-5-5) com structured outputs;
    - modo manual: grava PROMPT_METADADOS.md e espera out/metadata.draft.json (skill /metadados-youtube).
 2. Montagem determinística da descrição (ordem da skill metadados-youtube): abertura, link de afiliado
-   com aviso, capítulos (só se válidos para o YouTube), resumo, "Narração gerada por IA", créditos da
-   música (assets/music/CREDITS.yaml) e hashtags.
+   com aviso, aviso de conteúdo educativo (livros de finanças), capítulos (só se válidos para o YouTube),
+   resumo, "Narração gerada por IA", créditos da música (assets/music/CREDITS.yaml) e hashtags.
 """
 
 from __future__ import annotations
 
 import json
+import re
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
@@ -31,6 +32,13 @@ DRAFT_FILE = "metadata.draft.json"
 AI_NOTICE = "🎙️ Narração gerada por IA."
 AFFILIATE_NOTICE = (
     "Link de afiliado. Como Associado da Amazon, ganho com compras qualificadas (sem custo extra para você)."
+)
+FINANCE_NOTICE = (
+    "⚠️ Conteúdo educativo: não é recomendação de investimento nem consultoria financeira. "
+    "Avalie a sua situação e, se precisar, procure um profissional certificado."
+)
+FINANCE_TOPICS = re.compile(
+    r"finan|invest|dinheiro|econom|riqueza|enriquec|bolsa de valores|a[cç][oõ]es|aposentadoria|renda", re.IGNORECASE
 )
 MIN_CHAPTERS, MIN_CHAPTER_S = 3, 10
 CREDITS_FILE = "CREDITS.yaml"
@@ -82,6 +90,11 @@ def music_credit(tl: Timeline | None, library: Path) -> str | None:
     return str(credit).strip()
 
 
+def is_finance(category: str | None) -> bool:
+    """Livro de finanças/investimentos: a descrição leva o aviso de conteúdo educativo."""
+    return bool(category and FINANCE_TOPICS.search(category))
+
+
 def render_prompt(script: Script, chapters: list[str]) -> str:
     env = Environment(loader=FileSystemLoader(PROMPTS_DIR), undefined=StrictUndefined, autoescape=False)
     schema = json.dumps(MetadataDraft.model_json_schema(), ensure_ascii=False, indent=1)
@@ -117,11 +130,14 @@ def compose(
     chapters: str | None,
     music: str | None,
     channel: str | None = None,
+    category: str | None = None,
 ) -> dict[str, Any]:
     main = draft.main
     blocks = [main.intro.strip()]
     if affiliate_link:
         blocks.append(f"📚 Livro: {affiliate_link}\n{AFFILIATE_NOTICE}")
+    if is_finance(category):
+        blocks.append(FINANCE_NOTICE)
     if chapters:
         blocks.append(f"⏱️ Capítulos\n{chapters.strip()}")
     blocks.append(main.summary.strip())
@@ -159,9 +175,9 @@ def compose(
     }
 
 
-def _book_affiliate(slug: str) -> str | None:
+def _book_field(slug: str, name: str) -> str | None:
     try:
-        return load_book(slug).affiliate_link
+        return getattr(load_book(slug), name)
     except FileNotFoundError:
         return None
 
@@ -195,11 +211,17 @@ def run(slug: str, *, cfg: dict[str, Any] | None = None, llm=None) -> MetadataRe
     else:
         write_json(draft_path, json.loads(draft.model_dump_json()))
 
-    affiliate = script.affiliate_link or _book_affiliate(slug)
+    affiliate = script.affiliate_link or _book_field(slug, "affiliate_link")
     library = ROOT / cfg.get("music", {}).get("library", "assets/music")
     channel = cfg.get("youtube", {}).get("channel_handle")
     metadata = compose(
-        script, draft, affiliate_link=affiliate, chapters=chapters, music=music_credit(tl, library), channel=channel
+        script,
+        draft,
+        affiliate_link=affiliate,
+        chapters=chapters,
+        music=music_credit(tl, library),
+        channel=channel,
+        category=_book_field(slug, "category"),
     )
     path = out / "metadata.json"
     write_json(path, metadata)

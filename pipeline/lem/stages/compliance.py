@@ -28,6 +28,7 @@ from ..config import PROMPTS_DIR, load_config, project_dir
 from ..io import book_path, load_book, load_script, write_json
 from ..models import Book, ComplianceIssue, Script, Timeline, count_words
 from ..providers.llm import get_llm
+from .metadata import FINANCE_NOTICE, is_finance
 
 Phase = Literal["script", "final"]
 
@@ -285,6 +286,15 @@ def final_issues(slug: str, script: Script, book: Book | None, cfg: dict[str, An
                     "Remova preços e promoções (o contrato proíbe exibir preço fora da API oficial).",
                 )
             )
+    if book is not None and is_finance(book.category) and FINANCE_NOTICE.split(":")[0] not in description:
+        issues.append(
+            issue(
+                "Finanças: aviso de conteúdo educativo",
+                "blocker",
+                f"livro de '{book.category}' sem o aviso na descrição",
+                f"Inclua na descrição: '{FINANCE_NOTICE}' (rode lem metadata de novo).",
+            )
+        )
     if not cfg.get("youtube", {}).get("synthetic_media", True):
         issues.append(
             issue(
