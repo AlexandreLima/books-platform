@@ -1,0 +1,14 @@
+# Livro pedido à mão para o teste de afiliado (fora do backlog). O `lem daily --book` pesquisa o resto
+# (notas, análise do canal, fontes) e mantém o link de afiliado e as cores da capa daqui.
+slug: como-falar-em-publico-e-encantar-as-pessoas
+title: Como falar em público e encantar as pessoas
+author: Dale Carnegie
+category: comunicação
+affiliate_link: https://amzn.to/4zTHZYf
+# Cores da capa da edição brasileira (Sextante): fundo amarelo, título preto, selo vermelho.
+# Primária e destaque ficam no vermelho do selo para os destaques do texto aparecerem sobre o amarelo.
+cover_palette:
+  background: '#FEDD3F'
+  primary: '#D6003C'
+  accent: '#FC0043'
+content_origin: ai_draft

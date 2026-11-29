@@ -22,6 +22,7 @@ from ..audio import wav_duration
 from ..config import ROOT, THEMES_DIR, load_config, project_dir
 from ..io import content_hash, require_approved, write_json
 from ..models import Scene, SceneType, Script, Theme, Timeline, TimelineScene, TimelineWord
+from ..palette import video_theme
 from .align import Word, load_words, tokenize
 
 SCENE_PADDING_S = 0.3
@@ -181,7 +182,7 @@ def build(slug: str, script: Script, cfg: dict[str, Any]) -> Timeline:
         height=int(main.get("height", 1080)),
         duration_frames=cursor,
         title=script.book.title,
-        theme=load_theme(script.theme_id),
+        theme=video_theme(slug, script.theme_id),
         music_src=music_src(slug, cfg),
         ducking_db=float(cfg.get("music", {}).get("ducking_db", -20)),
         chapters=chapters_for(placed),

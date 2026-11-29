@@ -17,9 +17,10 @@ from typing import Any
 from ..config import load_config, project_dir
 from ..io import require_approved, write_json
 from ..models import SceneType, Script, Timeline
+from ..palette import video_theme
 from .align import normalize
 from .render import RENDERER_DIR, check_renderer, remotion_command
-from .timeline import load_theme, timeline_path
+from .timeline import timeline_path
 
 MAX_TITLE = 40
 
@@ -66,7 +67,7 @@ def props_for(slug: str, script: Script, variant: int) -> dict[str, Any]:
         "title": title,
         "subtitle": subtitle,
         "variant": variant,
-        "theme": json.loads(load_theme(script.theme_id).model_dump_json()),
+        "theme": json.loads(video_theme(slug, script.theme_id).model_dump_json()),
         "badge": f"Resumo em {duration_minutes(slug, script)} min",
     }
     if emphasis := emphasis_for(title, script):

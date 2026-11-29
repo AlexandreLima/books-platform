@@ -394,6 +394,16 @@ def final_issues(slug: str, script: Script, book: Book | None, cfg: dict[str, An
                     "Inclua 'Como Associado da Amazon, ganho com compras qualificadas.' junto ao link.",
                 )
             )
+        for short in meta.get("shorts", []):
+            if not AMAZON_DISCLOSURE.search(short.get("description", "")):
+                issues.append(
+                    issue(
+                        "Amazon Associados / CONAR: divulgação no Short",
+                        "blocker",
+                        f"Short '{short.get('id')}' sem a declaração de afiliado",
+                        "Rode lem metadata de novo: o Short leva o link com a declaração.",
+                    )
+                )
         if m := PRICE_TALK.search(description):
             issues.append(
                 issue(

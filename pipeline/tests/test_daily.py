@@ -219,3 +219,40 @@ def test_book_key_ignores_prefix_accents_and_prepositions():
 
     assert book_key("[Criar vídeo] A Arte de Guerra") == book_key("A Arte da Guerra") == "arte-guerra"
     assert book_key("Meditações") == book_key("meditacoes")
+
+
+def test_requested_book_outside_backlog_gets_a_card_and_affiliate_link():
+    """--book fora do backlog: cria o card, segue o fluxo do Project e grava o link de afiliado."""
+    stages, gh = FakeStages([0]), FakeGitHub([("Hábitos Atômicos — James Clear", "Backlog")])
+    d = daily.Daily(
+        CFG,
+        stages=stages.stages(),
+        now=datetime(2026, 11, 28, 18, 0, tzinfo=UTC),
+        affiliate_link="https://amzn.to/abc",
+    )
+    result = d.run(Backlog(CFG, transport=gh), book="A Arte da Guerra — Sun Tzu")
+    assert result.slug == "a-arte-da-guerra" and result.status == "scheduled"
+    added = [v for q, v in gh.calls if "addProjectV2DraftIssue" in q]
+    assert added[0]["title"] == "A Arte da Guerra — Sun Tzu"
+    assert gh.statuses() == ["Em produção", "Agendado"]
+    from lem.io import load_book
+
+    assert load_book("a-arte-da-guerra").affiliate_link == "https://amzn.to/abc"
+
+
+def test_requested_book_reuses_existing_card():
+    stages, gh = FakeStages([0]), FakeGitHub([("A Arte da Guerra — Sun Tzu", "Agendado")])
+    d = daily.Daily(CFG, stages=stages.stages(), now=datetime(2026, 11, 28, 18, 0, tzinfo=UTC))
+    d.run(Backlog(CFG, transport=gh), book="A Arte da Guerra")
+    assert not [q for q, _ in gh.calls if "addProjectV2DraftIssue" in q]
+    assert gh.statuses() == ["Em produção", "Agendado"]
+
+
+def test_requested_book_runs_even_without_project_access():
+    stages = FakeStages([0])
+
+    def broken(query, variables):
+        raise RuntimeError("token sem escopo project")
+
+    d = daily.Daily(CFG, stages=stages.stages(), now=datetime(2026, 11, 28, 18, 0, tzinfo=UTC))
+    assert d.run(Backlog(CFG, transport=broken), book="A Arte da Guerra").status == "scheduled"

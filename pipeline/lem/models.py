@@ -51,6 +51,15 @@ TargetMinutes = Field(
 
 
 ContentOrigin = Literal["human", "ai_draft"]
+HEX_COLOR = r"^#[0-9A-Fa-f]{6}$"
+
+
+class CoverPalette(BaseModel):
+    """Cores dominantes da capa (edição brasileira) usadas como chamariz no vídeo, nos Shorts e na thumbnail."""
+
+    background: str = Field(pattern=HEX_COLOR, description="Cor que ocupa a maior área da capa (#RRGGBB).")
+    primary: str = Field(pattern=HEX_COLOR, description="Cor do título do livro na capa (#RRGGBB).")
+    accent: str = Field(pattern=HEX_COLOR, description="Segunda cor de destaque da capa (#RRGGBB).")
 
 
 class Book(BaseModel):
@@ -66,6 +75,9 @@ class Book(BaseModel):
         "rascunhada por IA e revisada pelo usuário, nunca uma experiência pessoal inventada.",
     )
     affiliate_link: str | None = Field(None, description="Link amzn.to do Amazon Associados.")
+    cover_palette: CoverPalette | None = Field(
+        None, description="Cores da capa: substituem as do tema no vídeo, nos Shorts e nas thumbnails."
+    )
     public_domain: bool = False
     content_origin: ContentOrigin = Field(
         "human",
@@ -123,6 +135,11 @@ class BookResearch(BaseModel):
         description="Faixa de duração: 5 (tese direta/aforístico) a 8 (bestseller denso, finanças, psicologia; "
         "libera mid-roll). O vídeo terá de N a N+1 minutos.",
     )
+    cover_palette: CoverPalette | None = Field(
+        None,
+        description="Cores dominantes da capa da edição brasileira mais vendida, em #RRGGBB. Deixe vazio se "
+        "não encontrou uma descrição ou imagem confiável da capa.",
+    )
     angle_hint: str = Field(
         description="1 a 2 frases: ângulo editorial, tipo de abertura (dilema, cena no meio da história, custo de "
         "ignorar o problema) e o que evitar."
@@ -152,6 +169,8 @@ class BookResearch(BaseModel):
                 # faixa escolhida à mão no book.yaml tem prioridade sobre a da pesquisa
                 "target_minutes": book.target_minutes or self.target_minutes,
                 "angle_hint": self.angle_hint,
+                # cores escolhidas à mão no book.yaml têm prioridade sobre as da pesquisa
+                "cover_palette": book.cover_palette or self.cover_palette,
             }
         )
 
