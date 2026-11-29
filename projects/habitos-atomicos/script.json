@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "Hábitos Atômicos: um método fácil e comprovado de criar bons hábitos e se livrar dos maus",
+    "author": "James Clear",
+    "year": 2018
+  },
+  "angle": "Hábitos duram quando começam pequenos demais para falhar, e ambiente, plano e identidade sustentam o resto.",
+  "title_hook": "Hábitos que duram começam pequenos demais",
+  "theme_id": "warm-editorial",
+  "target_minutes": 8,
+  "target_duration_s": 510,
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "narration": "Hábitos que duram começam pequenos demais para parecerem importantes, e é por isso que você desiste cedo. Em oito minutos, você vai aprender um sistema de quatro passos para criar um hábito ainda hoje.",
+      "on_screen_text": "Pequeno demais para falhar",
+      "emphasis_words": [
+        "pequenos demais",
+        "hábito"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "tiny seed growing",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s02",
+      "type": "context",
+      "narration": "A equipe britânica de ciclismo ficou conhecida por um método curioso. Em vez de buscar uma grande virada, ela melhorou vários detalhes em apenas um por cento. Cada ajuste era pequeno demais para ser notado. Somados, eles ajudaram a equipe a vencer as maiores provas do mundo. Esse exemplo abre o livro Hábitos Atômicos, de James Clear, lançado em dois mil e dezoito. O autor propõe um método simples para criar bons hábitos e largar os ruins. Fica uma pergunta no ar. Por que um hábito minúsculo costuma vencer um plano ambicioso? A resposta chega no fim do vídeo.",
+      "on_screen_text": "Um por cento ao dia",
+      "emphasis_words": [
+        "um por cento",
+        "pergunta"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "cyclists racing peloton",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s03",
+      "type": "idea",
+      "narration": "A primeira ideia explica por que tanta gente desiste. Hábitos funcionam como juros compostos. Uma melhora minúscula hoje parece invisível, mas ela se soma às seguintes. Clear faz a conta do um por cento ao dia. Durante um ano, isso rende mais de trinta e sete vezes. O inverso também vale, e piorar um por cento ao dia leva você perto de zero. O problema é que o resultado demora a aparecer. Portanto, você acha que nada está funcionando e abandona o plano. Pense em quem passa a caminhar dez minutos depois do almoço. Na primeira semana, o corpo e a balança nem notam. Depois de um ano, a caminhada já faz parte do seu dia. Avalie o hábito pela direção que ele aponta, não pelo resultado desta semana.",
+      "on_screen_text": "Juros compostos",
+      "emphasis_words": [
+        "juros compostos",
+        "invisível"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "compound growth curve",
+        "layout": "big-number"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s04",
+      "type": "story",
+      "narration": "Voltemos ao ciclismo, porque ele mostra essa conta em ação. Os técnicos não procuraram um único erro enorme para consertar. Eles revisaram detalhes pequenos, do pneu à forma como os atletas dormiam. Sozinho, nenhum ajuste mudava a corrida. Juntos, eles mudaram o resultado de uma equipe inteira. Para você, o detalhe pode ser separar a roupa de treino na noite anterior. Ou deixar a garrafa de água na mesa de trabalho. Mas como transformar um detalhe em rotina de verdade?",
+      "on_screen_text": "Detalhes que somam",
+      "emphasis_words": [
+        "detalhes",
+        "juntos"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "bicycle wheel closeup",
+        "layout": "full-bleed"
+      },
+      "confidence": "low",
+      "short_candidate": false
+    },
+    {
+      "id": "s05",
+      "type": "idea",
+      "narration": "Para isso, Clear mostra que todo hábito segue um ciclo de quatro etapas. Primeiro vem o sinal, que avisa o cérebro que algo está disponível. Depois vem o desejo, a vontade de mudar de estado. Em seguida vem a resposta, que é a ação em si. Por fim vem a recompensa, que ensina você a repetir. Pense no celular vibrando sobre a mesa. Esse é o sinal. A vontade de olhar é o desejo. Pegar o aparelho é a resposta. A novidade na tela é a recompensa. Cada etapa vira uma lei para criar um bom hábito. Torne o sinal óbvio, o desejo atraente, a ação fácil e a recompensa satisfatória. Para largar um mau hábito, faça o contrário. Deixe o sinal invisível, o desejo pouco atraente, a ação difícil e a recompensa desagradável.",
+      "on_screen_text": "Sinal, desejo, resposta, recompensa",
+      "emphasis_words": [
+        "sinal",
+        "recompensa"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "loop cycle diagram",
+        "layout": "list-reveal"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s06",
+      "type": "quiz",
+      "narration": "Pause o vídeo e responda. Você quer ler mais à noite. Qual ajuste aplica a primeira lei, tornar o hábito óbvio?",
+      "on_screen_text": "Qual ajuste torna óbvio?",
+      "emphasis_words": [
+        "óbvio"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "open book on pillow",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Você quer ler mais à noite. Qual ajuste aplica a primeira lei, tornar o hábito óbvio?",
+        "options": [
+          "Deixar o livro em cima do travesseiro",
+          "Prometer a si mesmo que vai ler mais",
+          "Comprar uma estante maior"
+        ],
+        "correct_index": 0,
+        "reveal_narration": "A resposta é deixar o livro em cima do travesseiro. Ele vira um sinal visível, sem exigir que você se lembre de nada. A promessa vaga não muda o que você enxerga, e a estante maior também não. Quando o sinal aparece sozinho, a ação fica muito mais provável."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s07",
+      "type": "story",
+      "narration": "O ambiente pesa mais do que a força de vontade. Imagine que você quer treinar de manhã, mas o tênis está no fundo do armário. Cada obstáculo pequeno derruba a intenção quando você está cansado. Agora deixe o tênis ao lado da cama. O sinal aparece sozinho, e você nem precisa decidir. Com o mau hábito, o raciocínio inverte. Se o celular rouba a sua hora de dormir, deixe-o carregando em outro cômodo. Isso aumenta o esforço para pegá-lo, e o hábito perde força. Portanto, antes de cobrar disciplina de si mesmo, mude o cenário. Mas e quando o cenário está pronto e você ainda esquece de agir?",
+      "on_screen_text": "Tênis à vista",
+      "emphasis_words": [
+        "ambiente",
+        "cenário"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "sneakers beside bed",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s08",
+      "type": "idea",
+      "narration": "Nesse caso, o livro sugere planejar com precisão. Em vez de dizer que vai se esforçar, defina quando e onde fará a ação. Por exemplo, amanhã às sete, na cozinha, você bebe um copo de água. Também dá para engatar o hábito novo em um que você já tem. Depois de passar o café, você medita por um minuto. O hábito antigo funciona como sinal para o novo. Mas muita gente trava porque escolhe uma meta grande demais. Por isso existe a regra dos dois minutos. Reduza o hábito a uma versão que leve dois minutos. Ler uma página, vestir o tênis, abrir a planilha. O objetivo é criar o costume antes de aumentar a dose. Só que o costume ainda precisa de um motivo para durar.",
+      "on_screen_text": "Regra dos dois minutos",
+      "emphasis_words": [
+        "quando e onde",
+        "dois minutos"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "calendar and clock",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s09",
+      "type": "idea",
+      "narration": "Esse motivo está na identidade. Clear sugere mirar no tipo de pessoa que você quer ser, e não só no resultado. Quem diz que quer ler um livro persegue uma meta. Quem diz que é leitor passa a agir como tal. Cada repetição funciona como um voto nessa nova identidade. Ler uma página hoje é um voto pequeno, mas votos se acumulam. Cada voto torna o próximo mais fácil. Portanto, escolha uma frase de identidade e prove-a com uma ação minúscula. Em vez de querer emagrecer, você pode se tornar alguém que se movimenta todo dia.",
+      "on_screen_text": "Cada ação é um voto",
+      "emphasis_words": [
+        "identidade",
+        "voto"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "ballot box votes",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s10",
+      "type": "idea",
+      "narration": "Agora, a nossa leitura do livro. O ponto forte é transformar mudança de comportamento em um sistema simples e repetível. São quatro leis, exemplos fáceis de lembrar e passos que dá para testar no mesmo dia. Mas a crítica mais comum é a simplificação. Resenhistas apontam que o livro trata hábitos muito diferentes como se tivessem a mesma solução. Uma rotina de estudo e uma compulsão não pedem o mesmo cuidado. O livro também dá pouca atenção a falhas e recaídas. A ideia de melhorar um por cento ao dia é metáfora, não promessa que se possa medir. Portanto, use o método para rotinas comuns, como estudo, exercício e organização. Ele não substitui tratamento para compulsões ou transtornos. Quem já leu muito sobre psicologia do comportamento pode achar o conteúdo previsível.",
+      "on_screen_text": "Força e limites do método",
+      "emphasis_words": [
+        "simplificação",
+        "limites"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "balance scale",
+        "layout": "split-left"
+      },
+      "chapter": "Nossa leitura",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s11",
+      "type": "self_check",
+      "narration": "Hora de uma autoavaliação rápida. Quantos destes itens você já faz? Você deixa à vista o objeto do hábito que quer criar? Você tem hora e lugar definidos para ele? Você engata o hábito novo em algo que já faz? Você consegue reduzi-lo a uma versão de dois minutos? Conte seus pontos e guarde o resultado para o comentário.",
+      "on_screen_text": "Quantos você já faz?",
+      "emphasis_words": [
+        "autoavaliação"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "checklist with ticks",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Deixo o sinal do hábito à vista",
+        "Tenho hora e lugar definidos",
+        "Engato o hábito em algo que já faço",
+        "Consigo reduzi-lo a dois minutos"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s12",
+      "type": "challenge",
+      "narration": "Agora, o desafio das próximas vinte e quatro horas. Escolha um hábito e reduza-o a uma versão de dois minutos. Defina o horário e o lugar, e deixe o sinal à vista. Depois, engate esse hábito em algo que você já faz todo dia. Quando terminar, diga em voz alta a sua frase de identidade. Por exemplo, eu sou alguém que lê todo dia.",
+      "on_screen_text": "Seu hábito de dois minutos",
+      "emphasis_words": [
+        "vinte e quatro horas",
+        "dois minutos"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "stopwatch two minutes",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s13",
+      "type": "recap",
+      "narration": "Lembra da pergunta do começo? Um hábito minúsculo vence um plano ambicioso porque você consegue repeti-lo mesmo nos dias ruins. E cada repetição vota na pessoa que você quer ser. Vamos recapitular. Primeiro, melhorias pequenas se acumulam como juros compostos. Segundo, todo hábito tem sinal, desejo, resposta e recompensa. Terceiro, o ambiente certo vale mais do que a força de vontade. Quarto, defina hora e lugar e comece com dois minutos. Quinto, mire na identidade, porque cada ação é um voto. Por último, lembre que o método ajuda em rotinas comuns, mas tem limites.",
+      "on_screen_text": "Cinco ideias, um sistema",
+      "emphasis_words": [
+        "repetir",
+        "identidade"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "stacked building blocks",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s14",
+      "type": "cta",
+      "narration": "Agora conta nos comentários. Qual hábito de dois minutos você vai começar hoje? Escreva também a frase de identidade que combina com ele. O próximo livro do canal já está a caminho, e ele continua essa conversa sobre hábitos. Se não quiser perder, inscreva-se no canal.",
+      "on_screen_text": "Seu hábito de dois minutos?",
+      "emphasis_words": [
+        "comentários",
+        "inscreva-se"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "comment speech bubble",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short1",
+      "title": "Quiz de hábitos: qual ajuste faz você ler mais à noite? #shorts",
+      "hook_narration": "Você quer ler mais à noite. Qual ajuste realmente funciona?",
+      "hook_text": "Qual ajuste funciona?",
+      "scene_ids": [
+        "s06"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short2",
+      "title": "Quero ler ou sou leitor? A identidade muda seus hábitos #shorts",
+      "hook_narration": "Dizer quero ler e dizer sou leitor não é a mesma coisa.",
+      "hook_text": "Sou leitor ou quero ler?",
+      "scene_ids": [
+        "s09"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [
+    "https://jamesclear.com/atomic-habits",
+    "https://jamesclear.com/marginal-gains",
+    "https://www.penguinrandomhouse.com/books/553636/atomic-habits-by-james-clear/"
+  ],
+  "personal_take": "Na nossa leitura, o ponto forte do livro é transformar mudança de comportamento em um sistema simples e repetível, com quatro leis, exemplos fáceis de lembrar e passos que dá para testar no mesmo dia. A ressalva é a simplificação: resenhistas apontam que o livro trata hábitos muito diferentes, de rotinas a compulsões, como se tivessem a mesma solução, e dá pouca atenção a falhas e recaídas. A ideia de um por cento ao dia é uma metáfora, não uma promessa mensurável. O método vale mais para rotinas comuns, como estudo, exercício e organização, e não substitui tratamento para compulsões ou transtornos. Quem já leu bastante sobre psicologia do comportamento pode achar o conteúdo previsível.",
+  "thumbnail_text": "Pequeno demais"
+}

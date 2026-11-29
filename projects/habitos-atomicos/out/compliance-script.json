@@ -1,0 +1,34 @@
+{
+  "slug": "habitos-atomicos",
+  "phase": "script",
+  "at": "2026-11-29T12:35:34+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro está em boa forma: a análise é crítica e declarada como do canal, não há citação literal nem promessa de resultado, o gancho espelha o título e o open loop é fechado no recap. Não há bloqueios. Restam três ajustes recomendados, sobre a linguagem de \"leitura\", um trecho de baixa confiança e uma promessa não verificável no CTA.",
+  "issues": [
+    {
+      "policy": "Precisão: afirmação não confirmada",
+      "severity": "warning",
+      "evidence": "cenas com confiança baixa: s04",
+      "fix": "Confirme o fato ou reformule sem afirmá-lo."
+    },
+    {
+      "policy": "Honestidade sobre a origem (ai_draft)",
+      "severity": "warning",
+      "evidence": "[s10] \"Agora, a nossa leitura do livro.\" e personal_take: \"Na nossa leitura, o ponto forte do livro...\"",
+      "fix": "Trocar \"leitura\" por \"análise do canal\" (ex.: \"Agora, a análise do canal sobre o livro\"), já que as notas são rascunho de IA sem acesso ao texto do livro."
+    },
+    {
+      "policy": "Desinformação (fatos precisam estar corretos ou marcados como incertos)",
+      "severity": "warning",
+      "evidence": "[s04 · confiança baixa] \"Eles revisaram detalhes pequenos, do pneu à forma como os atletas dormiam.\"",
+      "fix": "Conferir o detalhe na fonte primária (jamesclear.com/marginal-gains) ou suavizar para \"revisaram detalhes pequenos de equipamento e rotina\"."
+    },
+    {
+      "policy": "Qualidade editorial / promessa não verificável no fechamento",
+      "severity": "warning",
+      "evidence": "[s14] \"O próximo livro do canal já está a caminho, e ele continua essa conversa sobre hábitos.\"",
+      "fix": "Remover a promessa sobre o próximo livro, que não é confirmada e pode não se cumprir (o vídeo anterior foi A Arte da Guerra), e manter só o convite a comentar e a se inscrever."
+    }
+  ]
+}
