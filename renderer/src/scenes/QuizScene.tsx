@@ -28,7 +28,10 @@ export const QuizScene: React.FC<{ scene: TimelineScene; theme: Theme; vertical?
 
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 36, width: vertical ? "86%" : "70%" }}>
-      <div style={{ fontFamily: theme.font_heading, fontSize: vertical ? 72 : 64, fontWeight: 800, color: theme.text, textAlign: "center" }}>
+      <div style={{
+        fontFamily: theme.font_heading, fontWeight: 800, color: theme.text, textAlign: "center", lineHeight: 1.12,
+        fontSize: vertical ? (quiz.question.length > 70 ? 54 : 62) : 64,
+      }}>
         {quiz.question}
       </div>
       {quiz.options.map((opt, i) => {
@@ -38,7 +41,7 @@ export const QuizScene: React.FC<{ scene: TimelineScene; theme: Theme; vertical?
         return (
           <div key={i} style={{
             width: "100%", padding: "26px 36px", borderRadius: 24, background: bg, opacity: revealed && !correct ? 0.45 : s,
-            transform: `translateX(${(1 - s) * -80}px)`, fontFamily: theme.font_body, fontSize: vertical ? 56 : 48,
+            transform: `translateX(${(1 - s) * -80}px)`, fontFamily: theme.font_body, fontSize: vertical ? 48 : 48,
             fontWeight: 700, color: revealed && correct ? theme.background : theme.text,
           }}>
             {String.fromCharCode(65 + i)}) {opt}

@@ -110,3 +110,9 @@ def test_shorts_refuse_unapproved(aligned_project):
     path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     with pytest.raises(PermissionError):
         shorts.run(SLUG, cfg=CFG, render=False)
+
+
+def test_short_title_band_drops_subtitle():
+    from lem.stages.metadata import short_title
+
+    assert short_title("Hábitos Atômicos: um método fácil e comprovado") == "Hábitos Atômicos"

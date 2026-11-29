@@ -31,6 +31,7 @@ from ..models import (
     Visual,
     count_words,
 )
+from .metadata import short_title
 from .render import RENDERER_DIR, render_timeline
 from .timeline import SCENE_PADDING_S, load_theme, music_src, place, scene_audio
 
@@ -106,7 +107,7 @@ def build(slug: str, script: Script, spec: ShortSpec, cfg: dict[str, Any]) -> Ti
         width=int(short.get("width", 1080)),
         height=int(short.get("height", 1920)),
         duration_frames=cursor,
-        title=script.book.title,
+        title=short_title(script.book.title),  # faixa do topo: só o nome do livro, sem o subtítulo
         theme=load_theme(script.theme_id),
         music_src=music_src(slug, cfg),
         ducking_db=float(cfg.get("music", {}).get("ducking_db", -20)),
