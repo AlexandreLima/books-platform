@@ -5,6 +5,7 @@ Registre aqui **todo** asset adicionado em `assets/` (música, efeitos, fontes, 
 | Arquivo | Tipo | Origem (URL) | Licença | Atribuição exigida? |
 |---|---|---|---|---|
 | _exemplo_ `music/calm-focus.mp3` | música | YouTube Audio Library | Livre para monetização | Ver a faixa |
+| `renderer/public/sfx/whoosh.wav`, `pop.wav` | efeitos sonoros | Sintetizados pelo projeto (`renderer/scripts/gerar_sfx.py`, ruído e senoides) | Próprios (sem restrição) | Não |
 | Ícones Lucide (`@iconify-json/lucide`, dependência do renderer) | ícones | https://lucide.dev | ISC (uso comercial permitido) | Não |
 
 Fontes recomendadas: Google Fonts (OFL). Ícones: Iconify / Lucide (MIT) / Tabler (MIT). Música: YouTube Audio Library, Pixabay Music.

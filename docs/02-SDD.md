@@ -238,13 +238,13 @@ class ImageProvider(Protocol):
 
 ## 7. Design visual (renderer)
 
-- **Ritmo:** mudança visual a cada 3–6 s (troca de layout, zoom suave, entrada de ícone, destaque de palavra).
+- **Ritmo:** nenhuma tela fica parada. Toda cena tem movimento contínuo de câmera (zoom lento de 6% + deslocamento, direção variando por cena, `CameraMove`) e, fora quiz e checklist, o visual muda a cada ~4 s em "batidas" (`SceneView`): a 1ª mostra o `on_screen_text` inteiro, as seguintes alternam composição empilhada, dividida e de foco (uma `emphasis_word` grande com grifo animado, `Highlight`), nunca a mesma duas vezes seguidas. Só transformações CSS: o tempo de render não muda de forma perceptível (teste de 21 s: 50,5 s com as batidas contra 49,8 s sem elas).
 - **Legenda karaokê** inferior com a palavra atual destacada (Remotion `@remotion/captions` ou componente próprio).
 - **Barra de progresso** com marcadores de capítulo no topo.
 - **Cenas com 2–3 variantes de layout** cada, escolhidas por seed, para evitar o padrão "template repetido".
 - **Temas** (`themes/*.json`): paleta, 2 fontes (Google Fonts com licença OFL), estilo de ícone, textura de fundo e trilha sugerida.
 - **Quiz:** cartões entram em sequência, contagem circular de 5 s, revelação com cor e SFX.
-- **Áudio:** voz a −16 LUFS, música com ducking de −20 dB durante a fala e SFX discretos.
+- **Áudio:** voz a −16 LUFS, música com ducking de −20 dB durante a fala e SFX discretos: *whoosh* na troca de cena e *pop* grave na entrada de texto de cada batida (`Sfx`). Os sons são sintetizados pelo próprio projeto (`renderer/scripts/gerar_sfx.py` → `renderer/public/sfx/`), então não têm Content ID nem exigem atribuição.
 - **Shorts:** layout vertical, legenda grande no centro, gancho nos primeiros 2 s, CTA "vídeo completo no canal".
 
 ---
