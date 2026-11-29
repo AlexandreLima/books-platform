@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "Como falar em público e encantar as pessoas",
+    "author": "Dale Carnegie Training (atribuído a Dale Carnegie)",
+    "year": 2011
+  },
+  "angle": "Falar bem em público se treina: prepare a estrutura, conheça a plateia, conte histórias e abra com força, mesmo sentindo medo.",
+  "title_hook": "com medo e sem decorar",
+  "theme_id": "warm-editorial",
+  "target_minutes": 7,
+  "target_duration_s": 450,
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "type": "hook",
+      "narration": "Você pode encantar uma plateia com medo e sem decorar o discurso inteiro. Este resumo mostra como se preparar, abrir bem e contar histórias, para você aplicar hoje.",
+      "on_screen_text": "Medo é normal",
+      "emphasis_words": [
+        "medo",
+        "decorar"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "nervous speaker facing audience",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s02_context",
+      "type": "context",
+      "narration": "O original se chama Stand and Deliver e é assinado pela Dale Carnegie Training, uma empresa de treinamento. Isso combina com a ideia central do livro, de que falar bem é treino, não talento. Pense em quantas apresentações de trabalho você já viu perderem a plateia logo no começo. Existe um momento da fala que decide se a plateia vai ouvir ou desligar. Qual é ele? A resposta vem no fim do vídeo. Esta é uma obra de comunicação e oratória, útil para quem trava em apresentações de trabalho. Se o seu coração dispara antes de falar, saiba que isso é normal. Vamos às ideias, uma puxando a outra, e a primeira derruba um mito.",
+      "on_screen_text": "Qual momento decide tudo?",
+      "emphasis_words": [
+        "momento",
+        "treino"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "open book on stage",
+        "layout": "split-left"
+      },
+      "confidence": "low",
+      "short_candidate": false
+    },
+    {
+      "id": "s03_idea",
+      "type": "idea",
+      "narration": "A primeira ideia derruba o mito do dom. Falar bem em público é uma habilidade que se treina, não um talento reservado a poucos. Mas o obstáculo real é o nervosismo. Pense na reunião em que você ensaiou a abertura no banho e, na hora, a voz tremeu. O livro defende que a confiança nasce de preparo e repetição, não da ausência de medo. Portanto, o medo não precisa sumir antes de você falar. Ele faz parte do processo, e dá para administrar. Cada fala que você faz, mesmo pequena, é uma repetição que baixa o peso da próxima. Quem espera o medo passar para começar a treinar acaba nunca começando. Para aplicar, marque três ensaios em voz alta antes da próxima apresentação.",
+      "on_screen_text": "Confiança vem de repetição",
+      "emphasis_words": [
+        "treina",
+        "repetição"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "heart rate dial",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s04_idea",
+      "type": "idea",
+      "narration": "Mas ensaiar o quê, exatamente? O livro alerta contra decorar. Texto decorado palavra por palavra deixa a apresentação rígida e artificial. E basta um branco para a fala inteira desabar. O caminho é ensaiar a estrutura, com abertura, pontos principais e fechamento. Assim, se esquecer uma frase, você sabe para onde ir. Outra regra é falar sobre o que você realmente domina. E reunir mais material do que vai usar. Material de sobra traz segurança, porque você escolhe o que cortar em vez de torcer para não faltar. Imagine apresentar o resultado do trimestre para a diretoria. Em vez de um roteiro inteiro, escreva cinco tópicos e treine falar cada um com suas palavras. Na segunda vez, o texto já sai diferente, e tudo bem. O importante é a ideia chegar inteira.",
+      "on_screen_text": "Ensaie a estrutura, não o texto",
+      "emphasis_words": [
+        "estrutura",
+        "decorar"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "sticky notes outline",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s05_quiz",
+      "type": "quiz",
+      "narration": "Pause o vídeo e responda. Você vai apresentar um projeto amanhã. Qual preparação o livro recomenda?",
+      "on_screen_text": "Pause e responda",
+      "emphasis_words": [
+        "Pause"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "three answer cards",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Qual preparação o livro recomenda para apresentar um projeto amanhã?",
+        "options": [
+          "Decorar o texto inteiro, palavra por palavra",
+          "Ensaiar a estrutura e juntar mais material do que vai usar",
+          "Esperar o medo passar para começar a treinar"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A resposta é a segunda. Decorar deixa a fala rígida, e esperar o medo passar não funciona, porque o nervosismo faz parte. Estrutura ensaiada e material de sobra dão a segurança que você procura."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s06_idea",
+      "type": "idea",
+      "narration": "Só que ensaio bom ainda falha se você falar para a pessoa errada. Por isso, conheça a plateia antes de falar. O livro pede que você adapte linguagem, exemplos e nível de detalhe ao que ela precisa ouvir. Explicar um orçamento para o time financeiro pede números. Explicar o mesmo orçamento para a equipe de vendas pede o que muda no dia a dia deles. Falar igual para todo mundo parece seguro, mas é o caminho mais curto para ser esquecido. Se a plateia é de iniciantes, use exemplos simples; se é de especialistas, vá direto ao que é novo. Antes da próxima fala, pergunte a duas pessoas do público o que elas esperam ouvir. Depois, corte do roteiro o que não responde a essa expectativa.",
+      "on_screen_text": "Fale para quem escuta",
+      "emphasis_words": [
+        "plateia",
+        "adapte"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "speaker adjusting to audience",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s07_story",
+      "type": "story",
+      "narration": "E como fazer essa plateia lembrar do que você disse? O livro defende que histórias sobre pessoas prendem mais do que fatos abstratos. Ideias fazem pensar, histórias fazem lembrar. Compare duas falas imaginadas sobre atendimento. Uma diz que a demora gera insatisfação. A outra conta de dona Marta, que esperou quarenta minutos na fila com a filha no colo. Ela desistiu da compra. Qual das duas você lembra amanhã? A primeira informa, mas a segunda faz a plateia sentir o problema. Dados ainda ajudam, desde que apoiem a história e não a substituam. Portanto, para cada ponto importante, procure uma pessoa e uma situação real. Pode ser um cliente, um colega ou um momento seu mesmo. Conte em três ou quatro frases e volte ao ponto principal.",
+      "on_screen_text": "Ideias fazem pensar. Histórias fazem lembrar.",
+      "emphasis_words": [
+        "histórias",
+        "lembrar"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "woman waiting in line",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s08_idea",
+      "type": "idea",
+      "narration": "E nenhuma história salva uma fala que ninguém quis ouvir. O livro diz que os primeiros instantes decidem se o público vai prestar atenção. Por isso, evite o clássico 'hoje vou falar sobre'. Abra com uma pergunta, uma cena ou um dado que importe para quem escuta. Em uma reunião, troque 'Bom dia, vou apresentar os resultados' por algo melhor. Prefira uma frase sobre o que o time ganha com eles. A introdução longa é onde a plateia decide olhar o celular. E feche com impacto, em vez de terminar com um obrigado tímido. A última frase é a que fica na memória. Pense com cuidado na primeira e na última frase, e treine essas duas mais que o resto.",
+      "on_screen_text": "Abra com força",
+      "emphasis_words": [
+        "abra",
+        "feche"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "spotlight on microphone",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s09_self_check",
+      "type": "self_check",
+      "narration": "Quantos destes você já faz? Conte um ponto para cada item. Você ensaia em voz alta. Você sabe o que sua plateia espera. Você tem uma história para cada ponto. Você abre sem 'hoje vou falar sobre'. Com dois pontos ou menos, comece pelo item que você mais evita. Não tente corrigir tudo de uma vez.",
+      "on_screen_text": "Quantos você já faz?",
+      "emphasis_words": [
+        "Quantos"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "four item checklist",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Ensaio em voz alta",
+        "Sei o que a plateia espera",
+        "Tenho uma história por ponto",
+        "Abro sem 'hoje vou falar sobre'"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s10_challenge",
+      "type": "challenge",
+      "narration": "Seu desafio das próximas vinte e quatro horas é pequeno. Escolha um assunto que você domina e ensaie, em voz alta, a abertura e o fechamento. Grave um áudio de um minuto no celular, com uma história curta no meio. Depois ouça e ajuste uma coisa só. Se travar, tudo bem, porque o objetivo é repetir, não acertar de primeira.",
+      "on_screen_text": "Desafio de 24 horas",
+      "emphasis_words": [
+        "vinte e quatro horas",
+        "repetir"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "phone voice recorder",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s11_recap",
+      "type": "recap",
+      "narration": "Voltando à pergunta do início, o momento que decide se te ouvem é a abertura. Resumindo em uma frase cada. Primeiro, falar bem se treina, e o medo faz parte. Segundo, ensaie a estrutura, domine o assunto e leve material de sobra. Terceiro, adapte tudo à plateia. Quarto, conte histórias sobre pessoas. Quinto, abra e feche com força. Essas cinco ideias se encadeiam, porque cada uma corrige o limite da anterior. Na nossa leitura, o ponto forte é o foco prático. A ressalva é que a assinatura é de uma empresa, e que ler não substitui praticar. Vale especialmente para quem trava em apresentações de trabalho e quem já fala bem encontra menos novidade aqui.",
+      "on_screen_text": "A abertura decide",
+      "emphasis_words": [
+        "abertura",
+        "praticar"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "five steps staircase",
+        "layout": "list-reveal"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s12_cta",
+      "type": "cta",
+      "narration": "Agora conte nos comentários qual dos cinco pontos você mais evita hoje e por quê. Se você já usou alguma dessas técnicas, conte como foi. Inscreva-se para receber o próximo livro do canal assim que ele sair. E se este resumo ajudou, envie para aquele colega que trava em apresentações.",
+      "on_screen_text": "Qual ponto você mais evita?",
+      "emphasis_words": [
+        "comentários"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "comment speech bubbles",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short-1",
+      "title": "Teste rápido: como se preparar para falar em público #shorts",
+      "hook_narration": "Teste rápido para quem trava em apresentações de trabalho.",
+      "hook_text": "Teste de oratória",
+      "scene_ids": [
+        "s05_quiz"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short-2",
+      "title": "Como abrir uma apresentação sem dizer 'hoje vou falar sobre' #shorts",
+      "hook_narration": "Os primeiros instantes decidem se a plateia vai te ouvir.",
+      "hook_text": "Abra com força",
+      "scene_ids": [
+        "s08_idea"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [],
+  "personal_take": "Na nossa leitura, o ponto forte do livro é o foco prático: preparar-se, abrir bem, contar histórias e tratar o nervosismo como parte do processo. A ressalva é que a edição original é assinada pela Dale Carnegie Training, uma empresa, e não é um texto do próprio Carnegie. Resenhas como a do Mural dos Livros lembram ainda que ler não substitui praticar. Vale para quem trava em apresentações de trabalho. É menos indicado para quem já fala bem ou busca teoria retórica aprofundada, uma inferência do canal.",
+  "thumbnail_text": "Medo é normal"
+}

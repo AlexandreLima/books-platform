@@ -1,0 +1,22 @@
+{
+  "slug": "como-falar-em-publico-e-encantar-as-pessoas",
+  "phase": "script",
+  "at": "2026-11-29T20:56:59+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro está em boa conformidade: não finge leitura pessoal do livro, atribui corretamente a autoria à Dale Carnegie Training, não traz citação literal, estatística inventada nem promessa de resultado, e o hook espelha o gancho do título. O loop aberto na s02 é fechado na s11. Resta uma melhoria editorial leve no bloco de contexto.",
+  "issues": [
+    {
+      "policy": "Precisão: afirmação não confirmada",
+      "severity": "warning",
+      "evidence": "cenas com confiança baixa: s02_context",
+      "fix": "Confirme o fato ou reformule sem afirmá-lo."
+    },
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "[s02_context] \"Esta é uma obra de comunicação e oratória, útil para quem trava em apresentações de trabalho.\" e \"Vamos às ideias, uma puxando a outra, e a primeira derruba um mito.\"",
+      "fix": "Cortar a frase de classificação do livro e a transição metalinguística, e ligar o open loop direto à primeira ideia para ganhar retenção."
+    }
+  ]
+}

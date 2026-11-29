@@ -1,0 +1,75 @@
+{
+  "entries": [
+    {
+      "at": "2026-11-29T20:54:01+00:00",
+      "stage": "research",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.61248,
+      "input_tokens": 224168,
+      "output_tokens": 8414,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-11-29T20:54:16+00:00",
+      "stage": "research",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.04493,
+      "input_tokens": 11297,
+      "output_tokens": 2234,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-11-29T20:56:43+00:00",
+      "stage": "script",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.25775,
+      "input_tokens": 11307,
+      "output_tokens": 23514,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-11-29T20:56:59+00:00",
+      "stage": "compliance",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.03731,
+      "input_tokens": 4778,
+      "output_tokens": 2142,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-11-29T20:57:11+00:00",
+      "stage": "tts",
+      "provider": "azure",
+      "usd": 0.10133,
+      "chars": 6333,
+      "files": 16,
+      "cache_key": "pt-BR-AntonioNeural|speed=1.0|pause=250"
+    },
+    {
+      "at": "2026-11-29T21:07:18+00:00",
+      "stage": "metadata",
+      "provider": "claude:claude-haiku-5-5",
+      "usd": 0.00214,
+      "input_tokens": 3106,
+      "output_tokens": 3091,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-11-29T21:07:26+00:00",
+      "stage": "compliance",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.02884,
+      "input_tokens": 5981,
+      "output_tokens": 1054,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-11-29T21:07:38+00:00",
+      "stage": "publish",
+      "provider": "youtube",
+      "usd": 0.0,
+      "videos": 3
+    }
+  ],
+  "total_usd": 1.0848
+}
