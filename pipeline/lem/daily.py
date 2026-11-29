@@ -26,7 +26,7 @@ from zoneinfo import ZoneInfo
 
 from rich.console import Console
 
-from . import config
+from . import config, cover
 from .backlog import Backlog, Item, book_key
 from .config import ROOT, load_config
 from .io import book_path, load_book, load_script, save_book, script_path
@@ -115,7 +115,9 @@ class Daily:
         stages: dict[str, Callable[..., Any]] | None = None,
         now: datetime | None = None,
         affiliate_link: str | None = None,
+        fetch_cover: Callable[[str], bytes] | None = None,
     ) -> None:
+        self.fetch_cover = fetch_cover or cover.fetch_cover
         self.cfg = cfg or load_config()
         self.affiliate_link = (affiliate_link or "").strip() or None
         self.auto = self.cfg.get("automation", {})
@@ -154,6 +156,30 @@ class Daily:
             out = self.stages["research"](slug)
             if out.name == research_stage.PROMPT_FILE:
                 raise Blocked("mode=free não pesquisa sozinho: use mode: low_cost no config.yaml")
+
+    def apply_card(self, slug: str, title: str, author: str, body: str) -> None:
+        """Link da Amazon e cores da capa a partir do corpo do card (o que já está no book.yaml vale mais)."""
+        url = cover.amazon_link(body)
+        if not url:
+            return
+        if not book_path(slug).exists():
+            save_book(Book(slug=slug, title=title, author=author))
+        book = load_book(slug)
+        update: dict[str, Any] = {}
+        if cover.is_affiliate(url):
+            if not book.affiliate_link:
+                update["affiliate_link"] = url
+        elif not book.affiliate_link and not book.buy_link:
+            update["buy_link"] = cover.clean_link(url)
+        code = cover.asin(url)
+        if not book.cover_palette and code:
+            try:
+                update["cover_palette"] = cover.palette_from_image(self.fetch_cover(code))
+            except Exception as e:  # noqa: BLE001 - sem capa o vídeo usa o tema padrão
+                self.log(f"aviso: não consegui as cores da capa ({e})")
+        if update:
+            self.log("card: " + ", ".join(f"{k}={v}" for k, v in update.items()))
+            save_book(book.model_copy(update=update))
 
     def ensure_script(self, slug: str) -> None:
         if script_path(slug).exists() and load_script(slug).status == "approved":
@@ -249,8 +275,7 @@ class Daily:
             item = next((i for i in backlog.items() if book_key(i.book_title) == key), None)
             if item is None:
                 card = f"{title} — {author}" if author else title
-                item_id = backlog.add(card, "Pedido à mão (lem daily --book).")
-                item = Item(item_id, card, None, "DraftIssue", "", body="Pedido à mão (lem daily --book).")
+                item = backlog.add_item(card, "Pedido à mão (lem daily --book).")
                 self.log(f"card criado no Project: {card}")
         except Exception as e:  # noqa: BLE001 - sem token/permissão: o vídeo não depende do card
             self.log(f"aviso: sem card no Project ({e})")
@@ -261,6 +286,7 @@ class Daily:
         self.log(f"livro do dia: [bold]{item.title}[/] ({item.slug})")
         backlog.set_status(item, "in_progress")
         try:
+            self.apply_card(item.slug, item.book_title, item.author, item.body)
             result = self.run_slug(item.slug, item.book_title, item.author)
         except Exception as e:  # noqa: BLE001 - qualquer falha vira "Bloqueado" com o motivo
             backlog.set_status(item, "blocked")

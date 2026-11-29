@@ -80,7 +80,9 @@ mutation($id: ID!, $body: String!) { addComment(input: {subjectId: $id, body: $b
 """
 ADD_DRAFT = """
 mutation($project: ID!, $title: String!, $body: String) {
-  addProjectV2DraftIssue(input: {projectId: $project, title: $title, body: $body}) { projectItem { id } }
+  addProjectV2DraftIssue(input: {projectId: $project, title: $title, body: $body}) {
+    projectItem { id content { ... on DraftIssue { id } } }
+  }
 }
 """
 
@@ -242,5 +244,11 @@ class Backlog:
             self.call(ADD_COMMENT, {"id": item.content_id, "body": text})
 
     def add(self, title: str, body: str = "") -> str:
+        return self.add_item(title, body).id
+
+    def add_item(self, title: str, body: str = "") -> Item:
+        """Cria um rascunho no Project. O Item traz o id do rascunho, que `note` precisa para editar o corpo."""
         data = self.call(ADD_DRAFT, {"project": self.project["id"], "title": title, "body": body})
-        return data["addProjectV2DraftIssue"]["projectItem"]["id"]
+        node = data["addProjectV2DraftIssue"]["projectItem"]
+        content_id = (node.get("content") or {}).get("id", "")
+        return Item(node["id"], title, None, "DraftIssue", content_id, body=body)

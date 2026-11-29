@@ -220,3 +220,15 @@ def test_long_subtitle_is_dropped_from_titles():
     assert all(t.startswith("Hábitos Atômicos: ") and "um método" not in t for t in titles)
     assert len(titles[0]) <= TITLE_MAX
     assert all(s["title"].startswith("Hábitos Atômicos: ") for s in meta["shorts"])
+
+
+def test_plain_buy_link_has_no_affiliate_notice(timed_project):
+    book = timed_project / "book.yaml"
+    book.write_text(
+        book.read_text(encoding="utf-8") + "buy_link: https://www.amazon.com.br/dp/8539004119\n", encoding="utf-8"
+    )
+    data = json.loads(metadata.run(SLUG, cfg=CFG, llm=FakeLLM(MetadataDraft.model_validate(DRAFT))).path.read_text())
+    assert "📚 Livro: https://www.amazon.com.br/dp/8539004119" in data["main"]["description"]
+    assert metadata.AFFILIATE_NOTICE not in data["main"]["description"]
+    assert data["main"]["affiliate"] is False
+    assert all("amazon.com.br/dp/8539004119" in s["description"] and not s["affiliate"] for s in data["shorts"])
