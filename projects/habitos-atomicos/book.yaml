@@ -1,0 +1,84 @@
+slug: habitos-atomicos
+title: 'Hábitos Atômicos: um método fácil e comprovado de criar bons hábitos e se
+  livrar dos maus'
+author: James Clear
+year: 2018
+category: desenvolvimento pessoal
+notes: '- Hábitos funcionam como juros compostos: melhorias minúsculas parecem invisíveis
+  no início, mas somadas ao longo do tempo mudam muito o resultado, como nos pequenos
+  ajustes da equipe britânica de ciclismo.
+
+  - Todo hábito segue um ciclo de quatro etapas: sinal, desejo, resposta e recompensa.
+  Esse ciclo é a base do método do livro.
+
+  - Para criar um bom hábito, torne-o óbvio, atraente, fácil e satisfatório. Essas
+  são as quatro leis da mudança de comportamento.
+
+  - Para abandonar um hábito ruim, inverta as quatro leis: deixe-o invisível, pouco
+  atraente, difícil de fazer e com alguma consequência desagradável.
+
+  - O ambiente pesa mais que a força de vontade: deixar o celular longe ou o tênis
+  à vista muda o comportamento sem exigir disciplina constante.
+
+  - Planeje com precisão em vez de prometer esforço: defina quando e onde fará a ação
+  e engate o hábito novo em um que você já tem, como meditar depois do café.
+
+  - Comece tão pequeno que seja difícil recusar. A regra dos dois minutos reduz o
+  hábito a uma versão rápida, para criar o costume antes de aumentar a dose.
+
+  - Mire na identidade, não só no resultado: cada repetição é um voto no tipo de pessoa
+  que você quer ser, como "sou leitor" em vez de "quero ler um livro".
+
+  '
+personal_take: 'O ponto forte do livro é transformar mudança de comportamento em um
+  sistema simples e repetível, com quatro leis, exemplos fáceis de lembrar e passos
+  que dá para testar no mesmo dia. A crítica mais comum é a simplificação: resenhistas
+  apontam que o livro trata hábitos muito diferentes, de rotinas a compulsões, como
+  se tivessem a mesma solução, e dá pouca atenção a falhas e recaídas. A ideia dos
+  "1% por dia" é uma metáfora, não uma promessa mensurável. Vale mais para quem quer
+  um método prático para rotinas comuns, como estudo, exercício e organização. Não
+  substitui tratamento para compulsões ou transtornos, e quem já leu bastante sobre
+  psicologia do comportamento pode achar o conteúdo previsível.
+
+  '
+affiliate_link: null
+public_domain: false
+content_origin: ai_draft
+sources:
+- https://en.wikipedia.org/wiki/Atomic_Habits
+- https://www.penguinrandomhouse.com/books/543993/atomic-habits-by-james-clear/
+- https://www.bookbrowse.com/more_info/index.cfm/ezine_preview_number/25592
+- https://openlibrary.org/books/OL40216430M/H%C3%A1bitos_At%C3%B4micos
+- https://www.escolhadeouro.com.br/livros/habitos-atomicos-um-metodo-facil-e-comprovado-de-criar-bons-habitos-e-se-livrar-dos-maus/
+- https://jamesclear.com/
+- https://jamesclear.com/marginal-gains
+- https://grahammann.net/book-notes/atomic-habits-james-clear
+- https://idealweek.net/en/science/atomic-habits-summary-and-key-lessons/
+- https://www.easyhabits.io/blog/atomic-habits-summary
+- https://performanceprotocol.ai/books/atomic-habits-review
+- https://thewallflowerdigest.co.uk/books/book-reviews/my-problem-with-atomic-habits-by-james-clear/
+- https://medium.com/@hapisemilab/is-atomic-habits-too-simplistic-a-survey-of-its-criticisms-7899ab3333d7
+- https://visamente.com.br/livro-habitos-atomicos-vale-a-pena-review-honesta-e-pratica/
+uncertainties:
+- 'Ano da edição brasileira: as fontes divergem entre 2019 (Open Library, 27/10/2019)
+  e 01/01/2019 (loja). Não achei a página oficial da Alta Books, então só confirmo
+  2019.'
+- 'Páginas da edição brasileira: uma loja informa 272 e um site de resenhas informa
+  320. Não confirmei qual está correta nem o número de capítulos.'
+- O registro da Open Library marca a obra original como 2016, o que contradiz a Penguin
+  Random House, a Wikipédia e a BookBrowse. Considerei 2018 e tratei o dado como erro
+  de catálogo.
+- A Wikipédia diz que Steven Phillips-Horst, no The Guardian, chamou o livro de pseudocientífico.
+  Não abri o artigo original, então não usar no roteiro sem ler a fonte primária.
+- 'Vendas: a Penguin Random House fala em mais de 20 milhões de cópias e o site do
+  autor em mais de 30 milhões. Evitar o número exato no vídeo.'
+- As críticas vêm de blogs e resenhas independentes, não de veículos de referência.
+  Os resumos de ideias vêm de sites secundários, e só o exemplo do ciclismo tem fonte
+  primária (site do autor). Não tive acesso ao texto do livro.
+- Não verifiquei se os estudos citados no livro sustentam os argumentos. O roteiro
+  não deve afirmar que o método é comprovado além do que o subtítulo diz.
+target_minutes: 8
+angle_hint: Abrir com o dilema de quem começa todo ano com metas e desiste em fevereiro,
+  ou com a cena da equipe britânica de ciclismo mudando por ajustes minúsculos. Evitar
+  o tom de lista genérica das quatro leis e a repetição de outros livros de produtividade,
+  e incluir a ressalva sobre a simplificação para não soar como propaganda.
