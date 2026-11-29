@@ -32,21 +32,21 @@ jobs:
       YT_TOKEN_FILE: .secrets/youtube_token.json
       HF_HOME: ${{ github.workspace }}/.cache/huggingface
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
           cache-dependency-glob: pipeline/uv.lock
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: renderer/package-lock.json
 
       - name: Cache do modelo do Whisper (alinhamento das legendas)
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/huggingface
           key: hf-whisper-small-v1
@@ -93,7 +93,7 @@ jobs:
 
       - name: Vídeos gerados (7 dias)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: video-${{ github.run_id }}
           path: |
