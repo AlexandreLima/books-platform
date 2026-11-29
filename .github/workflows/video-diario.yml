@@ -1,7 +1,7 @@
 name: Vídeo diário
 
 # Produz o vídeo do dia de ponta a ponta (lem daily) e agenda o upload no YouTube.
-# Tempo típico: 15–25 min por execução (≈ 450–750 min/mês de um orçamento de 3.000).
+# Tempo típico: 25–40 min por execução com vídeos de 5–9 min (≈ 750–1.200 min/mês de um orçamento de 3.000).
 on:
   schedule:
     - cron: "0 9 * * *" # 06:00 em Brasília (UTC-3)

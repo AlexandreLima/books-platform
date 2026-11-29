@@ -17,6 +17,12 @@
 3. [ ] **Verifique o canal por telefone** (YouTube Studio → Configurações → Canal → Qualificação de recursos). Isso libera thumbnails personalizadas e vídeos com mais de 15 min.
 4. [ ] Preencha banner, foto, descrição do canal, links e e-mail comercial. O próprio Remotion pode gerar o banner depois.
 5. [ ] Ative a verificação em 2 etapas também no GitHub e, mais tarde, na Amazon, na Anthropic e no Azure.
+6. [ ] **Higiene do canal** (YouTube Studio, uma vez só):
+   - Configurações → Canal → Informações básicas: **palavras-chave do canal** (livros, resumo de livros, resenha, desenvolvimento pessoal, finanças, filosofia).
+   - Configurações → Comunidade: moderação **rigorosa** e "reter comentários com links" para revisão.
+   - Configurações → Canal → Qualificação de recursos: ative os **3 níveis** (telefone, histórico do canal e documento/vídeo).
+   - Configurações → Padrões de upload → Configurações avançadas: deixe **"Permitir capítulos automáticos" desligado** (o pipeline já põe a minutagem na descrição) e mantenha a publicação no feed de inscrições.
+7. [ ] **Higiene no dia 1 de cada vídeo:** não compartilhe o link em grupos de família, amigos ou redes pessoais se essas pessoas não leem o nicho. Cliques que saem logo derrubam a retenção inicial e confundem o algoritmo. Divulgue só em comunidades de leitores.
 
 ## Fase 2 — Preparar o computador (1 h)
 Instale:

@@ -77,9 +77,9 @@ No Mac, as mesmas chaves vão no `.env` (nunca no git) para rodar `scripts/lem-d
 O workflow já roda todo dia às 06:00 (Brasília). Para testar agora: **Actions → Vídeo diário → Run workflow**
 (dá para informar um livro específico). Para pausar: **Actions → Vídeo diário → ⋯ → Disable workflow**.
 
-**Minutos do Actions:** cada execução leva ~15–25 min (instalação com cache ~3 min, pesquisa/roteiro/revisões
-~4 min, narração ~1 min, legendas ~3 min, render do vídeo e dos 3 Shorts ~8–12 min, upload ~2 min), ou seja,
-~450–750 min/mês dos seus 3.000. O `timeout` é de 60 min por execução.
+**Minutos do Actions:** com vídeos de 5 a 9 min, cada execução leva ~25–40 min (instalação com cache ~3 min,
+pesquisa/roteiro/revisões ~5 min, narração ~2 min, legendas ~5 min, render do vídeo e dos 3 Shorts ~12–22 min,
+upload ~3 min), ou seja, ~750–1.200 min/mês dos seus 3.000. O `timeout` é de 60 min por execução.
 
 ## Custo por vídeo (estimado)
 Pesquisa + roteiro + revisões + metadados no Claude: ≈ US$ 0,15–0,30 · Azure Speech: ≈ US$ 0,06 ·

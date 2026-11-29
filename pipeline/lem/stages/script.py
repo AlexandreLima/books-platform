@@ -9,7 +9,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
 from ..config import PROMPTS_DIR, THEMES_DIR, load_config, project_dir
 from ..io import load_book, save_script
-from ..models import Book, Script
+from ..models import Book, Script, word_budget
 from ..providers.llm import get_llm
 
 
@@ -20,7 +20,9 @@ def theme_ids() -> list[str]:
 def render_prompt(book: Book) -> str:
     env = Environment(loader=FileSystemLoader(PROMPTS_DIR), undefined=StrictUndefined, autoescape=False)
     schema = json.dumps(Script.model_json_schema(), ensure_ascii=False, indent=1)
-    body = env.get_template("roteiro.md.j2").render(book=book, themes=theme_ids())
+    body = env.get_template("roteiro.md.j2").render(
+        book=book, themes=theme_ids(), minutes=book.minutes, words=word_budget(book.minutes)
+    )
     return f"{body}\n\n## JSON Schema de `Script`\n```json\n{schema}\n```\n"
 
 

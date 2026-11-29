@@ -1,6 +1,6 @@
 # LivroEmMinutos
 
-Gerador de **vídeos interativos de resumo de livros** (3–5 min, PT-BR) e **Shorts verticais** para YouTube, construído para ser desenvolvido e operado com o **Claude Code**.
+Gerador de **vídeos interativos de resumo de livros** (5–9 min, PT-BR) e **Shorts verticais** para YouTube, construído para ser desenvolvido e operado com o **Claude Code**.
 
 - Roteiro estruturado com quiz, autoavaliação e desafio
 - Narração por TTS plugável: Kokoro (grátis), Azure/OpenAI (barato) ou ElevenLabs (premium)

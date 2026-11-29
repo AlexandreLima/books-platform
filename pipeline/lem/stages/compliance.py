@@ -26,7 +26,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from .. import config
 from ..config import PROMPTS_DIR, load_config, project_dir
 from ..io import book_path, load_book, load_script, write_json
-from ..models import Book, ComplianceIssue, Script, Timeline, count_words
+from ..models import MIDROLL_MINUTES, Book, ComplianceIssue, Script, Timeline, count_words, sentences
 from ..providers.llm import get_llm
 from .metadata import FINANCE_NOTICE, is_finance
 
@@ -45,6 +45,33 @@ RISKY_PROMISES = re.compile(
 AMAZON_DISCLOSURE = re.compile(r"associad[oa] da amazon", re.IGNORECASE)
 AFFILIATE_HOSTS = re.compile(r"^https://(amzn\.to|www\.amazon\.com\.br|amazon\.com\.br)/", re.IGNORECASE)
 PRICE_TALK = re.compile(r"(R\$\s?\d|desconto|promo[cç][aã]o|oferta por tempo)", re.IGNORECASE)
+# Auditoria anti-slop (SDD §6.4). Abertura genérica e estatística vaga bloqueiam (geram roteiro novo);
+# o resto é estilo e vira aviso, para não travar o vídeo do dia.
+GENERIC_OPENING = re.compile(
+    r"^\W*(ol[aá]\b|oi\b|sejam bem[- ]vindos|bem[- ]vindos?|neste v[ií]deo|no v[ií]deo de hoje|"
+    r"no mundo (moderno|de hoje|atual)|nos dias (de hoje|atuais)|hoje em dia|"
+    r"a maioria das pessoas n[aã]o sabe|voc[eê] j[aá] parou para pensar)",
+    re.IGNORECASE,
+)
+VAGUE_SOURCE = re.compile(
+    r"\b((v[aá]rios |muitos |os )?estudos (mostram|comprovam|indicam|apontam|revelam)|"
+    r"(as )?pesquisas (mostram|comprovam|indicam|apontam|revelam)|cientistas (dizem|afirmam|descobriram)|"
+    r"a ci[eê]ncia (diz|comprova|mostra)|especialistas (dizem|afirmam))\b",
+    re.IGNORECASE,
+)
+PERCENT = re.compile(r"\b\d{1,3}([.,]\d+)?\s?(%|por cento)", re.IGNORECASE)
+NOT_X_BUT_Y = re.compile(r"\bn[aã]o (se trata|[eé]) (de |sobre |apenas )?[^.!?]{1,60}?,? (mas|e sim)\b", re.IGNORECASE)
+EMPTY_SUPERLATIVES = re.compile(
+    r"\b(revolucion[aá]ri[oa]s?|poderos[oa]s?|incr[ií]ve(l|is)|transformador(a|es)?|game[- ]chang\w*|"
+    r"extraordin[aá]ri[oa]s?|vai mudar (a sua|sua) vida|mudar[aá] (a sua|sua) vida|absurdamente)\b",
+    re.IGNORECASE,
+)
+PREACHY = re.compile(
+    r"\b(o que ningu[eé]m (te |lhe )?(conta|fala|diz)|aqui est[aá] o (segredo|que)|o segredo que ningu[eé]m|"
+    r"a verdade (nua e crua|que ningu[eé]m)|preste aten[cç][aã]o nisso)\b",
+    re.IGNORECASE,
+)
+SENTENCE_MAX_WORDS = 20
 SIMILARITY_BLOCK = 0.5
 SIMILARITY_WARN = 0.3
 RECENT_VIDEOS = 15
@@ -227,6 +254,86 @@ def script_issues(book: Book | None, script: Script) -> list[ComplianceIssue]:
     return issues
 
 
+def _dramatic_runs(text: str, run: int = 3, max_words: int = 4) -> list[str]:
+    """Trechos com `run` frases seguidas de até `max_words` palavras ("Sem X. Sem Y. Sem Z.")."""
+    found, streak = [], []
+    for sent in sentences(text):
+        if count_words(sent) <= max_words:
+            streak.append(sent)
+            if len(streak) == run:
+                found.append(" ".join(streak))
+        else:
+            streak = []
+    return found
+
+
+def slop_issues(script: Script) -> list[ComplianceIssue]:
+    """Auditoria anti-slop determinística (as 8 regras do roteiro; o LLM revisor cobre o que regex não pega)."""
+    issues: list[ComplianceIssue] = []
+    policy = "Qualidade: anti-slop"
+    hook = script.scenes[0].narration
+    if m := GENERIC_OPENING.search(hook):
+        issues.append(
+            issue(
+                "Retenção: abertura genérica",
+                "blocker",
+                f"hook começa com '{m.group(0).strip()}'",
+                "Abra com uma afirmação contraintuitiva, uma cena de tensão ou o custo de ignorar o problema.",
+            )
+        )
+    texts = [(s.id, s.spoken_text) for s in script.scenes]
+    vague = [(w, m.group(0)) for w, t in texts if (m := VAGUE_SOURCE.search(t))]
+    if vague:
+        where, what = vague[0]
+        issues.append(
+            issue(
+                "Precisão: estatística ou fonte vaga",
+                "blocker",
+                f"{where}: '{what}'" + (f" (+{len(vague) - 1})" if len(vague) > 1 else ""),
+                "Nomeie o estudo ou o autor do livro que traz o dado, ou tire a afirmação.",
+            )
+        )
+
+    def warn(evidence: str, fix: str) -> None:
+        issues.append(issue(policy, "warning", evidence, fix))
+
+    percents = [w for w, t in texts if PERCENT.search(t)]
+    if percents:
+        warn(
+            f"percentuais nas cenas {', '.join(percents)}",
+            "Confira se cada número está no livro ou numa fonte nomeada e diga o que ele muda para quem assiste.",
+        )
+    runs = [f"{w}: '{r}'" for w, t in texts for r in _dramatic_runs(t)]
+    if runs:
+        warn(runs[0], "Junte as frases curtas numa frase com nexo causal (porque, mas, portanto).")
+    not_but = [w for w, t in texts for _ in NOT_X_BUT_Y.finditer(t)]
+    if len(not_but) > 1:
+        warn(
+            f"'não se trata de X, mas Y' {len(not_but)} vezes ({', '.join(sorted(set(not_but)))})",
+            "Use essa estrutura no máximo uma vez no vídeo.",
+        )
+    sup = [(w, m.group(0)) for w, t in texts for m in EMPTY_SUPERLATIVES.finditer(t)]
+    if sup:
+        warn(
+            "superlativos vazios: " + ", ".join(f"{w} '{x}'" for w, x in sup[:4]),
+            "Troque o adjetivo por um fato concreto do livro.",
+        )
+    preachy = [(w, m.group(0)) for w, t in texts if (m := PREACHY.search(t))]
+    if preachy:
+        warn(f"{preachy[0][0]}: '{preachy[0][1]}'", "Fale como quem conversa, sem anunciar segredos.")
+    narration = " ".join(s.narration for s in script.scenes)
+    marks = narration.count(":") + narration.count("—") + narration.count(" – ")
+    if marks > max(2, len(script.scenes) // 3):
+        warn(f"{marks} dois-pontos/travessões na narração", "Reescreva com frases diretas; a voz não lê pontuação.")
+    long = [(s.id, sent) for s in script.scenes for sent in sentences(s.spoken_text) if count_words(sent) > 20]
+    if len(long) > 2:
+        warn(
+            f"{len(long)} frases com mais de {SENTENCE_MAX_WORDS} palavras (ex.: {long[0][0]}: '{long[0][1][:80]}…')",
+            "Quebre em frases mais curtas, escritas para o ouvido.",
+        )
+    return issues
+
+
 # --------------------------------------------------------------------------- fase final
 
 
@@ -238,14 +345,24 @@ def final_issues(slug: str, script: Script, book: Book | None, cfg: dict[str, An
         tl = Timeline.model_validate_json(tl_path.read_text(encoding="utf-8"))
         seconds = tl.duration_frames / tl.fps
         main = cfg.get("video", {}).get("main", {})
-        lo, hi = float(main.get("min_duration_s", 180)), float(main.get("max_duration_s", 300))
+        lo, hi = float(main.get("min_duration_s", 270)), float(main.get("max_duration_s", 570))
+        lo_w, hi_w = script.word_range
         if not lo <= seconds <= hi:
             issues.append(
                 issue(
                     "Formato do canal: duração",
                     "blocker",
                     f"vídeo com {seconds:.1f} s (faixa {lo:.0f}–{hi:.0f} s)",
-                    "Ajuste o tamanho do roteiro (450–750 palavras) e gere de novo.",
+                    f"Ajuste o tamanho do roteiro ({lo_w}–{hi_w} palavras) e gere de novo.",
+                )
+            )
+        if (script.target_minutes or 0) >= MIDROLL_MINUTES and seconds < MIDROLL_MINUTES * 60:
+            issues.append(
+                issue(
+                    "Monetização: mid-roll",
+                    "warning",
+                    f"faixa de {script.target_minutes} min, mas o vídeo tem {seconds / 60:.1f} min",
+                    "Abaixo de 8:00 o YouTube não libera anúncios no meio; aumente o roteiro na próxima vez.",
                 )
             )
     else:
@@ -351,6 +468,7 @@ def run(slug: str, phase: Phase = "script", *, cfg: dict[str, Any] | None = None
 
     if phase == "script":
         report.issues += script_issues(book, script)
+        report.issues += slop_issues(script)
         report.issues += repetition_issues(script, previous)
         metadata = None
     else:

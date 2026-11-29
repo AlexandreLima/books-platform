@@ -213,7 +213,7 @@ def run(slug: str, *, cfg: dict[str, Any] | None = None) -> TimelineReport:
     return TimelineReport(
         path=path,
         duration_s=timeline.duration_frames / timeline.fps,
-        min_s=float(main.get("min_duration_s", 180)),
-        max_s=float(main.get("max_duration_s", 300)),
+        min_s=float(main.get("min_duration_s", 270)),
+        max_s=float(main.get("max_duration_s", 570)),
         music=str(music) if music else None,
     )

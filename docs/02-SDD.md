@@ -3,10 +3,10 @@
 
 | Item | Valor |
 |---|---|
-| Versão | 1.0 |
-| Data | 28/11/2026 |
+| Versão | 1.1 |
+| Data | 29/11/2026 |
 | Idioma do conteúdo | Português do Brasil |
-| Formato principal | Vídeo horizontal 16:9, 3 a 5 min (máx. 5 min) |
+| Formato principal | Vídeo horizontal 16:9, 5 a 9 min (faixa escolhida por livro, §6.1) |
 | Formatos derivados | 2–3 Shorts verticais 9:16 (≤ 60 s) + thumbnail |
 
 ---
@@ -164,7 +164,7 @@ class ImageProvider(Protocol):
 ## 5. Etapas do pipeline (detalhe)
 
 1. **ingest:** `lem new "Como Fazer Amigos e Influenciar Pessoas"` cria `book.yaml` e dispara a **pesquisa** (`lem research`): autor, ano, categoria, ideias-chave parafraseadas e uma análise crítica do canal, com fontes e incertezas registradas (`content_origin: ai_draft`). No modo grátis, a skill `/novo-livro` faz a pesquisa no Claude Code. O antídoto contra "conteúdo genérico" passa a ser a análise crítica com fontes + a revisão humana em `lem approve`, que pede confirmação extra para rascunhos de IA. Com `--entrevista`, o usuário escreve notas e opinião (`human`), o que continua sendo o melhor caso.
-2. **script:** o LLM gera `script.json` seguindo o schema (seção 6) e as diretrizes editoriais (`prompts/roteiro-system-prompt.md`). Validação Pydantic; se falhar, até 2 tentativas com o erro de validação no prompt. A duração estimada é de 150 palavras/min e precisa caber em 3–5 min.
+2. **script:** o LLM gera `script.json` seguindo o schema (seção 6) e as diretrizes editoriais (`prompts/roteiro-system-prompt.md`). Validação Pydantic; se falhar, até 2 tentativas com o erro de validação no prompt. A duração estimada é de 150 palavras/min e precisa caber na faixa do livro (`target_minutes`, §6.1).
 3. **review:** `lem approve <slug>` mostra o roteiro formatado no terminal e um checklist (fatos corretos? há opinião própria? citações ≤ 2 e curtas?). Só então grava `status: approved`.
 4. **tts:** um WAV por cena (cache por hash de texto+voz). Normaliza o áudio (−16 LUFS) e aplica um dicionário de pronúncia (`pronunciation.yaml`, ex.: "Carnegie" → "Cárnegui").
 5. **align:** faster-whisper com `word_timestamps=True` em cada WAV gera `words.json`, usado para legenda karaokê e para disparar animações na palavra-chave.
@@ -180,17 +180,20 @@ class ImageProvider(Protocol):
 
 ```json
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "status": "draft",
   "book": { "title": "", "author": "", "year": 0 },
   "angle": "Promessa única do vídeo, ex.: '3 técnicas para ser lembrado em qualquer conversa'",
+  "title_hook": "Seja lembrado sem falar de você",
+  "thumbnail_text": "O som mais doce",
   "theme_id": "warm-editorial",
-  "target_duration_s": 270,
+  "target_minutes": 7,
+  "target_duration_s": 450,
   "scenes": [
     {
       "id": "s01",
       "type": "hook",
-      "narration": "Texto falado (pt-BR, frases curtas, ≤ 25 palavras por frase).",
+      "narration": "Texto falado (pt-BR, escrito para o ouvido, ≤ 20 palavras por frase).",
       "on_screen_text": "Máx. 7 palavras",
       "emphasis_words": ["lembrado"],
       "visual": { "kind": "icon", "query": "brain sparkle", "layout": "center-burst" },
@@ -226,13 +229,38 @@ class ImageProvider(Protocol):
 ```
 
 **Regras de estrutura (validadas em código):**
-- 1 `hook` no início (≤ 15 s), com promessa e pergunta
+- 1 `hook` no início (≤ 40 palavras, ≈ 15 s) cuja 1ª frase tem ≤ 25 palavras
 - 3 a 5 `idea`, cada uma com exemplo concreto ou `story`
 - ≥ 1 `quiz` e ≥ 1 entre `self_check` / `challenge`
 - `recap` antes do `cta`
-- Total de 450–750 palavras de narração
+- Narração dentro do orçamento da faixa: `target_minutes` N (5 a 8) → de 150×N a 150×(N+1) palavras
+- `title_hook` com 3 a 8 palavras e `thumbnail_text` com ≤ 4 palavras
 - `personal_take` não vazio
+- Roteiros `schema_version: "1.0"` (formato antigo, 3–5 min, 450–750 palavras) continuam válidos para o histórico do canal e a checagem de repetição
 - `shorts`: 1–3, gancho ≤ 15 palavras, `scene_ids` existentes, duração final ≤ 59 s (Short = gancho próprio + cenas reaproveitadas com o mesmo áudio + CTA)
+
+### 6.1 Duração dinâmica (5 a 9 min)
+A pesquisa (`lem research`) escolhe `target_minutes` pela densidade do livro e grava no `book.yaml`, junto com `angle_hint` (ângulo, tipo de abertura, o que evitar). Um valor escrito à mão no `book.yaml` tem prioridade. O vídeo fica entre N e N+1 minutos:
+
+| `target_minutes` | Faixa | Palavras | Quando usar | Exemplos do backlog |
+|---|---|---|---|---|
+| 5 | 5–6 min (ágil) | 750–900 | obra curta, aforística ou de tese única | A Arte da Guerra, Meditações |
+| 6 | 6–7 min | 900–1.050 | tese clara com poucos exemplos | Mindset, Essencialismo, O Príncipe |
+| 7 | 7–8 min | 1.050–1.200 | clássico prático, vários princípios ou estudos de caso | Como Fazer Amigos…, O Poder do Hábito |
+| 8 | 8–9 min (estendida) | 1.200–1.350 | bestseller denso, finanças, psicologia comportamental | Hábitos Atômicos, A Psicologia Financeira, Rápido e Devagar |
+
+O orçamento usa 150 palavras/min (e não 130–150 como no SDD de boas práticas) porque a voz do canal fala perto de 160 palavras/min: com 130, um vídeo da faixa de 5 min sairia com pouco mais de 4. Na faixa 8 o vídeo precisa passar de 8:00 para liberar mid-roll; a revisão final avisa quando não passa. `video.main` no `config.yaml` aceita 270–570 s.
+
+### 6.2 Empacotamento antes do roteiro
+O roteiro começa pelo título: `title_hook` (resultado + condição que surpreende, 3–8 palavras) e `thumbnail_text` (≤ 4 palavras, um único elemento forte). O título publicado é sempre "<nome do livro>: <title_hook>" (a 1ª das 3 opções de `lem metadata`), mantendo o nome do livro na frente para a busca. A 1ª frase do hook espelha o título e o `on_screen_text` do hook ecoa a thumbnail.
+
+### 6.3 Abertura e estrutura de retenção
+Sem vinheta, saudação ou contexto lento. `hook` = quebra de padrão (afirmação contraintuitiva, cena no meio da história ou custo de ignorar o problema) + promessa. `context` = prova específica da obra + open loop (fechado no `recap`) + autor e obra. As ideias se ligam por causa e efeito (MAS / PORTANTO), com mudança de ritmo a cada 60–90 s. O `cta` fecha sem despedida e aponta para o próximo livro.
+
+### 6.4 Auditoria anti-slop
+O prompt do roteiro manda eliminar 8 padrões (frases curtas dramáticas sem nexo, abuso de dois-pontos/travessões, aberturas genéricas, "não se trata de X, mas Y" repetido, estatísticas vagas, superlativos vazios, tom professoral, dados sem impacto). A revisão de conformidade (`lem compliance --phase script`) confere com regex e com o LLM revisor:
+- **bloqueia** (gera roteiro novo com o feedback): abertura genérica/saudação no hook e fonte vaga ("estudos mostram", "pesquisas indicam");
+- **avisa**: percentuais a conferir, sequência de 3 frases de até 4 palavras, "não se trata de… mas" mais de uma vez, superlativos vazios, tom professoral, excesso de dois-pontos/travessões e mais de 2 frases acima de 20 palavras.
 
 ---
 
@@ -280,4 +308,35 @@ class ImageProvider(Protocol):
 
 ## 10. Métricas e iteração
 
-Acompanhe por vídeo, no YouTube Analytics: CTR da thumbnail, retenção aos 30 s, retenção média, % de quem chega ao quiz, comentários por mil views e RPM. Guarde essas métricas em `projects/<slug>/analytics.json` e use-as para ajustar as diretrizes de roteiro (ex.: se a retenção cai na cena 2, encurte o `context`).
+Acompanhe por vídeo, no YouTube Analytics: CTR da thumbnail, retenção aos 30 s (meta > 70%; abaixo de 60% o gancho falhou), retenção média, % de quem chega ao quiz, comentários por mil views e RPM. Guarde essas métricas em `projects/<slug>/analytics.json` e use-as para ajustar as diretrizes de roteiro (ex.: se a retenção cai na cena 2, encurte o `context`).
+
+---
+
+## 11. Boas práticas de canal dark de resenhas (revisão de 29/11/2026)
+
+Comparação do SDD de boas práticas "Canal Dark de Resenha de Livros (5 a 9 minutos)" com o projeto.
+
+| Prática | Decisão | Onde |
+|---|---|---|
+| Duração dinâmica 5–9 min por densidade do livro; 8+ min para mid-roll | Adotada | §6.1, `target_minutes` |
+| Matriz dos 10 primeiros livros | Adotada como critério da pesquisa, não como tabela fixa | §6.1, `pesquisa.md.j2` |
+| Título antes do roteiro (resultado + condição que surpreende) | Adotada, com o nome do livro sempre na frente | §6.2, `title_hook` |
+| Thumbnail com pouco texto | Adotada (≤ 4 palavras) | §6.2 |
+| Primeiros 5 s espelham título e thumbnail | Adotada | §6.2 |
+| Sem vinheta; quebra de padrão + prova + promessa + open loop | Adotada | §6.3 |
+| Estrutura em 5 blocos e encadeamento MAS / PORTANTO | Adotada, mapeada nas cenas existentes | §6.3 |
+| Frases ≤ 20 palavras, escritas para o ouvido | Adotada | §6.4 |
+| Auditoria anti-slop 8/8 | Adotada (bloqueio para abertura genérica e fonte vaga; o resto avisa para não travar o vídeo diário) | §6.4 |
+| Ritmo de cortes de 3–5 s e movimento contínuo | Adotada (PR do renderer) | §7 |
+| SFX em entradas de texto e transições | Adotada, com sons gerados pelo próprio projeto | §7 |
+| Paleta fixa / por livro | Já existia (temas por livro) | §7 |
+| Disclaimer financeiro na descrição | Adotada (PR de metadados) | §8 |
+| Minutagem manual na descrição, palavra-chave e link de afiliado no topo | Já existia (`lem metadata`) | §5 |
+| Voz consistente | Já existia (uma voz fixa no `config.yaml`) | §4 |
+| Retenção > 70% aos 30 s como meta | Adotada como métrica | §10 |
+| Roteiro em 2 colunas com marcações `[B-ROLL]`, `[IMAGE]` | Descartada: cada cena já tem `visual` (tipo, busca, layout) + `on_screen_text`, que é o equivalente estruturado | §6 |
+| Texturas de papel, revelação por tinta, parallax 3D | Descartada por ora: aumentam o tempo de render no GitHub Actions sem ganho medido | §7 |
+| Subir como "Não listado" | Descartada: conflita com o upload privado agendado com janela de veto (que já permite revisar antes de ir ao ar) | §5, CLAUDE.md |
+| Não marcar IA quando a voz não simula pessoa real | Descartada: o canal marca `containsSyntheticMedia` e avisa na descrição sempre (regra do projeto, mais conservadora) | §8 |
+| Desativar capítulos automáticos, moderação rigorosa, palavras-chave do canal, não divulgar o link para quem não é do nicho | Fora do código: ajustes manuais no YouTube Studio, listados no guia (`docs/04-guia-passo-a-passo.md`) | — |
+| Faixas de CPM/RPM | Informativo, sem mudança no sistema | — |

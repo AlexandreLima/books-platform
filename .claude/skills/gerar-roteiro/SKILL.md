@@ -24,5 +24,6 @@ argument-hint: "<slug>"
 - Hook com pergunta ou situação concreta, sem "Olá, pessoal"
 - Cada ideia tem exemplo brasileiro/cotidiano e "como aplicar"
 - O quiz tem 3 opções plausíveis
-- 450–750 palavras (3–5 min)
+- Duração dinâmica: `target_minutes` (5 a 8) do book.yaml → 150 a 150×(N+1) palavras (ex.: 5 → 750–900, 8 → 1.200–1.350)
+- `title_hook` (3–8 palavras) e `thumbnail_text` (≤ 4 palavras) escritos antes do roteiro; 1ª frase do hook ≤ 25 palavras; auditoria anti-slop
 - 2 Shorts que funcionam sozinhos (gancho ≤ 15 palavras, cenas reaproveitadas, ≤ 59 s)

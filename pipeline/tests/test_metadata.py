@@ -180,3 +180,16 @@ def test_titles_always_open_with_the_book_name():
     assert book_first("a arte da guerra em 4 minutos", "A Arte da Guerra") == "a arte da guerra em 4 minutos"
     assert book_first("Meditacoes: calma", "Meditações") == "Meditacoes: calma"  # acento não importa
     assert book_first("Seja como a água #shorts", "A Arte da Guerra").startswith("A Arte da Guerra: Seja")
+
+
+def test_title_hook_becomes_first_title():
+    from test_models import modern
+
+    from lem.models import MetadataDraft, Script
+    from lem.stages.metadata import compose
+
+    script = Script.model_validate(modern(5))
+    meta = compose(script, MetadataDraft.model_validate(DRAFT), affiliate_link=None, chapters=None, music=None)
+    titles = meta["main"]["titles"]
+    assert titles[0] == "A Arte da Guerra: Vencer sem brigar no trabalho"
+    assert len(titles) == 3 and all(t.startswith("A Arte da Guerra") for t in titles)
