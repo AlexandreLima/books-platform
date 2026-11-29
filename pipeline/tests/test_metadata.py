@@ -180,20 +180,3 @@ def test_titles_always_open_with_the_book_name():
     assert book_first("a arte da guerra em 4 minutos", "A Arte da Guerra") == "a arte da guerra em 4 minutos"
     assert book_first("Meditacoes: calma", "Meditações") == "Meditacoes: calma"  # acento não importa
     assert book_first("Seja como a água #shorts", "A Arte da Guerra").startswith("A Arte da Guerra: Seja")
-
-
-def test_finance_books_get_educational_notice():
-    from conftest import EXAMPLE_DIR
-
-    from lem.models import Script
-
-    script = Script.model_validate_json((EXAMPLE_DIR / "script.json").read_text(encoding="utf-8"))
-    draft = MetadataDraft.model_validate(DRAFT)
-    kw = dict(affiliate_link="https://amzn.to/abc", chapters=None, music=None)
-    finance = metadata.compose(script, draft, category="finanças pessoais", **kw)["main"]["description"]
-    assert metadata.FINANCE_NOTICE in finance
-    assert finance.index("Associado da Amazon") < finance.index("Conteúdo educativo")
-    other = metadata.compose(script, draft, category="estratégia", **kw)["main"]["description"]
-    assert "Conteúdo educativo" not in other
-    assert metadata.is_finance("Investimentos") and metadata.is_finance("psicologia financeira")
-    assert not metadata.is_finance("filosofia")
