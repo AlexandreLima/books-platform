@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -112,21 +113,32 @@ class Item:
 
     @property
     def book_title(self) -> str:
+        title = re.sub(r"^\s*\[[^\]]*\]\s*", "", self.title)  # "[Criar vídeo] Livro" -> "Livro"
         for sep in (" — ", " - ", " | "):
-            if sep in self.title:
-                return self.title.split(sep, 1)[0].strip()
-        return self.title.strip()
+            if sep in title:
+                return title.split(sep, 1)[0].strip()
+        return title.strip()
 
     @property
     def author(self) -> str:
+        title = re.sub(r"^\s*\[[^\]]*\]\s*", "", self.title)
         for sep in (" — ", " - ", " | "):
-            if sep in self.title:
-                return self.title.split(sep, 1)[1].strip()
+            if sep in title:
+                return title.split(sep, 1)[1].strip()
         return ""
 
     @property
     def slug(self) -> str:
         return slugify(self.book_title)
+
+
+STOPWORDS = {"a", "o", "as", "os", "de", "da", "do", "das", "dos", "e", "the", "of"}
+
+
+def book_key(title: str) -> str:
+    """Compara livros sem acento, caixa, artigos e preposições ("A Arte de Guerra" = "A Arte da Guerra")."""
+    words = slugify(re.sub(r"^\s*\[[^\]]*\]\s*", "", title)).split("-")
+    return "-".join(w for w in words if w and w not in STOPWORDS)
 
 
 class Backlog:
@@ -198,14 +210,14 @@ class Backlog:
                 return out
             after = page["pageInfo"]["endCursor"]
 
-    def next_item(self) -> Item | None:
-        """Retoma o que ficou 'Em produção' (falha de ontem); senão o primeiro do 'Backlog', na ordem do Project."""
+    def candidates(self) -> list[Item]:
+        """'Em produção' primeiro (falha de ontem), depois o 'Backlog', na ordem do Project."""
         items = self.items()
-        for key in ("in_progress", "backlog"):
-            for item in items:
-                if item.status == self.statuses[key]:
-                    return item
-        return None
+        return [i for key in ("in_progress", "backlog") for i in items if i.status == self.statuses[key]]
+
+    def next_item(self) -> Item | None:
+        found = self.candidates()
+        return found[0] if found else None
 
     # ------------------------------------------------------------------ escrita
 

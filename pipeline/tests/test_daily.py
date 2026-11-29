@@ -193,3 +193,29 @@ def test_technical_failure_marks_blocked_and_raises():
 
 def test_empty_backlog_is_idle():
     assert run_daily(FakeStages([]), FakeGitHub([("Feito", "Agendado")])).status == "idle"
+
+
+def test_already_published_book_is_skipped_even_with_another_title(tmp_root):
+    """Card antigo "[Criar vídeo] A Arte de Guerra" não pode gerar outro vídeo de A Arte da Guerra."""
+    out = tmp_root / "a-arte-da-guerra" / "out"
+    out.mkdir(parents=True)
+    (out / "published.json").write_text('{"main": {"video_id": "C4ybXbSEJz8"}}', encoding="utf-8")
+    stages = FakeStages([0])
+    gh = FakeGitHub(
+        [
+            ("[Criar vídeo] A Arte de Guerra", "Backlog"),
+            ("A Arte da Guerra — Sun Tzu", "Backlog"),
+            ("Hábitos Atômicos — James Clear", "Backlog"),
+        ]
+    )
+    result = run_daily(stages, gh)
+    assert result.slug == "habitos-atomicos"
+    assert gh.statuses() == ["Agendado", "Agendado", "Em produção", "Agendado"]
+    assert "já foi publicado" in gh.notes()[0]
+
+
+def test_book_key_ignores_prefix_accents_and_prepositions():
+    from lem.backlog import book_key
+
+    assert book_key("[Criar vídeo] A Arte de Guerra") == book_key("A Arte da Guerra") == "arte-guerra"
+    assert book_key("Meditações") == book_key("meditacoes")
