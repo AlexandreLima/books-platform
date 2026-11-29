@@ -24,7 +24,8 @@ export const SceneTrack: React.FC<{ scenes: TimelineScene[]; theme: Theme; verti
           {index > 0 && <Sfx name="whoosh" />}
           {scene.audio_src && <Audio src={staticFile(scene.audio_src)} />}
           {/* words têm frames absolutos no timeline; convertemos para o frame local da Sequence */}
-          <KaraokeCaption
+          {/* no vertical, o quiz ocupa a tela inteira e já mostra a pergunta: a legenda ficaria por cima das opções */}
+          {!(vertical && scene.type === "quiz") && <KaraokeCaption
             theme={theme}
             big={vertical}
             words={scene.words.map((w) => ({
@@ -32,7 +33,7 @@ export const SceneTrack: React.FC<{ scenes: TimelineScene[]; theme: Theme; verti
               start_frame: w.start_frame - scene.start_frame,
               end_frame: w.end_frame - scene.start_frame,
             }))}
-          />
+          />}
         </AbsoluteFill>
       </Sequence>
     ))}
