@@ -7,6 +7,7 @@
 - Capítulos a partir de `scene.chapter` (o primeiro sempre em 0, regra do YouTube).
 - Música: uma faixa de assets/music escolhida pelo slug (nenhuma se a pasta estiver vazia).
 - Tema de lem/themes/<theme_id>.json; variante de layout determinística por slug + cena.
+- Miniatura da capa (`video.cover_thumb`): nos primeiros segundos e no começo da cena de CTA (link da Amazon).
 """
 
 from __future__ import annotations
@@ -18,10 +19,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .. import cover
 from ..audio import wav_duration
 from ..config import ROOT, THEMES_DIR, load_config, project_dir
 from ..io import content_hash, require_approved, write_json
-from ..models import Scene, SceneType, Script, Theme, Timeline, TimelineScene, TimelineWord
+from ..models import Book, Scene, SceneType, Script, Theme, Timeline, TimelineScene, TimelineWord
 from ..palette import video_theme
 from .align import Word, load_words, tokenize
 
@@ -156,6 +158,26 @@ def place(
     )
 
 
+def load_book_or_none(slug: str) -> Book | None:
+    from ..io import load_book
+
+    try:
+        return load_book(slug)
+    except FileNotFoundError:
+        return None
+
+
+def cover_windows(scenes: list[TimelineScene], fps: int, cfg: dict[str, Any]) -> list[tuple[int, int]]:
+    """Abertura (`intro_s`) e início da cena de CTA (`cta_s`), cada janela limitada à duração disponível."""
+    opts = cover.thumb_settings(cfg)
+    total = sum(s.duration_frames for s in scenes)
+    windows = [(0, min(total, to_frames(float(opts["intro_s"]), fps)))]
+    for s in scenes:
+        if s.type == SceneType.CTA:
+            windows.append((s.start_frame, min(s.duration_frames, to_frames(float(opts["cta_s"]), fps))))
+    return windows
+
+
 def music_src(slug: str, cfg: dict[str, Any]) -> str | None:
     music = pick_music(slug, ROOT / cfg.get("music", {}).get("library", "assets/music"))
     return f"projects/{slug}/music/{music.name}" if music else None
@@ -187,6 +209,7 @@ def build(slug: str, script: Script, cfg: dict[str, Any]) -> Timeline:
         ducking_db=float(cfg.get("music", {}).get("ducking_db", -20)),
         chapters=chapters_for(placed),
         scenes=scenes,
+        cover=cover.overlay(slug, load_book_or_none(slug), cfg, cover_windows(scenes, fps, cfg)),
     )
 
 

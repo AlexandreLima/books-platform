@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pytest
 
+from lem import cover
 from lem.stages import align, timeline
 
 RENDERER = Path(__file__).resolve().parents[2] / "renderer"
@@ -36,6 +37,7 @@ def test_python_timeline_matches_zod_schema(narrated_project):
         pytest.skip(reason)
 
     align.run(SLUG, cfg=CFG)
+    cover.save_image(SLUG, b"jpeg")  # inclui a miniatura da capa no contrato
     path = timeline.run(SLUG, cfg=CFG).path
     result = subprocess.run(
         ["node", "--experimental-strip-types", "--no-warnings", "scripts/validate-timeline.mjs", str(path)],
@@ -57,6 +59,7 @@ def test_python_short_timeline_matches_zod_schema(narrated_project):
         pytest.skip(reason)
 
     align.run(SLUG, cfg=CFG)
+    cover.save_image(SLUG, b"jpeg")
     for path in shorts.run(SLUG, cfg=CFG, render=False).timelines:
         result = subprocess.run(
             ["node", "--experimental-strip-types", "--no-warnings", "scripts/validate-timeline.mjs", str(path)],

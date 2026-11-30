@@ -54,6 +54,12 @@ export const themeSchema = z.object({
   icon_style: z.string(),
 });
 
+// Miniatura da capa (opcional): janelas [start_frame, duration_frames] em que aparece num canto.
+export const coverSchema = z.object({
+  src: z.string(),
+  windows: z.array(z.tuple([z.number().int(), z.number().int().positive()])),
+});
+
 export const timelineSchema = z.object({
   schema_version: z.literal("1.0"),
   format: z.enum(["main", "short"]),
@@ -67,8 +73,10 @@ export const timelineSchema = z.object({
   ducking_db: z.number(),
   chapters: z.array(z.tuple([z.number().int(), z.string()])),
   scenes: z.array(timelineSceneSchema),
+  cover: coverSchema.nullable().optional(),
 });
 
 export type Timeline = z.infer<typeof timelineSchema>;
 export type TimelineScene = z.infer<typeof timelineSceneSchema>;
 export type Theme = z.infer<typeof themeSchema>;
+export type Cover = z.infer<typeof coverSchema>;

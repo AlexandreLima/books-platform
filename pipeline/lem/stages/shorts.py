@@ -18,10 +18,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from .. import cover
 from ..config import load_config, project_dir
 from ..io import require_approved, write_json
 from ..models import (
     SHORT_MAX_SECONDS,
+    CoverOverlay,
     Scene,
     SceneType,
     Script,
@@ -34,7 +36,7 @@ from ..models import (
 from ..palette import video_theme
 from .metadata import short_title
 from .render import RENDERER_DIR, render_timeline
-from .timeline import SCENE_PADDING_S, music_src, place, scene_audio
+from .timeline import SCENE_PADDING_S, load_book_or_none, music_src, place, scene_audio, to_frames
 
 END_PADDING_S = 0.6
 CTA_TEXT = "Resumo completo no canal"
@@ -80,6 +82,16 @@ def short_scenes(spec: ShortSpec, script: Script) -> list[tuple[Scene, str]]:
     return [(hook, f"short-{spec.id}-hook"), *reused, (cta, f"short-{spec.id}-cta")]
 
 
+def short_cover(slug: str, scenes: list[TimelineScene], fps: int, cfg: dict[str, Any]) -> CoverOverlay | None:
+    """No Short, a miniatura da capa só aparece no CTA final (`video.cover_thumb.shorts`)."""
+    opts = cover.thumb_settings(cfg)
+    if not opts["shorts"] or not scenes:
+        return None
+    last = scenes[-1]
+    window = (last.start_frame, min(last.duration_frames, to_frames(float(opts["cta_s"]), fps)))
+    return cover.overlay(slug, load_book_or_none(slug), cfg, [window])
+
+
 def build(slug: str, script: Script, spec: ShortSpec, cfg: dict[str, Any]) -> Timeline:
     video = cfg.get("video", {})
     fps = int(video.get("fps", 30))
@@ -114,6 +126,7 @@ def build(slug: str, script: Script, spec: ShortSpec, cfg: dict[str, Any]) -> Ti
         ducking_db=float(cfg.get("music", {}).get("ducking_db", -20)),
         chapters=[],
         scenes=scenes,
+        cover=short_cover(slug, scenes, fps, cfg),
     )
 
 
