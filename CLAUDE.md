@@ -1,23 +1,25 @@
 # CLAUDE.md — LivroEmMinutos
 
 Gerador de vídeos interativos (5–9 min conforme o livro, 16:9) de resumo de livros em **português do Brasil** + **Shorts verticais** (9:16, ≤ 59 s) + thumbnails, para YouTube.
-Especificação: `docs/02-SDD.md`. Pesquisa: `docs/01-pesquisa-de-mercado.md`. Passo a passo operacional: `docs/04-guia-passo-a-passo.md`. Vídeo diário automático: `docs/05-automacao-diaria.md`. **Leia o SDD antes de implementar qualquer etapa.**
+Especificação: `docs/02-SDD.md`. Pesquisa: `docs/01-pesquisa-de-mercado.md`. Passo a passo operacional: `docs/04-guia-passo-a-passo.md`. Vídeo diário automático: `docs/05-automacao-diaria.md`. Instagram: `docs/06-instagram.md`. **Leia o SDD antes de implementar qualquer etapa.**
 
 ## Estrutura
 ```
 pipeline/            Python (uv): CLI `lem`, modelos, etapas, providers
   lem/models.py      fonte da verdade: Book, Script (+ShortSpec), ComplianceReview, MetadataDraft, Timeline
   lem/stages/        research, script, compliance, approve, tts, align, timeline, render, shorts,
-                     thumbnails, metadata, publish · pending.py lista o que falta
+                     thumbnails, metadata, publish, instagram · pending.py lista o que falta
   lem/daily.py       `lem daily`: orquestra o vídeo do dia de ponta a ponta
   lem/backlog.py     backlog no GitHub Project (GraphQL)
+  lem/instagram_api.py  Graph API do Instagram + mídias na release pública ig-<slug>
   lem/providers/     llm/ (claude, manual) tts/ (azure, openai, kokoro) image/
   lem/prompts/       pesquisa.md.j2, roteiro.md.j2, conformidade.md.j2, metadados.md.j2
   lem/themes/        temas visuais (paleta + fontes)
-renderer/            Remotion 4 (React/TS): MainVideo, Short, Thumbnail
+renderer/            Remotion 4 (React/TS): MainVideo, Short, Thumbnail, Carousel, Story (Instagram)
   src/schema.ts      espelho zod de Timeline (manter em sincronia com models.py)
 projects/<slug>/     book.yaml, script.json (versionados) + audio/, out/ (ignorados)
 .github/workflows/   ci.yml · video-diario.yml (lem daily todo dia às 06:00 de Brasília)
+                     · instagram.yml (lem instagram publish às 12:40)
 .claude/skills/      fluxos: /video-diario /novo-livro /gerar-roteiro /revisar-conformidade
                      /produzir-video /criar-shorts /metadados-youtube /publicar-youtube
                      /analisar-metricas /implementar-milestone
@@ -39,6 +41,7 @@ projects/<slug>/     book.yaml, script.json (versionados) + audio/, out/ (ignora
 - Provedores (LLM, TTS, imagem) são plugáveis via `config.yaml` (`mode: free | low_cost | premium`; padrão `low_cost` = Claude + Azure Speech; `LEM_MODE=free` sobrescreve). Nunca acople uma etapa a um fornecedor.
 - Etapas idempotentes: artefatos em `projects/<slug>/`, cache por hash do input. Custos registrados com `lem.cost.record`.
 - **Portão de aprovação:** nada após `script` roda sem `status: approved` (`require_approved`). Só dois caminhos aprovam: `lem approve` (checklist humano, `approved_by: human`) ou a revisão automática de conformidade sem bloqueios (`lem approve --auto` / `lem daily`, `approved_by: auto:compliance`). Nenhum agente ou skill edita `approved` à mão nem ignora um `blocker`.
+- **Instagram nunca bloqueia o YouTube:** roda depois do upload, isolado (`continue-on-error`, workflow próprio); falha só avisa. Sem `IG_ACCESS_TOKEN` se desliga.
 - **Publicação:** o upload é sempre `private`. No `lem daily` ele sai agendado (`publishAt`, dia seguinte às 12h de Brasília) e o usuário pode vetar no YouTube Studio; nunca publique como `public` direto por código.
 - Vídeo com link de afiliado precisa da declaração "Como Associado da Amazon, ganho com compras qualificadas"; narração por IA sempre com `containsSyntheticMedia` e aviso na descrição.
 - Livro criado só pelo nome = `content_origin: ai_draft`: notas e análise geradas por pesquisa, com `sources`. A opinião é **do canal**; nunca invente leitura ou experiência pessoal do apresentador.

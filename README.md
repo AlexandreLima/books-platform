@@ -26,6 +26,7 @@ Depois, no Claude Code: `/implementar-milestone` para continuar o desenvolviment
 |---|---|
 | [`docs/04-guia-passo-a-passo.md`](docs/04-guia-passo-a-passo.md) | **Comece aqui:** contas, serviços pagos, API do YouTube, afiliação Amazon, monetização |
 | [`docs/05-automacao-diaria.md`](docs/05-automacao-diaria.md) | Vídeo diário automático: backlog, Actions, conformidade, agendamento |
+| [`docs/06-instagram.md`](docs/06-instagram.md) | Instagram automático: Reels dos Shorts, carrossel, Story e configuração do app da Meta |
 | [`docs/02-SDD.md`](docs/02-SDD.md) | Especificação técnica: requisitos, arquitetura, schema, milestones |
 | [`docs/01-pesquisa-de-mercado.md`](docs/01-pesquisa-de-mercado.md) | Ferramentas grátis e baratas, custos, regras do YouTube |
 | [`docs/03-afiliados-e-impulsionamento.md`](docs/03-afiliados-e-impulsionamento.md) | Amazon Associados e custo de impulsionar vídeos |

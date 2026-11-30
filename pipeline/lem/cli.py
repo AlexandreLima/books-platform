@@ -392,6 +392,152 @@ def backlog_check() -> None:
     console.print("[green]Tudo certo.[/]")
 
 
+instagram_app = typer.Typer(
+    help="Instagram (Graph API): Reels dos Shorts, carrossel e Story. Nunca bloqueia o YouTube."
+)
+app.add_typer(instagram_app, name="instagram")
+
+
+def _gh_warning(msg: str) -> None:
+    """No GitHub Actions o aviso aparece no resumo da execução; localmente, em amarelo."""
+    import os
+
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::warning title=Instagram::{msg}".replace("\n", " "))
+    console.print(f"[yellow]aviso:[/] {msg}")
+
+
+@instagram_app.command("prepare")
+def instagram_prepare(
+    slug: str | None = typer.Argument(None, help="Livro; sem ele, todos os já publicados no YouTube sem plano."),
+    strict: bool = typer.Option(False, "--strict", help="Sai com erro se algo falhar (padrão: só avisa)."),
+) -> None:
+    """Gera slides, Story e legendas, sobe as mídias e grava out/instagram.json com as datas dos posts."""
+    from .stages import instagram as ig
+
+    cfg = load_config()
+    if reason := ig.disabled_reason(cfg):
+        console.print(f"Instagram desligado: {reason}.")
+        return
+    failed = False
+    for s in [slug] if slug else ig.candidates():
+        try:
+            state = ig.prepare(s, cfg=cfg)
+        except Exception as e:  # noqa: BLE001 - o Instagram nunca derruba o vídeo diário
+            failed = True
+            _gh_warning(f"não preparei os posts de {s}: {e}")
+            continue
+        for post in state["posts"]:
+            console.print(f"• {s}/{post['key']} · {post['kind']} · {post['due']} · {post['status']}")
+    if failed and strict:
+        raise typer.Exit(1)
+
+
+@instagram_app.command("publish")
+def instagram_publish(
+    strict: bool = typer.Option(False, "--strict", help="Sai com erro se algum post falhar (padrão: só avisa)."),
+) -> None:
+    """Publica os posts cuja data já chegou (todas as pastas de projects/*/out/instagram.json)."""
+    from .stages import instagram as ig
+
+    cfg = load_config()
+    if reason := ig.disabled_reason(cfg):
+        console.print(f"Instagram desligado: {reason}.")
+        return
+    try:
+        result = ig.publish_due(cfg=cfg, log=console.print)
+    except Exception as e:  # noqa: BLE001
+        _gh_warning(f"publicação interrompida: {e}")
+        if strict:
+            raise typer.Exit(1) from e
+        return
+    for f in result.failed:
+        _gh_warning(f)
+    console.print(
+        f"{len(result.published)} publicado(s), {len(result.failed)} falha(s), {result.waiting} aguardando a data."
+    )
+    if result.failed and strict:
+        raise typer.Exit(1)
+
+
+@instagram_app.command("status")
+def instagram_status() -> None:
+    """Lista os posts planejados, publicados e com falha."""
+    from . import config as cfg_mod
+    from .stages import instagram as ig
+
+    for path in sorted(cfg_mod.PROJECTS_DIR.glob(f"*/out/{ig.STATE_FILE}")):
+        slug = path.parent.parent.name
+        for post in (ig.load_state(slug) or {}).get("posts", []):
+            extra = post.get("permalink") or post.get("error") or ""
+            console.print(f"• {slug}/{post['key']} · {post['due']} · {post['status']} {extra}")
+
+
+@instagram_app.command("check")
+def instagram_check() -> None:
+    """Confere o token (validade e permissões) com META_APP_ID/META_APP_SECRET. Avisa perto de expirar."""
+    import os
+    from datetime import UTC, datetime
+
+    from .instagram_api import token_info
+    from .stages import instagram as ig
+
+    cfg = load_config()
+    creds = ig.credentials()
+    app_id, secret = os.environ.get("META_APP_ID", ""), os.environ.get("META_APP_SECRET", "")
+    if not creds:
+        console.print("Sem IG_ACCESS_TOKEN/IG_USER_ID: o Instagram fica desligado.")
+        return
+    if not app_id or not secret:
+        console.print("Sem META_APP_ID/META_APP_SECRET: não dá para conferir a validade do token.")
+        return
+    try:
+        info_ = token_info(creds[0], app_id, secret, host=ig.settings(cfg)["graph_host"])
+    except Exception as e:  # noqa: BLE001
+        _gh_warning(f"não consegui conferir o token: {e}")
+        return
+    if not info_.get("is_valid"):
+        _gh_warning("o token do Instagram é inválido ou expirou: gere outro (docs/06-instagram.md).")
+        return
+    scopes = set(info_.get("scopes", []))
+    missing = {"instagram_basic", "instagram_content_publish"} - scopes
+    if missing:
+        _gh_warning(f"faltam permissões no token: {', '.join(sorted(missing))}")
+    expires = int(info_.get("expires_at") or 0)
+    if not expires:
+        console.print("[green]Token válido e sem data de expiração.[/]")
+        return
+    days = (datetime.fromtimestamp(expires, UTC) - datetime.now(UTC)).days
+    if days <= 10:
+        _gh_warning(f"o token do Instagram expira em {days} dia(s): renove (lem instagram token).")
+    else:
+        console.print(f"[green]Token válido por mais {days} dias.[/]")
+
+
+@instagram_app.command("token")
+def instagram_token(
+    short_token: str = typer.Argument(..., help="Token curto do Graph API Explorer (ou o atual, para renovar)."),
+) -> None:
+    """Troca um token curto por um de ~60 dias. Rode no seu computador e cole o resultado no secret IG_ACCESS_TOKEN."""
+    import os
+
+    from .instagram_api import exchange_token
+    from .stages import instagram as ig
+
+    cfg = load_config()
+    app_id, secret = os.environ.get("META_APP_ID", ""), os.environ.get("META_APP_SECRET", "")
+    if not app_id or not secret:
+        console.print("[red]Defina META_APP_ID e META_APP_SECRET no .env.[/]")
+        raise typer.Exit(1)
+    s = ig.settings(cfg)
+    data = exchange_token(short_token, app_id, secret, host=s["graph_host"], version=s["api_version"])
+    days = int(data.get("expires_in", 0)) // 86400
+    console.print("Token de longa duração (guarde só no secret IG_ACCESS_TOKEN; não cole em chats):")
+    print(data.get("access_token", ""))
+    if days:
+        console.print(f"Vale por ~{days} dias.")
+
+
 @app.command()
 def info() -> None:
     """Mostra o preset e os provedores ativos."""

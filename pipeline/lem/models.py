@@ -496,9 +496,41 @@ class ShortMetadataDraft(BaseModel):
     description: str = Field(description="1 a 2 linhas que funcionam sozinhas e apontam para o vídeo completo.")
 
 
+class CarouselLesson(BaseModel):
+    title: str = Field(max_length=60, description="A lição em 3 a 7 palavras (vira o título do slide).")
+    text: str = Field(max_length=220, description="1 a 2 frases práticas, parafraseadas, que funcionam sozinhas.")
+
+
+class InstagramDraft(BaseModel):
+    """Textos do Instagram (Reels, carrossel e Story), gerados junto com os metadados do YouTube."""
+
+    carousel_title: str = Field(
+        max_length=60, description="Capa do carrossel, ex.: '5 lições de Hábitos Atômicos' (sem o subtítulo)."
+    )
+    lessons: list[CarouselLesson] = Field(
+        min_length=3, max_length=5, description="3 a 5 lições do vídeo, uma por slide, na ordem do vídeo."
+    )
+    carousel_caption: str = Field(
+        description="Legenda do carrossel: 2 a 4 linhas, convite para salvar e uma pergunta para os comentários."
+    )
+    reel_caption: str = Field(description="1 a 2 linhas que abrem a legenda dos Reels e convidam para o vídeo.")
+    story_text: str = Field(max_length=40, description="Texto curto do Story do vídeo novo, ex.: 'Vídeo novo!'.")
+    hashtags: list[str] = Field(
+        min_length=5, max_length=12, description="5 a 12 hashtags em PT-BR, com '#', do nicho de livros e do tema."
+    )
+
+    @field_validator("hashtags")
+    @classmethod
+    def _hash(cls, v: list[str]) -> list[str]:
+        return [h if h.startswith("#") else f"#{h}" for h in (x.strip().replace(" ", "") for x in v) if h]
+
+
 class MetadataDraft(BaseModel):
     main: MainMetadataDraft
     shorts: list[ShortMetadataDraft] = Field(default_factory=list)
+    instagram: InstagramDraft | None = Field(
+        None, description="Textos do Instagram (carrossel, Reels e Story). Sempre preencha."
+    )
 
 
 # --------------------------------------------------------------------------- timeline (contrato com o renderer)
