@@ -199,3 +199,27 @@ def test_review_prompt_shows_title_hook_and_tier(project):
     assert "Vencer sem brigar no trabalho" in llm.reviews[0]
     assert "5 a 6 min" in llm.reviews[0]
     assert "anti-slop" in llm.reviews[0]
+
+
+def test_review_prompt_tells_plain_amazon_link_is_not_affiliate(project):
+    # 30/11: o LLM bloqueou "O Poder do Hábito" pedindo a declaração de Associado para um link comum
+    # (amazon.com.br/dp/...). O prompt precisa dizer que esse link não é de afiliado.
+    book = (project / "book.yaml").read_text(encoding="utf-8")
+    book = "\n".join(line for line in book.splitlines() if not line.startswith(("affiliate_link", "buy_link")))
+    (project / "book.yaml").write_text(book + "\nbuy_link: https://www.amazon.com.br/dp/8539004119\n", "utf-8")
+    script = load_script(SLUG)
+    script.affiliate_link = None
+    save_script(SLUG, script)
+    llm = ReviewLLM()
+    compliance.run(SLUG, "final", cfg={}, llm=llm)
+    assert "link comum, sem afiliado" in llm.reviews[0]
+    assert "https://www.amazon.com.br/dp/8539004119" in llm.reviews[0]
+
+
+def test_review_prompt_requires_disclosure_for_affiliate_link(project):
+    script = load_script(SLUG)
+    script.affiliate_link = "https://amzn.to/abc"
+    save_script(SLUG, script)
+    llm = ReviewLLM()
+    compliance.run(SLUG, "final", cfg={}, llm=llm)
+    assert "link de afiliado** do Amazon Associados (https://amzn.to/abc)" in llm.reviews[0]

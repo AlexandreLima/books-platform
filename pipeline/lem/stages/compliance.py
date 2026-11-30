@@ -465,7 +465,13 @@ def render_prompt(phase: Phase, book: Book, script: Script, metadata: dict | Non
     env = Environment(loader=FileSystemLoader(PROMPTS_DIR), undefined=StrictUndefined, autoescape=False)
     prev = [{"title": s.book.title, "angle": s.angle, "hook": s.scenes[0].narration} for _, s in previous]
     return env.get_template("conformidade.md.j2").render(
-        phase=phase, book=book, script=script, metadata=metadata, previous=prev
+        phase=phase,
+        book=book,
+        script=script,
+        metadata=metadata,
+        previous=prev,
+        affiliate_link=script.affiliate_link or book.affiliate_link,
+        buy_link=book.buy_link,
     )
 
 
