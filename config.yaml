@@ -79,3 +79,20 @@ automation:
     project_number: 2       # número na URL: github.com/users/AlexandreLima/projects/<número>
     status_field: Status
     statuses: { backlog: Backlog, in_progress: Em produção, scheduled: Agendado, blocked: Bloqueado }
+
+# --- Instagram (lem instagram) --------------------------------------------------------------
+# Roda DEPOIS do upload do YouTube e isolado dele: falha só gera aviso. Sem os secrets IG_ACCESS_TOKEN e
+# IG_USER_ID a etapa se desliga sozinha. Passo a passo do app da Meta: docs/06-instagram.md.
+instagram:
+  enabled: true
+  reels: true                 # Shorts como Reels
+  reel_offsets_days: [0, 2]   # 1º Short no dia em que o vídeo fica público, 2º dois dias depois
+  carousel: true              # carrossel de lições nas cores da capa (capa + 3–5 lições + slide final)
+  carousel_offset_days: 1
+  story: true                 # Story com a thumbnail do vídeo novo ("link na bio": a API não põe link)
+  story_offset_days: 0
+  delay_minutes: 30           # minutos depois do horário de publicação do YouTube (automation.publish_time)
+  max_attempts: 3             # tentativas por post (uma por execução) antes de desistir dele
+  cleanup_media: true         # apaga a release pública ig-<slug> quando todos os posts saem
+  graph_host: graph.facebook.com   # conta profissional ligada a uma Página (login do Facebook)
+  api_version: v24.0

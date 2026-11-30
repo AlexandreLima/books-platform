@@ -81,6 +81,19 @@ jobs:
           [ -n "$AFFILIATE_LINK" ] && args+=(--affiliate-link "$AFFILIATE_LINK")
           uv run lem daily "${args[@]}"
 
+      # Instagram: depois do YouTube e isolado dele. continue-on-error + timeout próprio: uma falha aqui
+      # nunca derruba o vídeo diário (só aparece como aviso). Sem IG_ACCESS_TOKEN a etapa se desliga.
+      - name: Instagram — preparar os posts (não afeta o YouTube)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 10
+        working-directory: pipeline
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GITHUB_TOKEN: ${{ github.token }} # sobe as mídias para a release pública ig-<slug>
+        run: uv run lem instagram prepare
+
       - name: Guardar o estado no repositório
         if: always()
         run: |
@@ -91,7 +104,8 @@ jobs:
           for f in projects/*/book.yaml projects/*/script.json projects/*/cost.json; do
             [ -e "$f" ] && git add "$f"
           done
-          for f in projects/*/out/compliance-*.json projects/*/out/metadata.json projects/*/out/published.json; do
+          for f in projects/*/out/compliance-*.json projects/*/out/metadata.json projects/*/out/published.json \
+                   projects/*/out/metadata.draft.json projects/*/out/instagram.json; do
             [ -e "$f" ] && git add -f "$f"
           done
           if ! git diff --cached --quiet; then
