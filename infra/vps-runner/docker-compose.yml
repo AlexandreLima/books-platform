@@ -1,0 +1,29 @@
+# Runner self-hosted do GitHub Actions na VPS da Hostinger (projeto Docker "books-runner").
+# Executa o workflow .github/workflows/video-diario.yml (runs-on: [self-hosted, vps, books]).
+#
+# Registro: gere um token em GitHub → books-platform → Settings → Actions → Runners →
+# New self-hosted runner (vale 1 h) e passe como RUNNER_TOKEN nas variáveis do projeto.
+# A configuração fica no volume runner-config, então reiniciar o container não pede token novo.
+services:
+  runner:
+    image: myoung34/github-runner:ubuntu-noble
+    restart: unless-stopped
+    environment:
+      REPO_URL: https://github.com/AlexandreLima/books-platform
+      RUNNER_SCOPE: repo
+      RUNNER_TOKEN: ${RUNNER_TOKEN}
+      RUNNER_NAME: vps-hostinger-books
+      LABELS: vps,books
+      RUNNER_WORKDIR: /tmp/runner/work
+      CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /runner-config
+      DISABLE_AUTOMATIC_DEREGISTRATION: "true"
+    volumes:
+      - runner-config:/runner-config
+      - runner-work:/tmp/runner/work
+    # A VPS também roda n8n, Ollama e crawl4ai: limita o runner para não derrubar os outros serviços.
+    mem_limit: 5g
+    cpus: 2
+    shm_size: 1gb # Chromium do Remotion
+volumes:
+  runner-config:
+  runner-work:

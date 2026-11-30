@@ -7,7 +7,7 @@ substitui o checklist humano e o upload sai **privado com publicação agendada*
 
 ## Como funciona
 ```
-06:00 (Brasília)  GitHub Actions (.github/workflows/video-diario.yml) → uv run lem daily
+06:00 (Brasília)  GitHub Actions na VPS (.github/workflows/video-diario.yml) → uv run lem daily
   1. GitHub Project: pega o item "Em produção" (retomada) ou o 1º do "Backlog" → "Em produção"
   2. lem research   Claude + busca na web → book.yaml (ai_draft, fontes reais)
   3. lem script     Claude Sonnet 5.5 → script.json
@@ -77,9 +77,12 @@ No Mac, as mesmas chaves vão no `.env` (nunca no git) para rodar `scripts/lem-d
 O workflow já roda todo dia às 06:00 (Brasília). Para testar agora: **Actions → Vídeo diário → Run workflow**
 (dá para informar um livro específico). Para pausar: **Actions → Vídeo diário → ⋯ → Disable workflow**.
 
-**Minutos do Actions:** com vídeos de 5 a 9 min, cada execução leva ~25–40 min (instalação com cache ~3 min,
-pesquisa/roteiro/revisões ~5 min, narração ~2 min, legendas ~5 min, render do vídeo e dos 3 Shorts ~12–22 min,
-upload ~3 min), ou seja, ~750–1.200 min/mês dos seus 3.000. O `timeout` é de 60 min por execução.
+**Onde roda:** desde 30/11/2026 o job roda num runner self-hosted na VPS da Hostinger (KVM 2: 2 vCPU, 8 GB),
+dentro do projeto Docker `books-runner` (`infra/vps-runner/docker-compose.yml`), então não gasta os minutos
+do Actions. Cada execução leva ~25–40 min (instalação com cache ~3 min, pesquisa/roteiro/revisões ~5 min,
+narração ~2 min, legendas ~5 min, render do vídeo e dos 3 Shorts ~12–22 min, upload ~3 min). O `timeout` é
+de 90 min. Se o runner estiver fora do ar, o job fica na fila; para voltar ao GitHub, troque `runs-on` por
+`ubuntu-latest`. O CI e o workflow do Instagram continuam nos runners do GitHub.
 
 ## Custo por vídeo (estimado)
 Pesquisa + roteiro + revisões + metadados no Claude: ≈ US$ 0,15–0,30 · Azure Speech: ≈ US$ 0,06 ·

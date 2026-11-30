@@ -1,7 +1,8 @@
 name: Vídeo diário
 
 # Produz o vídeo do dia de ponta a ponta (lem daily) e agenda o upload no YouTube.
-# Tempo típico: 25–40 min por execução com vídeos de 5–9 min (≈ 750–1.200 min/mês de um orçamento de 3.000).
+# Roda na VPS da Hostinger (runner self-hosted com os rótulos "vps" e "books", num container Docker),
+# então não gasta os minutos do GitHub Actions. Tempo típico: 25–40 min por execução (2 vCPU).
 on:
   schedule:
     - cron: "0 9 * * *" # 06:00 em Brasília (UTC-3)
@@ -25,8 +26,8 @@ concurrency:
 
 jobs:
   daily:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
+    runs-on: [self-hosted, vps, books]
+    timeout-minutes: 90
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
@@ -37,6 +38,18 @@ jobs:
       HF_HOME: ${{ github.workspace }}/.cache/huggingface
     steps:
       - uses: actions/checkout@v7
+
+      - name: Bibliotecas do sistema para o Chromium do Remotion (só instala o que faltar)
+        run: |
+          pkgs="libnss3 libdbus-1-3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libgbm1 libasound2t64 \
+                libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 \
+                fonts-dejavu-core git"
+          missing=$(for p in $pkgs; do dpkg -s "$p" >/dev/null 2>&1 || echo "$p"; done)
+          if [ -n "$missing" ]; then
+            SUDO=$(command -v sudo || true)
+            $SUDO apt-get update -q
+            DEBIAN_FRONTEND=noninteractive $SUDO apt-get install -y -q --no-install-recommends $missing
+          fi
 
       - uses: astral-sh/setup-uv@v7
         with:
@@ -124,3 +137,9 @@ jobs:
             projects/*/out/compliance-*.json
           retention-days: 7
           if-no-files-found: ignore
+
+      # O runner da VPS reaproveita a pasta de trabalho entre execuções: não deixa as credenciais
+      # do YouTube no disco (o checkout da próxima execução limpa o resto).
+      - name: Limpar as credenciais da VPS
+        if: always()
+        run: rm -rf .secrets
