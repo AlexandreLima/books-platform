@@ -1,0 +1,70 @@
+{
+  "slug": "o-poder-do-habito",
+  "phase": "script",
+  "at": "2026-11-30T09:18:58+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro está em boa forma: sem fingir leitura pessoal, sem citação literal, sem estatística inventada, sem abertura genérica, e o open loop da Pepsodent é fechado no recap. Não encontrei blocker. Há ajustes recomendados em linguagem de 'leitura' do canal, casos não confirmados em tom factual, hook pouco alinhado ao título e parecido com o molde de 'Hábitos Atômicos', quiz sem alternativas narradas e fechamento com cara de despedida.",
+  "issues": [
+    {
+      "policy": "Precisão: afirmação não confirmada",
+      "severity": "warning",
+      "evidence": "cenas com confiança baixa: s2, s4, s7, s8",
+      "fix": "Confirme o fato ou reformule sem afirmá-lo."
+    },
+    {
+      "policy": "YouTube: conteúdo inautêntico/repetitivo",
+      "severity": "warning",
+      "evidence": "tema visual 'warm-editorial' repetido pelo 3º vídeo seguido",
+      "fix": "Escolha outro theme_id para variar a identidade visual."
+    },
+    {
+      "policy": "Honestidade sobre a origem (ai_draft)",
+      "severity": "warning",
+      "evidence": "s9: \"Agora, a nossa leitura crítica.\" e personal_take: \"Na nossa leitura, o livro vale mais para quem está começando...\"",
+      "fix": "Troque \"leitura\" por \"análise\" ou \"avaliação do canal\" para não sugerir que o canal leu o livro, já que as notas dizem que o livro não foi lido."
+    },
+    {
+      "policy": "Desinformação (pontos não confirmados como fato)",
+      "severity": "warning",
+      "evidence": "s4: \"O formigamento da Pepsodent funcionou assim.\" e s2: \"O truque foi o formigamento na boca. Ele virou o sinal de que a pasta estava funcionando.\"",
+      "fix": "Mantenha a atribuição \"segundo os resumos\" em cada frase sobre Pepsodent (ou reescreva como \"dizem os resumos que...\"), pois o caso consta como não conferido contra o texto do livro."
+    },
+    {
+      "policy": "Qualidade editorial: hook espelha o gancho do título",
+      "severity": "warning",
+      "evidence": "s1: \"Seu mau hábito não some, e tentar apagá-lo é perda de tempo.\" versus gancho do título \"troque a rotina, não o desejo\"",
+      "fix": "Abra com uma frase que espelhe o título, por exemplo \"Para mudar um hábito, troque a rotina e mantenha o desejo\", e só depois traga a ideia de que apagar não funciona."
+    },
+    {
+      "policy": "YouTube: conteúdo inautêntico (repetição de molde)",
+      "severity": "warning",
+      "evidence": "s1: \"Em sete minutos, você aprende a trocar só a rotina... e aplicar isso hoje.\" é quase idêntico ao hook de Hábitos Atômicos: \"Em oito minutos, você vai aprender um sistema de quatro passos para criar um hábito ainda hoje.\"",
+      "fix": "Reescreva o segundo período do hook sem a fórmula \"em X minutos você aprende... hoje\" e destaque o ângulo próprio (manter gatilho e recompensa, trocar a rotina)."
+    },
+    {
+      "policy": "Qualidade editorial / promessas de resultado",
+      "severity": "warning",
+      "evidence": "s3: \"Só enxergar o circuito já tira o piloto automático.\" e s6: \"Em poucos dias, o padrão aparece e a recompensa real fica clara.\"",
+      "fix": "Suavize para \"ajuda a perceber\" e \"pode ficar mais claro\", evitando prometer resultado sem base nas fontes."
+    },
+    {
+      "policy": "Qualidade editorial: quiz",
+      "severity": "warning",
+      "evidence": "s5: \"Segundo o modelo do livro, qual é a melhor estratégia? A resposta é a segunda.\" (as alternativas não aparecem na narração)",
+      "fix": "Narre as alternativas (A, B, C) antes da resposta, para o quiz fazer sentido sem depender só da tela."
+    },
+    {
+      "policy": "Qualidade editorial: fechamento sem despedida",
+      "severity": "warning",
+      "evidence": "s13: \"No próximo vídeo, resumimos outro livro de produtividade. Inscreva-se para não perder.\"",
+      "fix": "Encerre na pergunta aos comentários ou numa frase final do tema e remova o aviso genérico de próximo vídeo e o pedido de inscrição com tom de despedida."
+    },
+    {
+      "policy": "Qualidade editorial: tom e muletas",
+      "severity": "warning",
+      "evidence": "s6 \"Mas atenção.\", s3 \"Mas aqui mora o problema.\", s4 \"Mas isso cria uma dúvida.\" e s5 \"a regra de ouro é manter o gatilho...\"",
+      "fix": "Varie as transições (\"mas\" e \"portanto\" aparecem em quase toda seção) e troque \"regra de ouro\" por uma formulação concreta."
+    }
+  ]
+}

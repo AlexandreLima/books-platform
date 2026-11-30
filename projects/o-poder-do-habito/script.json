@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "O Poder do Hábito: Por que fazemos o que fazemos na vida e nos negócios",
+    "author": "Charles Duhigg",
+    "year": 2012
+  },
+  "angle": "Hábito antigo não desaparece: o caminho é manter o gatilho e a recompensa e trocar só a rotina.",
+  "title_hook": "troque a rotina, não o desejo",
+  "theme_id": "warm-editorial",
+  "target_minutes": 7,
+  "target_duration_s": 450,
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "narration": "Seu mau hábito não some, e tentar apagá-lo é perda de tempo. Em sete minutos, você aprende a trocar só a rotina, manter o resto do circuito e aplicar isso hoje.",
+      "on_screen_text": "O gatilho fica",
+      "emphasis_words": [
+        "não some",
+        "rotina"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "tangled loop arrow",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s2",
+      "type": "context",
+      "narration": "Segundo os resumos do livro, a pasta Pepsodent fez muita gente criar o hábito de escovar os dentes. O truque foi o formigamento na boca. Ele virou o sinal de que a pasta estava funcionando. Mas fica uma pergunta. Por que a vontade de mudar costuma ruir justo no dia em que o estresse aperta? E o que segura a mudança nessa hora? A resposta vem no fim do vídeo. Antes, vamos situar a obra. Charles Duhigg lançou O Poder do Hábito em dois mil e doze. O livro une pesquisa sobre comportamento e histórias de empresas. O resultado é um modelo simples, que você pode testar na sua rotina já amanhã.",
+      "on_screen_text": "Por que a mudança ruiu?",
+      "emphasis_words": [
+        "formigamento",
+        "estresse"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "toothpaste tingle mouth",
+        "layout": "split-left"
+      },
+      "confidence": "low",
+      "short_candidate": false
+    },
+    {
+      "id": "s3",
+      "type": "idea",
+      "narration": "O primeiro conceito é o circuito do hábito. Ele tem três partes. O gatilho avisa o cérebro de que é hora de agir. A rotina roda quase no automático. A recompensa diz ao cérebro se vale a pena repetir. O livro defende que essa estrutura vale para qualquer hábito, do bom ao ruim. Pense no cafezinho das três da tarde. O gatilho é o cansaço depois do almoço. A rotina é levantar e ir à copa. A recompensa pode ser o café, mas também pode ser a conversa com um colega. Mas aqui mora o problema. Você raramente sabe qual parte da recompensa te move. Portanto, anote o gatilho e a rotina de um hábito seu hoje. Só enxergar o circuito já tira o piloto automático.",
+      "on_screen_text": "Gatilho, rotina, recompensa",
+      "emphasis_words": [
+        "gatilho",
+        "rotina",
+        "recompensa"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "three step loop",
+        "layout": "list-reveal"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s4",
+      "type": "idea",
+      "narration": "Por que então a recompensa importa tanto? Porque o que fixa um hábito é a vontade antecipada dela. Você não repete a rotina pelo prazer em si. Repete porque seu cérebro já quer o prêmio antes de começar. Você já sentiu vontade de abrir o aplicativo de entrega só de ver a foto de um lanche? Isso é a vontade antecipada. O formigamento da Pepsodent funcionou assim. Segundo os resumos, o Febreze só decolou depois de ganhar um aroma perceptível. Sem um sinal de que algo aconteceu, não nasce vontade. Mas isso cria uma dúvida. Se você quer largar um hábito, qual desejo ele realmente satisfaz? Portanto, teste. Quando a vontade bater, tente uma recompensa diferente e veja se a vontade passa.",
+      "on_screen_text": "A vontade fixa o hábito",
+      "emphasis_words": [
+        "vontade",
+        "recompensa"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "brain craving reward",
+        "layout": "split-right"
+      },
+      "confidence": "low",
+      "short_candidate": false
+    },
+    {
+      "id": "s5",
+      "type": "quiz",
+      "narration": "Pause o vídeo e responda. Você rola o celular na cama antes de dormir e quer parar. Segundo o modelo do livro, qual é a melhor estratégia?",
+      "on_screen_text": "Qual é a melhor estratégia?",
+      "emphasis_words": [
+        "Pause",
+        "estratégia"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "phone on bed",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Você rola o celular na cama antes de dormir e quer parar. Qual é a melhor estratégia?",
+        "options": [
+          "Proibir o celular e contar só com a força de vontade",
+          "Manter o gatilho e a recompensa, trocando só a rotina",
+          "Esperar a vontade desaparecer sozinha"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A resposta é a segunda. O hábito antigo dificilmente some, então a regra de ouro é manter o gatilho e a recompensa e trocar só a rotina. Se o celular alivia o cansaço, tente um chá quente e um livro no lugar."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s6",
+      "type": "idea",
+      "narration": "Veja como trocar um hábito na prática. Imagine que você pega um salgado na padaria todo dia às quatro horas. O gatilho é a queda de energia. A recompensa real talvez seja uma pausa e uma conversa, não o salgado. Então mantenha o gatilho e a pausa. Troque a rotina por uma caminhada de dez minutos com um colega. Mas atenção. Você precisa descobrir a recompensa verdadeira por tentativa. Teste uma alternativa por dia. Depois observe se a vontade diminuiu. Anote o resultado de cada tentativa. Em poucos dias, o padrão aparece e a recompensa real fica clara. Portanto, trate sua troca como um experimento, e não como um teste de caráter.",
+      "on_screen_text": "Troque só a rotina",
+      "emphasis_words": [
+        "rotina",
+        "experimento"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "bakery coffee walk swap",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s7",
+      "type": "idea",
+      "narration": "Só que há um obstáculo. A troca de rotina costuma falhar quando o estresse aumenta. Num dia ruim, o caminho antigo é o que sai mais fácil. Segundo uma resenha da CBS, duas coisas ajudam a segurar a mudança. A primeira é acreditar que a mudança é possível. A segunda é o apoio de um grupo, como nos Alcoólicos Anônimos. Portanto, evite mudar no isolamento. Conte seu plano a uma pessoa e peça que ela pergunte como você está indo. Um colega de caminhada, um grupo de estudo ou um parceiro de academia já cumpre esse papel.",
+      "on_screen_text": "Estresse derruba a troca",
+      "emphasis_words": [
+        "estresse",
+        "grupo"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "support group circle",
+        "layout": "center-burst"
+      },
+      "confidence": "low",
+      "short_candidate": false
+    },
+    {
+      "id": "s8",
+      "type": "story",
+      "narration": "O livro mostra que isso vale também para empresas. Pessoas têm hábitos, organizações têm rotinas. Segundo os resumos, na Alcoa, mudar uma rotina-chave, a segurança no trabalho, transformou a cultura inteira da empresa. Isso se parece com um hábito-chave. Ele gera pequenas vitórias e puxa mudanças em outras áreas. No seu caso, pode ser arrumar a cama ou planejar o dia. Escolha um hábito pequeno que arraste outros atrás dele.",
+      "on_screen_text": "Hábito-chave puxa outros",
+      "emphasis_words": [
+        "rotina-chave",
+        "pequenas vitórias"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "factory safety helmet",
+        "layout": "split-left"
+      },
+      "confidence": "low",
+      "short_candidate": false
+    },
+    {
+      "id": "s9",
+      "type": "idea",
+      "narration": "Agora, a nossa leitura crítica. O ponto forte do livro é transformar pesquisa em um modelo simples de aplicar. A crítica mais comum é a simplificação. Há resenhas que apontam foco quase só na rotina e pouca atenção a como cada pessoa reage. Uma delas diz que as notas finais do próprio autor fazem ressalvas às conclusões dele. Portanto, use o modelo como ponto de partida e não como método passo a passo. Ele serve mais a quem está começando no tema. Quem já leu sobre hábitos pode achar pouca novidade. Vale menos para quem espera um método detalhado.",
+      "on_screen_text": "Simples, mas simplificado",
+      "emphasis_words": [
+        "simplificação",
+        "ressalvas"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "pros and cons scale",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s10",
+      "type": "self_check",
+      "narration": "Faça uma autoavaliação rápida. Seja honesto. Ninguém vai ver sua resposta. Quantos destes itens você já cumpre? Você sabe qual é o gatilho do seu pior hábito? Já testou uma recompensa diferente? Tem alguém que acompanha sua mudança? Se respondeu sim a menos de dois, o desafio a seguir é para você.",
+      "on_screen_text": "Quantos você já faz?",
+      "emphasis_words": [
+        "gatilho",
+        "recompensa"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "self check list",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Sei qual é o gatilho do meu pior hábito",
+        "Já testei uma recompensa diferente",
+        "Tenho alguém que acompanha minha mudança"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s11",
+      "type": "challenge",
+      "narration": "Aqui vai um desafio de vinte e quatro horas. Escolha um hábito que você queira trocar. Anote o gatilho, a hora e o lugar em que ele aparece. Quando ele surgir, rode uma rotina nova por cinco minutos. Ao fim do dia, anote se a vontade passou. Se não passou, teste outra recompensa amanhã. Pequena e repetida, a troca vira o novo piloto automático.",
+      "on_screen_text": "Desafio de 24 horas",
+      "emphasis_words": [
+        "vinte e quatro horas",
+        "gatilho"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "24 hour clock",
+        "layout": "big-number"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s12",
+      "type": "recap",
+      "narration": "Voltando à pergunta do início. A vontade de mudar falha no estresse porque o caminho antigo é o mais fácil. O que segura a mudança é acreditar nela e ter o apoio de um grupo. Resumindo. Primeiro, todo hábito tem gatilho, rotina e recompensa. Segundo, o que fixa o hábito é a vontade da recompensa. Terceiro, troque só a rotina e teste recompensas. Quarto, conte com pessoas e com a crença quando o estresse vier. Quinto, um hábito-chave pode puxar outras mudanças. O fio condutor é simples. Hábito não se apaga, ele é redirecionado.",
+      "on_screen_text": "Hábito se redireciona",
+      "emphasis_words": [
+        "redirecionado",
+        "crença"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "five point summary",
+        "layout": "list-reveal"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s13",
+      "type": "cta",
+      "narration": "Agora é com você. Qual hábito você vai trocar primeiro, e qual será a nova rotina? Responda nos comentários. Diga também qual parte do circuito pesa mais para você, gatilho, rotina ou recompensa. No próximo vídeo, resumimos outro livro de produtividade. Inscreva-se para não perder.",
+      "on_screen_text": "Qual hábito você troca?",
+      "emphasis_words": [
+        "comentários",
+        "próximo vídeo"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "comment speech bubble",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short1",
+      "title": "Quer largar um hábito? Faça isto em vez de usar força de vontade #shorts",
+      "hook_narration": "Quer largar um hábito? Pare de tentar apagá-lo.",
+      "hook_text": "Não apague o hábito",
+      "scene_ids": [
+        "s5"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short2",
+      "title": "Seu salgado das quatro horas pode não ser o problema #shorts",
+      "hook_narration": "Seu salgado das quatro horas pode não ser o problema.",
+      "hook_text": "O problema não é o salgado",
+      "scene_ids": [
+        "s6"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_Power_of_Habit"
+  ],
+  "personal_take": "O ponto forte do livro é transformar pesquisa de comportamento num modelo simples e fácil de aplicar (gatilho, rotina, recompensa), ilustrado por casos de empresas. A crítica mais comum é a simplificação excessiva: há resenhas que apontam foco quase só na rotina e pouca atenção a como pessoas diferentes reagem, e uma delas diz que as notas finais do próprio autor fazem ressalvas às conclusões que ele tira das pesquisas. Na nossa leitura, o livro vale mais para quem está começando no assunto e gosta de histórias de negócios. Vale menos para quem já leu sobre hábitos e quer algo novo, ou espera um método passo a passo. Os casos de Pepsodent, Febreze, Alcoa, Starbucks e AA vêm de fontes secundárias e não foram conferidos contra o texto do livro.",
+  "thumbnail_text": "O gatilho fica"
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "o-poder-do-habito",
+  "phase": "final",
+  "at": "2026-11-30T09:31:03+00:00",
+  "passed": false,
+  "llm_reviewed": true,
+  "summary": "Metadados coerentes com o conteúdo e a narração sintética está avisada na descrição, mas o vídeo e os dois Shorts trazem link de afiliado da Amazon sem a declaração obrigatória de Associado. Isso quebra o contrato do Amazon Associados e a divulgação publicitária, e o vídeo não sai até corrigir.",
+  "issues": [
+    {
+      "policy": "Amazon Associados (Brasil)",
+      "severity": "blocker",
+      "evidence": "Descrição do vídeo: \"📚 Livro: https://www.amazon.com.br/dp/8539004119\" sem a frase \"Como Associado da Amazon, ganho com compras qualificadas\".",
+      "fix": "Adicionar na descrição, logo abaixo do link, a frase \"Como Associado da Amazon, ganho com compras qualificadas\"."
+    },
+    {
+      "policy": "CONAR / publicidade",
+      "severity": "blocker",
+      "evidence": "Descrições dos Shorts short1 e short2: \"📚 Livro: https://www.amazon.com.br/dp/8539004119\" sem nenhuma divulgação de comissão de afiliado.",
+      "fix": "Incluir em cada descrição de Short, junto ao link, \"Como Associado da Amazon, ganho com compras qualificadas\" ou remover o link."
+    },
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Descrição: \"Palavras-chave: O Poder do Hábito, Charles Duhigg, resumo do livro.\"",
+      "fix": "Remover a linha de palavras-chave da descrição, já que o termo aparece de forma natural no texto e nas tags."
+    }
+  ]
+}
