@@ -41,6 +41,12 @@ video:
   main:      { width: 1920, height: 1080, min_duration_s: 270, max_duration_s: 570 }   # 5–9 min (faixa por livro: target_minutes)
   short:     { width: 1080, height: 1920, max_duration_s: 59, count: 3 }
   thumbnail: { width: 1280, height: 720, variants: 3 }
+  cover_thumb:              # miniatura da capa num canto (referência de resenha): pequena, por poucos segundos,
+                            # nunca como fundo. A imagem vem da Amazon pelo link do card (ASIN).
+    enabled: true           # liga/desliga para todos os livros · por livro: show_cover: true|false no book.yaml
+    intro_s: 5              # segundos no começo do vídeo (0 = não mostra na abertura)
+    cta_s: 6                # segundos no início da chamada para o link (cena cta; 0 = não mostra)
+    shorts: true            # também no CTA final dos Shorts
 
 music:
   library: assets/music

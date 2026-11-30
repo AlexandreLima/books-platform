@@ -158,7 +158,7 @@ class Daily:
                 raise Blocked("mode=free não pesquisa sozinho: use mode: low_cost no config.yaml")
 
     def apply_card(self, slug: str, title: str, author: str, body: str) -> None:
-        """Link da Amazon e cores da capa a partir do corpo do card (o que já está no book.yaml vale mais)."""
+        """Link da Amazon, cores e imagem da capa a partir do corpo do card (o que já está no book.yaml vale mais)."""
         url = cover.amazon_link(body)
         if not url:
             return
@@ -172,11 +172,18 @@ class Daily:
         elif not book.affiliate_link and not book.buy_link:
             update["buy_link"] = cover.clean_link(url)
         code = cover.asin(url)
-        if not book.cover_palette and code:
-            try:
-                update["cover_palette"] = cover.palette_from_image(self.fetch_cover(code))
-            except Exception as e:  # noqa: BLE001 - sem capa o vídeo usa o tema padrão
-                self.log(f"aviso: não consegui as cores da capa ({e})")
+        if code and not book.cover_asin:
+            update["cover_asin"] = code
+        need_image = bool(code) and not cover.image_path(slug).exists()
+        if code and (not book.cover_palette or need_image):
+            try:  # a mesma imagem dá as cores e a miniatura da capa no vídeo
+                data = self.fetch_cover(code)
+                if need_image:
+                    cover.save_image(slug, data)
+                if not book.cover_palette:
+                    update["cover_palette"] = cover.palette_from_image(data)
+            except Exception as e:  # noqa: BLE001 - sem capa o vídeo usa o tema padrão e sai sem miniatura
+                self.log(f"aviso: não consegui a imagem da capa ({e})")
         if update:
             self.log("card: " + ", ".join(f"{k}={v}" for k, v in update.items()))
             save_book(book.model_copy(update=update))

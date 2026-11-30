@@ -48,7 +48,7 @@ projects/<slug>/     book.yaml, script.json (versionados) + audio/, out/ (ignora
 - Segredos só em `.env` / `.secrets/` (ignorados) e nos secrets do repositório (Actions). Nunca leia nem commite esses arquivos.
 - PRs pequenos direto contra a `main`; não empilhe PRs.
 - Só use libs, modelos, fontes, ícones e músicas com **uso comercial** permitido; registre em `assets/LICENSES.md`. Proibidos em produção: edge-tts, XTTS v2, F5-TTS, Fish Speech open.
-- Conteúdo do livro: só paráfrase. Nada de capa original como arte principal.
+- Conteúdo do livro: só paráfrase. Nada de capa original como arte principal (a miniatura pequena e temporária de `video.cover_thumb` é a exceção: canto da tela, poucos segundos, imagem sem alteração).
 
 ## Modelos Claude (quando `llm.provider = claude`)
 Pesquisa (com `web_search`), roteiro e revisão de conformidade: `claude-sonnet-5-5` (low_cost) ou `claude-opus-5-5` (premium). Auxiliares (títulos, tags): `claude-haiku-5-5`. Use o SDK `anthropic` com structured outputs e prompt caching. Consulte a skill `claude-api` antes de escrever a integração.

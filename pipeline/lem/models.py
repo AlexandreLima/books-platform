@@ -81,6 +81,14 @@ class Book(BaseModel):
     cover_palette: CoverPalette | None = Field(
         None, description="Cores da capa: substituem as do tema no vídeo, nos Shorts e nas thumbnails."
     )
+    cover_asin: str | None = Field(
+        None, description="Código (ASIN) do livro na Amazon: de onde vem a imagem da capa (cores e miniatura)."
+    )
+    show_cover: bool | None = Field(
+        None,
+        description="Miniatura da capa no vídeo: true/false sobrescreve `video.cover_thumb.enabled` do "
+        "config.yaml só para este livro; vazio segue o config.",
+    )
     public_domain: bool = False
     content_origin: ContentOrigin = Field(
         "human",
@@ -531,6 +539,15 @@ class Theme(BaseModel):
     icon_style: str = "line"
 
 
+class CoverOverlay(BaseModel):
+    """Miniatura da capa num canto da tela, por pouco tempo (referência de resenha; nunca fundo nem arte principal)."""
+
+    src: str = Field(description="Imagem dentro de renderer/public (projects/<slug>/images/cover.jpg).")
+    windows: list[tuple[int, int]] = Field(
+        default_factory=list, description="Janelas (start_frame, duration_frames) em que a miniatura aparece."
+    )
+
+
 class Timeline(BaseModel):
     schema_version: str = TIMELINE_SCHEMA_VERSION
     format: Literal["main", "short"] = "main"
@@ -544,3 +561,4 @@ class Timeline(BaseModel):
     ducking_db: float = -20
     chapters: list[tuple[int, str]] = Field(default_factory=list)
     scenes: list[TimelineScene]
+    cover: CoverOverlay | None = None

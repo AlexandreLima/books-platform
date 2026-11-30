@@ -29,6 +29,8 @@ def stage_assets(slug: str, timeline: Timeline, renderer_dir: Path = RENDERER_DI
     public = renderer_dir / "public"
     copied: list[Path] = []
     srcs = [s.audio_src for s in timeline.scenes if s.audio_src] + [s.asset_src for s in timeline.scenes if s.asset_src]
+    if timeline.cover:
+        srcs.append(timeline.cover.src)
     prefix = f"projects/{slug}/"
     for rel in srcs:
         if not rel.startswith(prefix):

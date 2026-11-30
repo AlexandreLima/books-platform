@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
+import { CoverThumb } from "../components/CoverThumb";
 import { Music } from "../components/Music";
 import { SceneTrack } from "../components/SceneTrack";
 import { Timeline } from "../schema";
@@ -9,7 +10,7 @@ import { Timeline } from "../schema";
 // "Hábitos Atômicos: um método fácil..." -> "Hábitos Atômicos" (timelines antigos ainda trazem o subtítulo).
 const bookName = (title: string) => title.split(/:| — | – | - | \| /)[0].trim() || title;
 
-export const Short: React.FC<Timeline> = ({ theme, scenes, music_src, ducking_db, title }) => (
+export const Short: React.FC<Timeline> = ({ theme, scenes, music_src, ducking_db, title, cover }) => (
   <AbsoluteFill style={{ background: theme.background }}>
     <Music src={music_src} duckingDb={ducking_db} />
     <SceneTrack scenes={scenes} theme={theme} vertical />
@@ -19,5 +20,6 @@ export const Short: React.FC<Timeline> = ({ theme, scenes, music_src, ducking_db
       fontSize: 40, fontWeight: 700, color: theme.primary, letterSpacing: 2, textTransform: "uppercase",
       whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
     }}>{bookName(title)}</div>
+    <CoverThumb cover={cover} theme={theme} vertical />
   </AbsoluteFill>
 );

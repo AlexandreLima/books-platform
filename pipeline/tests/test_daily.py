@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from lem import config, daily
+from lem import config, cover, daily
 from lem.backlog import Backlog
 from lem.io import load_script
 from lem.models import ComplianceIssue
@@ -289,3 +289,6 @@ def test_card_link_and_cover_colors_go_to_book_yaml():
     assert asked == ["8539004119"]
     assert book.buy_link == "https://www.amazon.com.br/dp/8539004119" and book.affiliate_link is None
     assert book.cover_palette is not None and book.cover_palette.background.startswith("#F")
+    # a mesma imagem vira a miniatura da capa no vídeo, e o ASIN fica para baixá-la de novo
+    assert book.cover_asin == "8539004119"
+    assert cover.image_path("o-poder-do-habito").exists()

@@ -5,6 +5,8 @@ O Alexandre cola no corpo do card o link do livro na Amazon (e um print da capa)
   amzn.to ou tiver `tag=` (link do Associados); link comum vai para `buy_link`, sem aviso de afiliado.
 - as cores da capa: a imagem do produto vem do ASIN (images-na.ssl-images-amazon.com). O print colado no
   card não serve: anexos de rascunhos do Project não baixam com token de API (404).
+- a miniatura da capa: a mesma imagem, salva em projects/<slug>/images/cover.jpg (ignorado no git), aparece
+  pequena num canto do vídeo por poucos segundos (`video.cover_thumb` no config.yaml, `show_cover` no book.yaml).
 """
 
 from __future__ import annotations
@@ -14,8 +16,12 @@ import io
 import re
 import urllib.request
 from collections import Counter
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
 
-from .models import CoverPalette
+from .config import project_dir
+from .models import Book, CoverOverlay, CoverPalette
 from .palette import contrast
 
 AMAZON_URL = re.compile(r"https?://(?:www\.)?(?:amazon\.com\.br|amzn\.to|a\.co)/[^\s<>\")\]]+", re.IGNORECASE)
@@ -108,3 +114,59 @@ def palette_from_image(data: bytes) -> CoverPalette:
     else:  # capa quase lisa: usa o oposto do fundo
         primary = accent = (0, 0, 0) if contrast(bg, "#000000") > contrast(bg, "#FFFFFF") else (255, 255, 255)
     return CoverPalette(background=bg, primary=_hex(primary), accent=_hex(accent))
+
+
+# --------------------------------------------------------------------------- miniatura da capa
+
+COVER_FILE = "images/cover.jpg"
+DEFAULT_THUMB = {"enabled": True, "intro_s": 5.0, "cta_s": 6.0, "shorts": True}
+
+
+def image_path(slug: str) -> Path:
+    return project_dir(slug) / COVER_FILE
+
+
+def save_image(slug: str, data: bytes) -> Path:
+    path = image_path(slug)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return path
+
+
+def thumb_settings(cfg: dict[str, Any]) -> dict[str, Any]:
+    return {**DEFAULT_THUMB, **(cfg.get("video", {}).get("cover_thumb") or {})}
+
+
+def thumb_enabled(book: Book | None, cfg: dict[str, Any]) -> bool:
+    """`show_cover` do book.yaml vale mais que `video.cover_thumb.enabled` do config.yaml."""
+    if book is not None and book.show_cover is not None:
+        return book.show_cover
+    return bool(thumb_settings(cfg)["enabled"])
+
+
+def ensure_image(slug: str, book: Book | None, fetch: Callable[[str], bytes] = fetch_cover) -> Path | None:
+    """Imagem da capa em disco; baixa pelo `cover_asin` se faltar. Sem capa, devolve None (o vídeo segue sem)."""
+    path = image_path(slug)
+    if path.exists():
+        return path
+    if book is None or not book.cover_asin:
+        return None
+    try:
+        return save_image(slug, fetch(book.cover_asin))
+    except Exception:  # noqa: BLE001 - a miniatura é opcional: sem rede ou sem imagem, o vídeo sai sem ela
+        return None
+
+
+def overlay(
+    slug: str,
+    book: Book | None,
+    cfg: dict[str, Any],
+    windows: list[tuple[int, int]],
+    *,
+    fetch: Callable[[str], bytes] = fetch_cover,
+) -> CoverOverlay | None:
+    """Miniatura para o timeline, ou None se estiver desligada, sem janelas ou sem imagem da capa."""
+    windows = [(start, n) for start, n in windows if n > 0]
+    if not windows or not thumb_enabled(book, cfg) or ensure_image(slug, book, fetch) is None:
+        return None
+    return CoverOverlay(src=f"projects/{slug}/{COVER_FILE}", windows=windows)
