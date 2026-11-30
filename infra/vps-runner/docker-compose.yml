@@ -8,6 +8,9 @@ services:
   runner:
     image: myoung34/github-runner:ubuntu-noble
     restart: unless-stopped
+    # Rede bridge padrão: a VPS já esgotou os pools de sub-rede do Docker ("all predefined address
+    # pools have been fully subnetted"), então o compose não pode criar uma rede própria.
+    network_mode: bridge
     environment:
       REPO_URL: https://github.com/AlexandreLima/books-platform
       RUNNER_SCOPE: repo
@@ -22,7 +25,6 @@ services:
       - runner-work:/tmp/runner/work
     # A VPS também roda n8n, Ollama e crawl4ai: limita o runner para não derrubar os outros serviços.
     mem_limit: 5g
-    cpus: 2
     shm_size: 1gb # Chromium do Remotion
 volumes:
   runner-config:

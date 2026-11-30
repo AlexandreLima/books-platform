@@ -26,8 +26,7 @@ concurrency:
 
 jobs:
   daily:
-    # Volta para a VPS ([self-hosted, vps, books]) quando o runner books-runner estiver online.
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, vps, books]
     timeout-minutes: 90
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
