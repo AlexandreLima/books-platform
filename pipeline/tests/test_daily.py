@@ -86,6 +86,24 @@ def test_publish_at_is_next_day_noon_in_brasilia():
     assert daily.publish_at(CFG, now) == "2026-11-29T15:00:00Z"
 
 
+SAME_DAY = {**CFG, "automation": {**CFG["automation"], "publish_time": "07:00", "publish_delay_days": 0}}
+
+
+def test_publish_at_same_day_before_deadline():
+    now = datetime(2026, 12, 2, 9, 30, tzinfo=UTC)  # 06:30 em Brasília
+    assert daily.publish_at(SAME_DAY, now) == "2026-12-02T10:00:00Z"  # 07:00 em Brasília
+
+
+def test_publish_at_never_in_the_past():
+    now = datetime(2026, 12, 2, 10, 7, 20, tzinfo=UTC)  # 07:07 em Brasília: passou do horário
+    assert daily.publish_at(SAME_DAY, now) == "2026-12-02T10:25:00Z"  # +15 min, arredondado → 07:25
+
+
+def test_publish_at_too_close_gets_minimum_lead():
+    now = datetime(2026, 12, 2, 9, 50, tzinfo=UTC)  # 06:50: faltam só 10 min
+    assert daily.publish_at(SAME_DAY, now) == "2026-12-02T10:05:00Z"  # 07:05
+
+
 def test_publish_time_override_per_run():
     now = datetime(2026, 11, 28, 18, 0, tzinfo=UTC)
     d = daily.Daily(CFG, stages={}, now=now, publish_time="18:00")

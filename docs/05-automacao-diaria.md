@@ -7,7 +7,7 @@ substitui o checklist humano e o upload sai **privado com publicação agendada*
 
 ## Como funciona
 ```
-06:00 (Brasília) na VPS e 12:00 no GitHub (.github/workflows/video-diario.yml) → uv run lem daily
+05:00 (Brasília): 1º vídeo na VPS → se der certo, 2º no GitHub (.github/workflows/video-diario.yml) → uv run lem daily
   1. GitHub Project: pega o item "Em produção" (retomada) ou o 1º do "Backlog" → "Em produção"
   2. lem research   Claude + busca na web → book.yaml (ai_draft, fontes reais)
   3. lem script     Claude Sonnet 5.5 → script.json
@@ -15,7 +15,7 @@ substitui o checklist humano e o upload sai **privado com publicação agendada*
      passou → aprovado automaticamente (approved_by: auto:compliance)
   5. tts (Azure) → align → timeline → render → shorts → thumbnails → metadata
   6. lem compliance --phase final    (divulgação Amazon, mídia sintética, duração, títulos)
-  7. lem publish    privado + publishAt = amanhã 12:00 → item "Agendado" com os links
+  7. lem publish    privado + publishAt = hoje 07:00 → item "Agendado" com os links
 ```
 Qualquer falha marca o item como **Bloqueado** e escreve o motivo no corpo do item. Rodar de novo retoma
 de onde parou. O log fica na execução do Actions (aba **Actions → Vídeo diário**); um livro bloqueado faz a
@@ -74,18 +74,22 @@ No Mac, as mesmas chaves vão no `.env` (nunca no git) para rodar `scripts/lem-d
    Até sair, o pipeline continua subindo e agendando; se o vídeo ficar travado, publique pelo Studio.
 
 ### 4. Ligar o agendamento
-O workflow roda duas vezes por dia: às 06:00 (Brasília) na VPS, com publicação no dia seguinte às 12:00, e às
-12:00 no runner do GitHub, com publicação às 18:00. Os dois ficam no mesmo grupo de concorrência: o segundo só
-começa quando o primeiro termina e nunca pega o mesmo card. Para testar agora: **Actions → Vídeo diário → Run
-workflow** (escolha `vps` ou `github`; dá para informar um livro e o horário de publicação). Para pausar: **Actions → Vídeo diário → ⋯ → Disable workflow**.
+O workflow roda uma vez por dia, às 05:00 (Brasília), e gera dois vídeos em sequência: o 1º na VPS e o 2º no
+runner do GitHub. O 2º só começa se o 1º terminar com sucesso (`needs`); se o 1º falhar, o dia fica com nenhum
+vídeo novo e o run seguinte retoma o livro. Os dois sobem agendados para as 07:00 do mesmo dia
+(`automation.publish_delay_days: 0`). Se um deles ficar pronto depois das 07:00 (cron do GitHub atrasado, render
+lento), ele é agendado para 15 min depois do upload (`automation.min_lead_minutes`), porque o YouTube recusa
+`publishAt` no passado. Cada vídeo roda em `.github/workflows/lem-daily.yml`, chamado duas vezes; o 2º faz checkout
+da ponta da `main` para ver o estado gravado pelo 1º e não repetir livro. Para testar agora: **Actions → Vídeo
+diário → Run workflow** (`ambos`, `vps` ou `github`; dá para informar um livro e, em `vps`/`github`, o horário). Para pausar: **Actions → Vídeo diário → ⋯ → Disable workflow**.
 
-**Onde roda:** desde 30/11/2026 o run das 06:00 usa um runner self-hosted na VPS da Hostinger (KVM 4: 4 vCPU, 16 GB),
+**Onde roda:** desde 30/11/2026 o 1º vídeo usa um runner self-hosted na VPS da Hostinger (KVM 4: 4 vCPU, 16 GB),
 dentro do projeto Docker `books-runner` (`infra/vps-runner/docker-compose.yml`), então não gasta os minutos
 do Actions. Cada execução leva ~25–40 min (instalação com cache ~3 min, pesquisa/roteiro/revisões ~5 min,
 narração ~2 min, legendas ~5 min, render do vídeo e dos 3 Shorts ~12–22 min, upload ~3 min). O `timeout` é
 de 90 min. Se o runner estiver fora do ar, o job da VPS fica na fila; para rodá-lo no GitHub, dispare
-manualmente com `runner: github`. O run das 12:00 usa ~25–40 min/dia dos 3.000 min/mês do Actions. O CI e o
-workflow do Instagram (12:40 e 18:40) continuam nos runners do GitHub.
+manualmente com `runner: github`. O 2º vídeo usa ~25–40 min/dia dos 3.000 min/mês do Actions. O CI e o
+workflow do Instagram (07:40, com repescagem às 08:40) continuam nos runners do GitHub.
 
 ## Custo por vídeo (estimado)
 Pesquisa + roteiro + revisões + metadados no Claude: ≈ US$ 0,15–0,30 · Azure Speech: ≈ US$ 0,06 ·

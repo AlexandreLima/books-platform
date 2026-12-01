@@ -91,13 +91,23 @@ def parse_publish_time(value: str) -> tuple[int, int]:
 
 
 def publish_at(cfg: dict[str, Any], now: datetime | None = None) -> str:
-    """Data/hora UTC (ISO 8601) da publicação agendada: hoje + N dias no horário configurado."""
+    """Data/hora UTC (ISO 8601) da publicação agendada: hoje + N dias no horário configurado.
+
+    O YouTube recusa um publishAt no passado. Se o horário já passou (ou falta menos que
+    `automation.min_lead_minutes`), agenda para daqui a esse tempo, arredondado para os 5 min seguintes:
+    o vídeo sai um pouco mais tarde em vez de o upload falhar.
+    """
     auto = cfg.get("automation", {})
     tz = ZoneInfo(auto.get("timezone", "America/Sao_Paulo"))
     hh, mm = parse_publish_time(str(auto.get("publish_time", "12:00")))
     local_now = (now or datetime.now(UTC)).astimezone(tz)
     day = local_now.date() + timedelta(days=int(auto.get("publish_delay_days", 1)))
     when = datetime.combine(day, time(hh, mm), tzinfo=tz)
+    earliest = local_now + timedelta(minutes=int(auto.get("min_lead_minutes", 15)))
+    if when < earliest:
+        when = earliest.replace(second=0, microsecond=0) + timedelta(minutes=(-earliest.minute) % 5)
+        if when < earliest:
+            when += timedelta(minutes=5)
     return when.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
@@ -133,7 +143,7 @@ class Daily:
         self.cfg = cfg or load_config()
         self.affiliate_link = (affiliate_link or "").strip() or None
         if publish_time:
-            # Um horário por run (ex.: 12:00 no run da VPS, 18:00 no do GitHub) sem mexer no config.yaml.
+            # Um horário por run (ex.: um disparo manual com outro horário) sem mexer no config.yaml.
             self.cfg = {**self.cfg, "automation": {**self.cfg.get("automation", {}), "publish_time": publish_time}}
         self.auto = self.cfg.get("automation", {})
         self.console = console or Console()

@@ -1,31 +1,33 @@
 name: Vídeo diário
 
-# Dois vídeos por dia, cada um de ponta a ponta (lem daily) e com o upload agendado no YouTube:
-#   06:00 (Brasília) → runner self-hosted da VPS (rótulos vps, books) → publica no dia seguinte às 12:00
-#   12:00 (Brasília) → runner do GitHub (ubuntu-latest, ~25–40 min/dia dos 3.000 do mês) → publica às 18:00
-# O grupo de concorrência roda um de cada vez: o segundo só começa quando o primeiro termina, então os dois
-# nunca pegam o mesmo card. Se o das 06:00 falhar, o card fica "Em produção" e o das 12:00 retoma esse livro.
+# Um agendamento por dia, às 05:00 (Brasília), com os dois vídeos um depois do outro:
+#   1º → runner self-hosted da VPS (rótulos vps, books)
+#   2º → runner do GitHub (ubuntu-latest, ~25–40 min/dia dos 3.000 do mês)
+# Os dois sobem privados e agendados para as 07:00 do mesmo dia (automation no config.yaml). Se um deles ficar
+# pronto depois das 07:00, sai 15 min depois do upload (automation.min_lead_minutes).
+# O 2º só começa se o 1º terminar com sucesso (needs + if). Se o 1º falhar, o card fica "Em produção"
+# ou "Bloqueado" e o 2º não roda nesse dia; o run das 05:00 do dia seguinte retoma o livro.
+# Cada vídeo roda em .github/workflows/lem-daily.yml (mesmos passos, só muda a máquina e o horário).
 on:
   schedule:
-    - cron: "0 9 * * *" # 06:00 em Brasília (UTC-3) → VPS
-    - cron: "0 15 * * *" # 12:00 em Brasília → GitHub
+    - cron: "0 8 * * *" # 05:00 em Brasília (UTC-3, sem horário de verão)
   workflow_dispatch:
     inputs:
       runner:
-        description: "Onde rodar"
+        description: "O que rodar: os dois em sequência, ou só um deles"
         type: choice
-        options: [vps, github]
-        default: vps
+        options: [ambos, vps, github]
+        default: ambos
       publish_time:
-        description: "Opcional: horário da publicação (HH:MM, Brasília). Padrão: 12:00 na VPS, 18:00 no GitHub"
+        description: "Opcional, só para vps ou github sozinho: horário da publicação (HH:MM, Brasília). Padrão: 07:00"
         required: false
         default: ""
       book:
-        description: "Opcional: produzir este livro em vez do próximo do backlog (\"Livro — Autor\")"
+        description: "Opcional: produzir este livro em vez do próximo do backlog (\"Livro — Autor\"). Em \"ambos\", vale para o 1º vídeo"
         required: false
         default: ""
       affiliate_link:
-        description: "Opcional: link amzn.to do livro (vai na descrição do vídeo e dos Shorts, com a divulgação)"
+        description: "Opcional: link amzn.to do livro (vai junto do livro informado acima)"
         required: false
         default: ""
 
@@ -37,123 +39,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  daily:
-    # Slot do GitHub: o cron das 12:00 ou um disparo manual com runner=github. O resto vai para a VPS.
-    runs-on: ${{ (github.event.schedule == '0 15 * * *' || inputs.runner == 'github') && 'ubuntu-latest' || fromJSON('["self-hosted","vps","books"]') }}
-    timeout-minutes: 90
-    env:
-      PUBLISH_TIME: ${{ inputs.publish_time || ((github.event.schedule == '0 15 * * *' || inputs.runner == 'github') && '18:00' || '12:00') }}
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
-      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-      GH_PROJECT_TOKEN: ${{ secrets.GH_PROJECT_TOKEN }}
-      YT_CLIENT_SECRET_FILE: .secrets/client_secret.json
-      YT_TOKEN_FILE: .secrets/youtube_token.json
-      HF_HOME: ${{ github.workspace }}/.cache/huggingface
-    steps:
-      - uses: actions/checkout@v7
+  vps:
+    name: 1º vídeo (VPS)
+    if: ${{ github.event_name == 'schedule' || inputs.runner != 'github' }}
+    uses: ./.github/workflows/lem-daily.yml
+    secrets: inherit
+    with:
+      slot: vps
+      runs_on: '["self-hosted","vps","books"]'
+      publish_time: ${{ (inputs.runner == 'vps' && inputs.publish_time) || '07:00' }}
+      book: ${{ inputs.book }}
+      affiliate_link: ${{ inputs.affiliate_link }}
 
-      - name: Bibliotecas do sistema para o Chromium do Remotion (só instala o que faltar)
-        run: |
-          pkgs="libnss3 libdbus-1-3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libgbm1 libasound2t64 \
-                libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 \
-                fonts-dejavu-core git"
-          missing=$(for p in $pkgs; do dpkg -s "$p" >/dev/null 2>&1 || echo "$p"; done)
-          if [ -n "$missing" ]; then
-            SUDO=$(command -v sudo || true)
-            $SUDO apt-get update -q
-            DEBIAN_FRONTEND=noninteractive $SUDO apt-get install -y -q --no-install-recommends $missing
-          fi
-
-      - uses: astral-sh/setup-uv@v7
-        with:
-          enable-cache: true
-          cache-dependency-glob: pipeline/uv.lock
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: renderer/package-lock.json
-
-      - name: Cache do modelo do Whisper (alinhamento das legendas)
-        uses: actions/cache@v6
-        with:
-          path: .cache/huggingface
-          key: hf-whisper-small-v1
-
-      - name: Dependências
-        run: |
-          (cd pipeline && uv sync --extra low_cost --extra youtube)
-          (cd renderer && npm ci --no-audit --no-fund)
-
-      - name: Credenciais do YouTube
-        env:
-          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
-          YT_TOKEN_JSON: ${{ secrets.YT_TOKEN_JSON }}
-        run: |
-          mkdir -p .secrets
-          printf '%s' "$YT_CLIENT_SECRET_JSON" > .secrets/client_secret.json
-          printf '%s' "$YT_TOKEN_JSON" > .secrets/youtube_token.json
-          test -s .secrets/youtube_token.json || { echo "::error::Secret YT_TOKEN_JSON vazio (rode lem youtube-login no Mac)"; exit 1; }
-
-      - name: lem daily
-        working-directory: pipeline
-        env:
-          BOOK: ${{ inputs.book }}
-          AFFILIATE_LINK: ${{ inputs.affiliate_link }}
-        run: |
-          args=(--publish-time "$PUBLISH_TIME")
-          [ -n "$BOOK" ] && args+=(--book "$BOOK")
-          [ -n "$AFFILIATE_LINK" ] && args+=(--affiliate-link "$AFFILIATE_LINK")
-          uv run lem daily "${args[@]}"
-
-      # Instagram: depois do YouTube e isolado dele. continue-on-error + timeout próprio: uma falha aqui
-      # nunca derruba o vídeo diário (só aparece como aviso). Sem IG_ACCESS_TOKEN a etapa se desliga.
-      - name: Instagram — preparar os posts (não afeta o YouTube)
-        if: ${{ !cancelled() }}
-        continue-on-error: true
-        timeout-minutes: 10
-        working-directory: pipeline
-        env:
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          GITHUB_TOKEN: ${{ github.token }} # sobe as mídias para a release pública ig-<slug>
-        run: uv run lem instagram prepare
-
-      - name: Guardar o estado no repositório
-        if: always()
-        run: |
-          git config user.name "lem-daily[bot]"
-          git config user.email "lem-daily@users.noreply.github.com"
-          # Um arquivo por vez: se um padrão não casar (ex.: published.json antes do upload),
-          # o git add inteiro falharia e nada de out/ seria guardado.
-          for f in projects/*/book.yaml projects/*/script.json projects/*/cost.json; do
-            [ -e "$f" ] && git add "$f"
-          done
-          for f in projects/*/out/compliance-*.json projects/*/out/metadata.json projects/*/out/published.json \
-                   projects/*/out/metadata.draft.json projects/*/out/instagram.json; do
-            [ -e "$f" ] && git add -f "$f"
-          done
-          if ! git diff --cached --quiet; then
-            git commit -q -m "lem daily: estado de $(date -u +%F) [skip ci]"
-            git pull --rebase -q && git push -q
-          fi
-
-      - name: Vídeos gerados (7 dias)
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: video-${{ github.run_id }}
-          path: |
-            projects/*/out/*.mp4
-            projects/*/out/thumb-*.png
-            projects/*/out/compliance-*.json
-          retention-days: 7
-          if-no-files-found: ignore
-
-      # O runner da VPS reaproveita a pasta de trabalho entre execuções: não deixa as credenciais
-      # do YouTube no disco (o checkout da próxima execução limpa o resto).
-      - name: Limpar as credenciais da VPS
-        if: always()
-        run: rm -rf .secrets
+  github:
+    name: 2º vídeo (GitHub)
+    needs: vps
+    # Em sequência: só com o 1º concluído com sucesso. Disparo manual "github" roda sozinho (1º pulado).
+    if: ${{ !cancelled() && (needs.vps.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.runner == 'github')) }}
+    uses: ./.github/workflows/lem-daily.yml
+    secrets: inherit
+    with:
+      slot: github
+      runs_on: '"ubuntu-latest"'
+      publish_time: ${{ (inputs.runner == 'github' && inputs.publish_time) || '07:00' }}
+      book: ${{ (inputs.runner == 'github' && inputs.book) || '' }}
+      affiliate_link: ${{ (inputs.runner == 'github' && inputs.affiliate_link) || '' }}

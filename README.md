@@ -10,7 +10,7 @@ Gerador de **vídeos interativos de resumo de livros** (5–9 min, PT-BR) e **Sh
 ## Arquitetura
 ![Arquitetura do vídeo diário: GitHub Project → GitHub Actions → lem daily → Remotion → YouTube agendado → @falandosobrelivros](docs/arquitetura.svg)
 
-Todo dia às 06:00 (Brasília) o GitHub Actions pega o próximo livro do backlog no GitHub Project e roda `lem daily`: pesquisa e roteiro com Claude, revisão de conformidade (refaz o roteiro até 2 vezes antes de bloquear), narração no Azure Speech, legendas com faster-whisper e timeline. O Remotion renderiza o vídeo principal, os Shorts e as thumbnails; depois vêm os metadados, a revisão final e o upload **privado com publicação agendada** para o dia seguinte às 12:00, o que deixa uma janela de veto no YouTube Studio. Detalhes em [`docs/05-automacao-diaria.md`](docs/05-automacao-diaria.md).
+Todo dia às 05:00 (Brasília) o GitHub Actions gera dois vídeos, um depois do outro (o 2º só se o 1º der certo). Cada um pega o próximo livro do backlog no GitHub Project e roda `lem daily`: pesquisa e roteiro com Claude, revisão de conformidade (refaz o roteiro até 2 vezes antes de bloquear), narração no Azure Speech, legendas com faster-whisper e timeline. O Remotion renderiza o vídeo principal, os Shorts e as thumbnails; depois vêm os metadados, a revisão final e o upload **privado com publicação agendada** para as 07:00 do mesmo dia, o que deixa uma janela de veto no YouTube Studio. Detalhes em [`docs/05-automacao-diaria.md`](docs/05-automacao-diaria.md).
 
 Para editar o desenho, abra [excalidraw.com](https://excalidraw.com) e use **Abrir** com [`docs/arquitetura.excalidraw`](docs/arquitetura.excalidraw) (o próprio `arquitetura.svg` também carrega a cena). Depois exporte de novo como SVG com "Incorporar cena" ligado.
 

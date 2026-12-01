@@ -8,12 +8,12 @@ isoladas, e uma falha só aparece como aviso na execução do Actions.
 
 | Post | Quando | Conteúdo |
 |---|---|---|
-| Story | dia em que o vídeo fica público, 12:30 | thumbnail do vídeo + "Vídeo novo no canal!" + "Link na bio" |
-| Reel 1 | mesmo dia, 12:30 (logo depois do Story) | 1º Short, com legenda e hashtags |
-| Carrossel | +1 dia, 12:30 | capa + 3 a 5 lições + slide "Salve para lembrar", nas cores da capa (4:5) |
-| Reel 2 | +2 dias, 12:30 | 2º Short |
+| Story | dia em que o vídeo fica público, 07:30 | thumbnail do vídeo + "Vídeo novo no canal!" + "Link na bio" |
+| Reel 1 | mesmo dia, 07:30 (logo depois do Story) | 1º Short, com legenda e hashtags |
+| Carrossel | +1 dia, 07:30 | capa + 3 a 5 lições + slide "Salve para lembrar", nas cores da capa (4:5) |
+| Reel 2 | +2 dias, 07:30 | 2º Short |
 
-Os horários contam a partir do `publishAt` do YouTube (12:00 em Brasília) mais `instagram.delay_minutes`.
+Os horários contam a partir do `publishAt` do YouTube (07:00 em Brasília) mais `instagram.delay_minutes`.
 Tudo isso é configurável no bloco `instagram:` do `config.yaml`.
 
 **Continua manual:** enquetes e caixinhas de pergunta nos Stories, a figurinha de link e o link na bio.
@@ -35,7 +35,7 @@ pelo do vídeo novo (ou use uma página de links que já aponte para o canal).
    - sobe as imagens e os Shorts para uma release pré-lançamento **`ig-<slug>`** deste repositório.
      A API só busca imagens por URL pública, e o repositório é público;
    - grava o plano em `projects/<slug>/out/instagram.json` (versionado pelo workflow).
-2. **`lem instagram publish`**, no workflow *Instagram* (todo dia às 12:40 de Brasília, ou à mão em
+2. **`lem instagram publish`**, no workflow *Instagram* (todo dia às 07:40 de Brasília, com repescagem às 08:40, ou à mão em
    *Actions → Instagram → Run workflow*): publica o que venceu. Cada post tem até 3 tentativas, uma por
    execução. Quando todos saem, a release `ig-<slug>` é apagada.
    - Reels sobem pelo upload resumable (os bytes do vídeo), sem depender de a Meta baixar por URL.

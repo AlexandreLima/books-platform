@@ -14,7 +14,7 @@ Você é o responsável pela produção diária do canal. O código já faz o fl
 4. **Aprovação automática**: só via `lem approve --auto` / `approve_automatically` (fase script sem bloqueios, `approved_by: auto:compliance`). Nunca edite `status` à mão.
 5. **Produção**: tts (Azure) → align → timeline → render → shorts → thumbnails → metadata.
 6. **Conformidade final**: `uv run lem compliance <slug> --phase final` (divulgação Amazon/CONAR, mídia sintética, duração, títulos).
-7. **Upload**: privado com `publishAt` no dia seguinte às 12h (janela de veto; `automation.release`). Item vai para **Agendado** com os links.
+7. **Upload**: privado com `publishAt` às 07h do mesmo dia (janela de veto; `automation.release`). Item vai para **Agendado** com os links.
 
 ## Quando escalar ao usuário (pare e explique)
 - Qualquer `blocker` que exija julgamento humano: dúvida de direitos autorais, fato que a pesquisa não confirmou, tema sensível, recusa do modelo.
