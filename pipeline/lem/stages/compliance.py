@@ -374,7 +374,7 @@ def final_issues(slug: str, script: Script, book: Book | None, cfg: dict[str, An
         return issues
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     description = meta["main"]["description"]
-    affiliate = script.affiliate_link or (book.affiliate_link if book else None)
+    affiliate, _ = config.book_links(cfg, script.affiliate_link or (book.affiliate_link if book else None), None)
     if affiliate:
         if not AFFILIATE_HOSTS.match(affiliate):
             issues.append(
@@ -461,7 +461,11 @@ def final_issues(slug: str, script: Script, book: Book | None, cfg: dict[str, An
 # --------------------------------------------------------------------------- LLM
 
 
-def render_prompt(phase: Phase, book: Book, script: Script, metadata: dict | None, previous: list) -> str:
+def render_prompt(
+    phase: Phase, book: Book, script: Script, metadata: dict | None, previous: list, cfg: dict[str, Any] | None = None
+) -> str:
+    # link desligado em book_link (config.yaml) não vai para a descrição: o revisor vê "Link de compra: nenhum"
+    affiliate, buy_link = config.book_links(cfg or {}, script.affiliate_link or book.affiliate_link, book.buy_link)
     env = Environment(loader=FileSystemLoader(PROMPTS_DIR), undefined=StrictUndefined, autoescape=False)
     prev = [{"title": s.book.title, "angle": s.angle, "hook": s.scenes[0].narration} for _, s in previous]
     return env.get_template("conformidade.md.j2").render(
@@ -470,8 +474,8 @@ def render_prompt(phase: Phase, book: Book, script: Script, metadata: dict | Non
         script=script,
         metadata=metadata,
         previous=prev,
-        affiliate_link=script.affiliate_link or book.affiliate_link,
-        buy_link=book.buy_link,
+        affiliate_link=affiliate,
+        buy_link=buy_link,
     )
 
 
@@ -494,7 +498,7 @@ def run(slug: str, phase: Phase = "script", *, cfg: dict[str, Any] | None = None
 
     llm = llm or get_llm(cfg)
     review_book = book or Book(slug=slug, title=script.book.title, author=script.book.author)
-    review = llm.review_compliance(render_prompt(phase, review_book, script, metadata, previous), slug=slug)
+    review = llm.review_compliance(render_prompt(phase, review_book, script, metadata, previous, cfg), slug=slug)
     if review is None:
         report.summary = "Revisão por IA não rodou (modo free): só checagens automáticas. Use /revisar-conformidade."
     else:

@@ -211,9 +211,14 @@ def test_review_prompt_tells_plain_amazon_link_is_not_affiliate(project):
     script.affiliate_link = None
     save_script(SLUG, script)
     llm = ReviewLLM()
-    compliance.run(SLUG, "final", cfg={}, llm=llm)
+    compliance.run(SLUG, "final", cfg={"book_link": {"common": True}}, llm=llm)
     assert "link comum, sem afiliado" in llm.reviews[0]
     assert "https://www.amazon.com.br/dp/8539004119" in llm.reviews[0]
+    # com o link comum desligado (padrão desde 01/12) ele não vai à descrição: o revisor vê "nenhum"
+    llm = ReviewLLM()
+    compliance.run(SLUG, "final", cfg={}, llm=llm)
+    assert "Link de compra: nenhum" in llm.reviews[0]
+    assert "amazon.com.br/dp/8539004119" not in llm.reviews[0]
 
 
 def test_review_prompt_requires_disclosure_for_affiliate_link(project):

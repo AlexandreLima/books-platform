@@ -227,8 +227,30 @@ def test_plain_buy_link_has_no_affiliate_notice(timed_project):
     book.write_text(
         book.read_text(encoding="utf-8") + "buy_link: https://www.amazon.com.br/dp/8539004119\n", encoding="utf-8"
     )
-    data = json.loads(metadata.run(SLUG, cfg=CFG, llm=FakeLLM(MetadataDraft.model_validate(DRAFT))).path.read_text())
+    cfg = {**CFG, "book_link": {"common": True}}
+    data = json.loads(metadata.run(SLUG, cfg=cfg, llm=FakeLLM(MetadataDraft.model_validate(DRAFT))).path.read_text())
     assert "📚 Livro: https://www.amazon.com.br/dp/8539004119" in data["main"]["description"]
     assert metadata.AFFILIATE_NOTICE not in data["main"]["description"]
     assert data["main"]["affiliate"] is False
     assert all("amazon.com.br/dp/8539004119" in s["description"] and not s["affiliate"] for s in data["shorts"])
+
+
+def test_plain_buy_link_is_off_by_default(timed_project):
+    """01/12: link comum manda o público à loja sem comissão; só volta com book_link.common: true."""
+    book = timed_project / "book.yaml"
+    book.write_text(
+        book.read_text(encoding="utf-8") + "buy_link: https://www.amazon.com.br/dp/8539004119\n", encoding="utf-8"
+    )
+    data = json.loads(metadata.run(SLUG, cfg=CFG, llm=FakeLLM(MetadataDraft.model_validate(DRAFT))).path.read_text())
+    assert "amazon.com.br" not in data["main"]["description"]
+    assert "📚 Livro" not in data["main"]["description"]
+    assert all("amazon.com.br" not in s["description"] for s in data["shorts"])
+
+
+def test_book_links_flags():
+    from lem.config import book_links
+
+    aff, buy = "https://amzn.to/x", "https://www.amazon.com.br/dp/1"
+    assert book_links({}, aff, buy) == (aff, None)
+    assert book_links({"book_link": {"common": True}}, None, buy) == (None, buy)
+    assert book_links({"book_link": {"affiliate": False, "common": True}}, aff, buy) == (None, buy)

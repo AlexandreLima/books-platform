@@ -37,3 +37,14 @@ def load_config(path: Path | None = None) -> dict[str, Any]:
 
 def project_dir(slug: str) -> Path:
     return PROJECTS_DIR / slug
+
+
+def book_links(cfg: dict[str, Any], affiliate: str | None, buy_link: str | None) -> tuple[str | None, str | None]:
+    """Links da Amazon que podem ir para descrições e legendas, conforme `book_link` no config.yaml.
+
+    Link comum (sem afiliado) manda o público para a loja sem comissão: fica desligado
+    (`book_link.common: false`) até o Alexandre liberar. Link de afiliado (amzn.to / tag=) segue
+    `book_link.affiliate` (padrão true), sempre com a declaração de Associado.
+    """
+    opts = {"common": False, "affiliate": True, **(cfg.get("book_link") or {})}
+    return (affiliate if opts["affiliate"] else None), (buy_link if opts["common"] else None)

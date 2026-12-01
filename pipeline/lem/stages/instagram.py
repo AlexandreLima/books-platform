@@ -256,7 +256,7 @@ def build_posts(slug: str, cfg: dict[str, Any], *, now: datetime) -> tuple[list[
     draft = load_draft(slug)
     ig = draft.instagram if draft and draft.instagram else fallback_draft(script, draft)
     handle = cfg.get("youtube", {}).get("channel_handle") or ""
-    lines = book_lines(script.affiliate_link or book.affiliate_link, book.buy_link)
+    lines = book_lines(*config.book_links(cfg, script.affiliate_link or book.affiliate_link, book.buy_link))
     base = release_time(slug, now) + timedelta(minutes=int(ig_cfg["delay_minutes"]))
     hashtags = ig.hashtags + BASE_HASHTAGS[:2]
 
