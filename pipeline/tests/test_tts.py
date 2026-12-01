@@ -148,6 +148,21 @@ def test_normalize_loudness_reaches_target(tmp_path):
     assert pyln.Meter(SAMPLE_RATE).integrated_loudness(data) == pytest.approx(-16.0, abs=0.5)
 
 
+def test_normalize_loudness_limits_peaks_without_hard_clipping(tmp_path, recwarn):
+    import numpy as np
+
+    # Fala baixinha com um pico isolado: chegar a -16 LUFS empurraria o pico muito acima de 0 dBFS.
+    pcm = np.frombuffer(tone(2.0, amp=0.02), dtype="<i2").copy()
+    pcm[SAMPLE_RATE // 2] = 30000
+    path = tmp_path / "pico.wav"
+    write_wav(path, pcm.tobytes(), SAMPLE_RATE)
+    normalize_loudness(path, -16.0)
+    with wave.open(str(path)) as w:
+        data = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2") / 32768.0
+    assert np.abs(data).max() <= 10 ** (-1 / 20) + 1e-3  # teto de -1 dBFS
+    assert not any("clipped" in str(w.message) for w in recwarn)
+
+
 # --------------------------------------------------------------------------- etapa
 
 

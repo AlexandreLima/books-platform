@@ -2,6 +2,8 @@
 
 - Vozes pt-BR nativas: pt-BR-AntonioNeural (M), pt-BR-FranciscaNeural (F), pt-BR-ThalitaMultilingualNeural (F)...
 - Envia SSML (xml:lang pt-BR, velocidade via <prosody rate>, pausa entre frases via <mstts:silence>).
+- A pausa entre frases é SOMADA à pausa natural da voz (`Sentenceboundary`). A versão anterior usava
+  `Sentenceboundary-exact`, que SUBSTITUI a pausa natural: 250 ms "exatos" deixavam as frases coladas.
 - Pede PCM 24 kHz 16-bit mono e grava WAV localmente (mesmo formato do provider OpenAI).
 - Credenciais: AZURE_SPEECH_KEY e AZURE_SPEECH_REGION no .env.
 """
@@ -20,18 +22,14 @@ from . import AudioResult
 SAMPLE_RATE = 24_000
 DEFAULT_VOICE = "pt-BR-AntonioNeural"
 DEFAULT_REGION = "brazilsouth"
-DEFAULT_SENTENCE_PAUSE_MS = 250
+DEFAULT_SENTENCE_PAUSE_MS = 300  # extra, além da pausa natural entre frases
 # Vozes neurais: ~US$ 16 por 1M de caracteres (há cota grátis mensal no tier F0). Confira a página oficial.
 USD_PER_MCHARS = 16.0
 
 
 def build_ssml(text: str, voice: str, speed: float = 1.0, sentence_pause_ms: int = DEFAULT_SENTENCE_PAUSE_MS) -> str:
     rate = f"{round((speed - 1) * 100):+d}%"
-    pause = (
-        f'<mstts:silence type="Sentenceboundary-exact" value="{int(sentence_pause_ms)}ms"/>'
-        if sentence_pause_ms
-        else ""
-    )
+    pause = f'<mstts:silence type="Sentenceboundary" value="{int(sentence_pause_ms)}ms"/>' if sentence_pause_ms else ""
     return (
         '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
         'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="pt-BR">'
@@ -80,7 +78,7 @@ class AzureTTS:
 
     @property
     def cache_key(self) -> str:
-        return f"{self.voice}|speed={self.speed}|pause={self.sentence_pause_ms}"
+        return f"{self.voice}|speed={self.speed}|pause=+{self.sentence_pause_ms}"  # "+": pausa somada à natural
 
     @property
     def synthesizer(self) -> Any:
