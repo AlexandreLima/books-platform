@@ -248,14 +248,17 @@ A pesquisa (`lem research`) escolhe `target_minutes` pela densidade do livro e g
 | 6 | 6–7 min | 900–1.050 | tese clara com poucos exemplos | Mindset, Essencialismo, O Príncipe |
 | 7 | 7–8 min | 1.050–1.200 | clássico prático, vários princípios ou estudos de caso | Como Fazer Amigos…, O Poder do Hábito |
 | 8 | 8–9 min (estendida) | 1.200–1.350 | bestseller denso, finanças, psicologia comportamental | Hábitos Atômicos, A Psicologia Financeira, Rápido e Devagar |
+| 9–11 | 9–12 min (longa, piloto) | 1.350–1.800 | só escolhida à mão no `book.yaml`; a pesquisa nunca escolhe | piloto de 12/2026: Essencialismo (10) |
 
-O orçamento usa 150 palavras/min (e não 130–150 como no SDD de boas práticas) porque a voz do canal fala perto de 160 palavras/min: com 130, um vídeo da faixa de 5 min sairia com pouco mais de 4. Na faixa 8 o vídeo precisa passar de 8:00 para liberar mid-roll; a revisão final avisa quando não passa. `video.main` no `config.yaml` aceita 270–570 s.
+O orçamento usa 150 palavras/min (e não 130–150 como no SDD de boas práticas) porque a voz do canal fala perto de 160 palavras/min: com 130, um vídeo da faixa de 5 min sairia com pouco mais de 4. Na faixa 8 o vídeo precisa passar de 8:00 para liberar mid-roll; a revisão final avisa quando não passa. `video.main` no `config.yaml` aceita 270–750 s (o teto de 12:30 existe só para a faixa longa).
+
+A faixa longa vem da análise de canais de resumo que crescem com menos vídeos e mais longos (10–14 min, muitas entregas curtas). É um piloto: compare CTR e retenção do vídeo longo com os de 5–8 min antes de usar de novo.
 
 ### 6.2 Empacotamento antes do roteiro
-O roteiro começa pelo título: `title_hook` (resultado + condição que surpreende, 3–8 palavras) e `thumbnail_text` (≤ 4 palavras, um único elemento forte). O título publicado é sempre "<nome do livro>: <title_hook>" (a 1ª das 3 opções de `lem metadata`), mantendo o nome do livro na frente para a busca. A 1ª frase do hook espelha o título e o `on_screen_text` do hook ecoa a thumbnail.
+O roteiro começa pelo título: `title_hook` (resultado + condição que surpreende, 3–8 palavras, com pelo menos um número, uma dor de quem assiste ou um contraste/curiosidade concreto tirado do livro) e `thumbnail_text` (≤ 4 palavras, um único elemento forte). O título publicado é sempre "<nome do livro>: <title_hook>" (a 1ª das 3 opções de `lem metadata`), mantendo o nome do livro na frente para a busca. A 1ª frase do hook espelha o título e o `on_screen_text` do hook ecoa a thumbnail.
 
 ### 6.3 Abertura e estrutura de retenção
-Sem vinheta, saudação ou contexto lento. `hook` = quebra de padrão (afirmação contraintuitiva, cena no meio da história ou custo de ignorar o problema) + promessa. `context` = prova específica da obra + open loop (fechado no `recap`) + autor e obra. As ideias se ligam por causa e efeito (MAS / PORTANTO), com mudança de ritmo a cada 60–90 s. O `cta` fecha sem despedida e aponta para o próximo livro.
+Sem vinheta, saudação ou contexto lento. `hook` = quebra de padrão (afirmação contraintuitiva, cena no meio da história ou custo de ignorar o problema) + promessa. `context` = prova específica da obra + open loop (fechado no `recap`) + autor e obra. As ideias se ligam por causa e efeito (MAS / PORTANTO), com mudança de ritmo a cada 60–90 s. Cada ideia é uma "missão" curta: abre com um problema de quem assiste, entrega a resposta na própria cena e termina puxando a próxima. O `cta` fecha sem despedida e indica um vídeo do canal que já foi publicado (`next_video`, escolhido de `lem/catalog.py`); a descrição traz "▶ Assista em seguida" com o link. Sem vídeo publicado, aponta para o próximo livro.
 
 ### 6.4 Auditoria anti-slop
 O prompt do roteiro manda eliminar 8 padrões (frases curtas dramáticas sem nexo, abuso de dois-pontos/travessões, aberturas genéricas, "não se trata de X, mas Y" repetido, estatísticas vagas, superlativos vazios, tom professoral, dados sem impacto). A revisão de conformidade (`lem compliance --phase script`) confere com regex e com o LLM revisor:

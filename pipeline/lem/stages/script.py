@@ -7,6 +7,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from ..catalog import PublishedVideo, published_videos
 from ..config import PROMPTS_DIR, THEMES_DIR, load_config, project_dir
 from ..io import load_book, save_script
 from ..models import Book, Script, word_budget
@@ -17,11 +18,14 @@ def theme_ids() -> list[str]:
     return sorted(p.stem for p in THEMES_DIR.glob("*.json"))
 
 
-def render_prompt(book: Book) -> str:
+def render_prompt(book: Book, catalog: list[PublishedVideo] | None = None) -> str:
+    """`catalog`: vídeos já publicados que o cta pode indicar (padrão: os do repositório, menos este livro)."""
+    if catalog is None:
+        catalog = published_videos(exclude=book.slug)
     env = Environment(loader=FileSystemLoader(PROMPTS_DIR), undefined=StrictUndefined, autoescape=False)
     schema = json.dumps(Script.model_json_schema(), ensure_ascii=False, indent=1)
     body = env.get_template("roteiro.md.j2").render(
-        book=book, themes=theme_ids(), minutes=book.minutes, words=word_budget(book.minutes)
+        book=book, themes=theme_ids(), minutes=book.minutes, words=word_budget(book.minutes), catalog=catalog
     )
     return f"{body}\n\n## JSON Schema de `Script`\n```json\n{schema}\n```\n"
 
@@ -35,7 +39,8 @@ def run(slug: str, *, feedback: str = "") -> Path:
             f"book.yaml incompleto: falta {', '.join(missing)}. "
             f"Rode a pesquisa automática (lem research {slug} ou /novo-livro no Claude Code) ou preencha à mão."
         )
-    prompt = render_prompt(book)
+    catalog = published_videos(exclude=slug)
+    prompt = render_prompt(book, catalog)
     if feedback:
         prompt += (
             "\n\n## Correções obrigatórias\nA versão anterior deste roteiro foi bloqueada pela revisão de "
@@ -47,4 +52,11 @@ def run(slug: str, *, feedback: str = "") -> Path:
     script = get_llm(load_config()).generate_script(book, prompt)
     if script is None:  # modo manual
         return prompt_file
-    return save_script(slug, script)
+    return save_script(slug, check_next_video(script, catalog))
+
+
+def check_next_video(script: Script, catalog: list[PublishedVideo]) -> Script:
+    """Só vale um `next_video` que esteja no catálogo: um slug inventado sairia sem link na descrição."""
+    if script.next_video and script.next_video not in {v.slug for v in catalog}:
+        return script.model_copy(update={"next_video": ""})
+    return script

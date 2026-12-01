@@ -41,7 +41,7 @@ tts_common:
 
 video:
   fps: 30
-  main:      { width: 1920, height: 1080, min_duration_s: 270, max_duration_s: 570 }   # 5–9 min (faixa por livro: target_minutes)
+  main:      { width: 1920, height: 1080, min_duration_s: 270, max_duration_s: 750 }   # 5–9 min (target_minutes); até 12:30 só na faixa longa à mão
   short:     { width: 1080, height: 1920, max_duration_s: 59, count: 3 }
   thumbnail: { width: 1280, height: 720, variants: 3 }
   cover_thumb:              # miniatura da capa num canto (referência de resenha): pequena, por poucos segundos,
