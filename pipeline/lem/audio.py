@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import wave
 from pathlib import Path
+from typing import Any
 
 SAMPLE_WIDTH = 2  # 16-bit
 
@@ -24,8 +25,33 @@ def wav_duration(path: Path) -> float:
         return w.getnframes() / w.getframerate()
 
 
+PEAK_CEILING = 10 ** (-1.0 / 20)  # -1 dBFS: teto dos picos depois da normalização
+LIMITER_KNEE = 10 ** (-6.0 / 20)  # -6 dBFS: acima disso o limitador começa a comprimir (suave)
+
+
+def soft_limit(data: Any, knee: float = LIMITER_KNEE, ceiling: float = PEAK_CEILING) -> Any:
+    """Limitador suave: abaixo de `knee` não mexe; acima, comprime com tanh até no máximo `ceiling`.
+
+    Evita o clipping duro (`np.clip`), que distorce as consoantes quando a normalização sobe o volume.
+    """
+    import numpy as np
+
+    mag = np.abs(data)
+    over = mag > knee
+    if not over.any():
+        return data
+    span = ceiling - knee
+    out = data.copy()
+    out[over] = np.sign(data[over]) * (knee + span * np.tanh((mag[over] - knee) / span))
+    return out
+
+
 def normalize_loudness(path: Path, target_lufs: float = -16.0) -> float:
-    """Normaliza um WAV mono 16-bit para `target_lufs` (in-place). Devolve o loudness medido antes."""
+    """Normaliza um WAV mono 16-bit para `target_lufs` (in-place). Devolve o loudness medido antes.
+
+    O ganho é aplicado direto (sem `pyln.normalize.loudness`, que só avisa "Possible clipped samples") e os
+    picos que passariam de -1 dBFS passam por um limitador suave em vez de serem cortados.
+    """
     try:
         import numpy as np
         import pyloudnorm as pyln
@@ -45,7 +71,6 @@ def normalize_loudness(path: Path, target_lufs: float = -16.0) -> float:
     measured = float(meter.integrated_loudness(data))
     if not np.isfinite(measured):  # silêncio: nada a normalizar
         return measured
-    out = pyln.normalize.loudness(data, measured, target_lufs)
-    out = np.clip(out, -1.0, 32767 / 32768)  # evita estouro (clipping duro em picos raros)
-    write_wav(path, (out * 32768.0).astype("<i2").tobytes(), rate)
+    out = soft_limit(data * 10 ** ((target_lufs - measured) / 20))
+    write_wav(path, np.round(out * 32767.0).astype("<i2").tobytes(), rate)
     return measured

@@ -48,6 +48,25 @@ def test_ssml_is_valid_and_escaped():
     assert 'value="300ms"' in ssml
 
 
+def test_sentence_pause_is_added_to_natural_pause():
+    # "-exact" SUBSTITUI a pausa natural (frases coladas); o tipo sem sufixo SOMA o silêncio a ela.
+    ssml = build_ssml("Uma frase. Outra frase.", "pt-BR-AntonioNeural")
+    assert 'type="Sentenceboundary"' in ssml and "exact" not in ssml
+
+
+def test_low_cost_preset_slows_down_narration(monkeypatch):
+    from lem.config import load_config
+
+    monkeypatch.setenv("LEM_MODE", "low_cost")
+    load_config.cache_clear()
+    try:
+        tts = get_tts(load_config())
+    finally:
+        load_config.cache_clear()
+    assert tts.speed < 1.0 and tts.sentence_pause_ms >= 300
+    assert 'rate="-6%"' in build_ssml("Oi.", tts.voice, tts.speed, tts.sentence_pause_ms)
+
+
 def test_ssml_without_pause_and_slower_speed():
     ssml = build_ssml("Oi.", "pt-BR-AntonioNeural", speed=0.9, sentence_pause_ms=0)
     assert "mstts:silence" not in ssml and 'rate="-10%"' in ssml

@@ -10,7 +10,10 @@ presets:
     image: { provider: none }                      # motion graphics + ícones
   low_cost:
     llm:   { provider: claude, model: claude-sonnet-5-5, aux_model: claude-haiku-5-5 }
-    tts:   { provider: azure, voice: pt-BR-AntonioNeural }   # AZURE_SPEECH_KEY/REGION no .env · alternativa: OpenAI abaixo
+    tts:   { provider: azure, voice: pt-BR-AntonioNeural, speed: 0.94, sentence_pause_ms: 300 }
+    # AZURE_SPEECH_KEY/REGION no .env · alternativa: OpenAI abaixo
+    # Ritmo (01/12/2026): speed 0.94 = fala 6% mais lenta; sentence_pause_ms = silêncio SOMADO à pausa natural
+    # entre frases. Mais lento/pausado deixa o vídeo mais longo: confira a faixa de duração (video.main).
     image: { provider: none }
   premium:
     llm:   { provider: claude, model: claude-opus-5-5, aux_model: claude-haiku-5-5 }
@@ -22,7 +25,7 @@ presets:
 # Requer OPENAI_API_KEY no .env e `uv sync --extra low_cost`. Custo ≈ US$ 0,015/min (~US$ 0,07 por vídeo).
 # ATENÇÃO: a OpenAI desliga tts-1, tts-1-hd e gpt-4o-mini-tts em 2027-01-06.
 # Substituto pronto: Azure (pt-BR nativo, ≈ US$ 16/1M caracteres, ~US$ 0,06 por vídeo). Para usá-lo, troque por:
-#   tts: { provider: azure, voice: pt-BR-AntonioNeural }   # pt-BR-FranciscaNeural (F) | sentence_pause_ms: 250
+#   tts: { provider: azure, voice: pt-BR-AntonioNeural }   # pt-BR-FranciscaNeural (F) | speed: 0.94 | sentence_pause_ms: 300
 #   (requer AZURE_SPEECH_KEY e AZURE_SPEECH_REGION no .env)
 # tts:
 #   provider: openai
