@@ -17,6 +17,9 @@ TIMELINE_SCHEMA_VERSION = "1.0"  # contrato com renderer/src/schema.ts
 WORDS_PER_MINUTE = 150
 # Duração dinâmica (SDD §6.1): o livro cai numa faixa de N a N+1 minutos, N = target_minutes (5 a 8).
 MIN_TARGET_MINUTES, MAX_TARGET_MINUTES = 5, 8
+# Faixa longa (10 a 12 min), só escolhida à mão no book.yaml: piloto de vídeos mais longos. A pesquisa
+# automática continua escolhendo de 5 a 8.
+MAX_MANUAL_TARGET_MINUTES = 11
 MIDROLL_MINUTES = 8  # a partir de 8:00 o YouTube libera anúncios no meio do vídeo
 MIN_WORDS, MAX_WORDS = MIN_TARGET_MINUTES * WORDS_PER_MINUTE, (MAX_TARGET_MINUTES + 1) * WORDS_PER_MINUTE
 LEGACY_WORDS = (450, 750)  # roteiros schema 1.0 (vídeos de 3 a 5 min já publicados)
@@ -42,8 +45,9 @@ def word_budget(target_minutes: int) -> tuple[int, int]:
 TargetMinutes = Field(
     None,
     ge=MIN_TARGET_MINUTES,
-    le=MAX_TARGET_MINUTES,
-    description="Faixa de duração do vídeo: N a N+1 minutos (5 = ágil, 8 = estendida com mid-roll).",
+    le=MAX_MANUAL_TARGET_MINUTES,
+    description="Faixa de duração do vídeo: N a N+1 minutos (5 = ágil, 8 = estendida com mid-roll; 9 a 11 só "
+    "escolhidos à mão no book.yaml).",
 )
 
 
@@ -311,6 +315,11 @@ class Script(BaseModel):
     thumbnail_text: str = Field(
         "", max_length=40, description="Texto grande da thumbnail (2–4 palavras). Vazio: usa o on_screen_text do hook."
     )
+    next_video: str = Field(
+        "",
+        description="Slug de um vídeo já publicado do canal que o cta indica como o próximo a assistir (da lista "
+        "dada no prompt). Vazio quando não há vídeo publicado relacionado.",
+    )
 
     @property
     def legacy(self) -> bool:
@@ -364,7 +373,7 @@ class Script(BaseModel):
             errors.append(f"narração com {words} palavras; o intervalo{faixa} é {lo}–{hi}")
         if not self.legacy:
             if self.target_minutes is None:
-                errors.append(f"target_minutes é obrigatório ({MIN_TARGET_MINUTES} a {MAX_TARGET_MINUTES})")
+                errors.append(f"target_minutes é obrigatório ({MIN_TARGET_MINUTES} a {MAX_MANUAL_TARGET_MINUTES})")
             if not self.title_hook.strip():
                 errors.append("title_hook é obrigatório (gancho do título, escrito antes do roteiro)")
             elif count_words(self.title_hook) > TITLE_HOOK_MAX_WORDS:
@@ -410,10 +419,13 @@ class ScriptDraft(Script):
     )
     target_minutes: int = Field(
         ge=MIN_TARGET_MINUTES,
-        le=MAX_TARGET_MINUTES,
+        le=MAX_MANUAL_TARGET_MINUTES,
         description="Faixa de duração do vídeo: N a N+1 minutos (use a do livro).",
     )
     thumbnail_text: str = Field(max_length=40, description="Texto grande da thumbnail (2–4 palavras).")
+    next_video: str = Field(
+        description="Slug do vídeo já publicado que o cta indica (um da lista do prompt), ou vazio se não houver."
+    )
     sources: list[str] = Field(description="URLs que sustentam o roteiro (as mesmas do book.yaml).")
 
 

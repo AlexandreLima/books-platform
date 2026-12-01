@@ -6,7 +6,8 @@
    - modo manual: grava PROMPT_METADADOS.md e espera out/metadata.draft.json (skill /metadados-youtube).
 2. Montagem determinística da descrição (ordem da skill metadados-youtube): abertura, link de afiliado
    com aviso, aviso de conteúdo educativo (livros de finanças), capítulos (só se válidos para o YouTube),
-   resumo, "Narração gerada por IA", créditos da música (assets/music/CREDITS.yaml) e hashtags.
+   resumo, próximo vídeo indicado no fim do roteiro (`next_video`), "Narração gerada por IA", créditos da
+   música (assets/music/CREDITS.yaml) e hashtags.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ from typing import Any
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from ..catalog import PublishedVideo, find
 from ..config import PROMPTS_DIR, ROOT, book_links, load_config, project_dir
 from ..io import load_book, require_approved, write_json
 from ..models import TITLE_MAX, MetadataDraft, Script, Timeline
@@ -161,6 +163,7 @@ def compose(
     channel: str | None = None,
     category: str | None = None,
     buy_link: str | None = None,
+    next_video: PublishedVideo | None = None,
 ) -> dict[str, Any]:
     main = draft.main
     blocks = [main.intro.strip()]
@@ -173,6 +176,8 @@ def compose(
     if chapters:
         blocks.append(f"⏱️ Capítulos\n{chapters.strip()}")
     blocks.append(main.summary.strip())
+    if next_video:
+        blocks.append(f"▶ Assista em seguida: {next_video.title}\n{next_video.url}")
     blocks.append("\n".join(x for x in [AI_NOTICE, f"🎵 {music}" if music else ""] if x))
     if channel:
         blocks.append(f"🔔 Um livro por dia em poucos minutos: {channel_url(channel)}?sub_confirmation=1")
@@ -269,6 +274,7 @@ def run(slug: str, *, cfg: dict[str, Any] | None = None, llm=None) -> MetadataRe
         channel=channel,
         category=_book_field(slug, "category"),
         buy_link=buy_link,
+        next_video=find(script.next_video) if script.next_video != slug else None,
     )
     path = out / "metadata.json"
     write_json(path, metadata)
