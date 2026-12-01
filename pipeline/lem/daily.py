@@ -79,11 +79,22 @@ def published_books() -> dict[str, str]:
     return done
 
 
+def parse_publish_time(value: str) -> tuple[int, int]:
+    """ "HH:MM" → (h, m). Erro em português se o formato ou o horário forem inválidos."""
+    try:
+        hh, mm = (int(x) for x in value.strip().split(":"))
+    except ValueError as e:
+        raise ValueError(f"Horário de publicação inválido: {value!r}. Use HH:MM, ex.: 18:00.") from e
+    if not (0 <= hh <= 23 and 0 <= mm <= 59):
+        raise ValueError(f"Horário de publicação inválido: {value!r}. Use HH:MM entre 00:00 e 23:59.")
+    return hh, mm
+
+
 def publish_at(cfg: dict[str, Any], now: datetime | None = None) -> str:
     """Data/hora UTC (ISO 8601) da publicação agendada: hoje + N dias no horário configurado."""
     auto = cfg.get("automation", {})
     tz = ZoneInfo(auto.get("timezone", "America/Sao_Paulo"))
-    hh, mm = (int(x) for x in str(auto.get("publish_time", "12:00")).split(":"))
+    hh, mm = parse_publish_time(str(auto.get("publish_time", "12:00")))
     local_now = (now or datetime.now(UTC)).astimezone(tz)
     day = local_now.date() + timedelta(days=int(auto.get("publish_delay_days", 1)))
     when = datetime.combine(day, time(hh, mm), tzinfo=tz)
@@ -116,10 +127,14 @@ class Daily:
         now: datetime | None = None,
         affiliate_link: str | None = None,
         fetch_cover: Callable[[str], bytes] | None = None,
+        publish_time: str | None = None,
     ) -> None:
         self.fetch_cover = fetch_cover or cover.fetch_cover
         self.cfg = cfg or load_config()
         self.affiliate_link = (affiliate_link or "").strip() or None
+        if publish_time:
+            # Um horário por run (ex.: 12:00 no run da VPS, 18:00 no do GitHub) sem mexer no config.yaml.
+            self.cfg = {**self.cfg, "automation": {**self.cfg.get("automation", {}), "publish_time": publish_time}}
         self.auto = self.cfg.get("automation", {})
         self.console = console or Console()
         self.now = now

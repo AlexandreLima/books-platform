@@ -1,13 +1,25 @@
 name: Vídeo diário
 
-# Produz o vídeo do dia de ponta a ponta (lem daily) e agenda o upload no YouTube.
-# Roda na VPS da Hostinger (runner self-hosted com os rótulos "vps" e "books", num container Docker),
-# então não gasta os minutos do GitHub Actions. Tempo típico: 25–40 min por execução (2 vCPU).
+# Dois vídeos por dia, cada um de ponta a ponta (lem daily) e com o upload agendado no YouTube:
+#   06:00 (Brasília) → runner self-hosted da VPS (rótulos vps, books) → publica no dia seguinte às 12:00
+#   12:00 (Brasília) → runner do GitHub (ubuntu-latest, ~25–40 min/dia dos 3.000 do mês) → publica às 18:00
+# O grupo de concorrência roda um de cada vez: o segundo só começa quando o primeiro termina, então os dois
+# nunca pegam o mesmo card. Se o das 06:00 falhar, o card fica "Em produção" e o das 12:00 retoma esse livro.
 on:
   schedule:
-    - cron: "0 9 * * *" # 06:00 em Brasília (UTC-3)
+    - cron: "0 9 * * *" # 06:00 em Brasília (UTC-3) → VPS
+    - cron: "0 15 * * *" # 12:00 em Brasília → GitHub
   workflow_dispatch:
     inputs:
+      runner:
+        description: "Onde rodar"
+        type: choice
+        options: [vps, github]
+        default: vps
+      publish_time:
+        description: "Opcional: horário da publicação (HH:MM, Brasília). Padrão: 12:00 na VPS, 18:00 no GitHub"
+        required: false
+        default: ""
       book:
         description: "Opcional: produzir este livro em vez do próximo do backlog (\"Livro — Autor\")"
         required: false
@@ -26,9 +38,11 @@ concurrency:
 
 jobs:
   daily:
-    runs-on: [self-hosted, vps, books]
+    # Slot do GitHub: o cron das 12:00 ou um disparo manual com runner=github. O resto vai para a VPS.
+    runs-on: ${{ (github.event.schedule == '0 15 * * *' || inputs.runner == 'github') && 'ubuntu-latest' || fromJSON('["self-hosted","vps","books"]') }}
     timeout-minutes: 90
     env:
+      PUBLISH_TIME: ${{ inputs.publish_time || ((github.event.schedule == '0 15 * * *' || inputs.runner == 'github') && '18:00' || '12:00') }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
@@ -89,7 +103,7 @@ jobs:
           BOOK: ${{ inputs.book }}
           AFFILIATE_LINK: ${{ inputs.affiliate_link }}
         run: |
-          args=()
+          args=(--publish-time "$PUBLISH_TIME")
           [ -n "$BOOK" ] && args+=(--book "$BOOK")
           [ -n "$AFFILIATE_LINK" ] && args+=(--affiliate-link "$AFFILIATE_LINK")
           uv run lem daily "${args[@]}"
