@@ -5,7 +5,8 @@
   `sources` as URLs que a busca de fato visitou.
 - `generate_script`: modelo principal com structured outputs (`Script`). As regras editoriais de
   `models.py` rodam no parse; se falharem, o erro volta para o modelo e ele tenta de novo (até 3 vezes).
-- `generate_metadata`: modelo auxiliar (padrão claude-haiku-5-5), instruções com prompt caching.
+- `generate_metadata`: modelo auxiliar (padrão claude-haiku-5-5), instruções com prompt caching; se o
+  rascunho quebrar as regras de `models.py` (ex.: título > 70 caracteres), o erro volta e ele tenta de novo.
 - Recusa de política (`stop_reason == "refusal"`): o modelo principal usa o fallback do servidor
   (`fallbacks="default"`); se ainda assim recusar, a etapa falha com mensagem clara.
 
@@ -32,6 +33,7 @@ WEB_SEARCH_USD = 0.01  # US$ 10 por 1.000 buscas
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 WEB_SEARCH_TOOL = {"type": "web_search_20260209", "name": "web_search", "max_uses": 8}
 MAX_SCRIPT_ATTEMPTS = 3
+MAX_METADATA_ATTEMPTS = 3
 MAX_PAUSES = 5
 
 SCRIPT_SYSTEM = (
@@ -226,21 +228,41 @@ class ClaudeLLM:
         # instruções fixas no system (cacheáveis); dados do livro na mensagem; o schema vai via output_format
         instructions, _, data = prompt.partition("## Livro")
         data = data.split("## JSON Schema", 1)[0]
-        response = self.client.messages.parse(
-            model=self.aux_model,
-            max_tokens=16000,  # o Haiku 5.5 também pensa por padrão
-            system=[{"type": "text", "text": instructions.strip(), "cache_control": {"type": "ephemeral"}}],
-            messages=[{"role": "user", "content": f"## Livro{data}" if data else prompt}],
-            output_format=MetadataDraft,
+        user = f"## Livro{data}" if data else prompt
+        messages: list[dict[str, Any]] = [{"role": "user", "content": user}]
+        last_error = ""
+        for _attempt in range(MAX_METADATA_ATTEMPTS):
+            try:
+                response = self.client.messages.parse(
+                    model=self.aux_model,
+                    max_tokens=16000,  # o Haiku 5.5 também pensa por padrão
+                    system=[{"type": "text", "text": instructions.strip(), "cache_control": {"type": "ephemeral"}}],
+                    messages=messages,
+                    output_format=MetadataDraft,
+                )
+            except ValidationError as e:  # o JSON veio, mas quebrou as regras de models.py (ex.: título > 70)
+                last_error = str(e)
+                messages = [
+                    {"role": "user", "content": user},
+                    {
+                        "role": "user",
+                        "content": "A tentativa anterior foi rejeitada pela validação dos metadados:\n"
+                        f"{last_error}\n\nGere os metadados completos de novo, corrigindo todos esses pontos "
+                        "(conte os caracteres de cada título).",
+                    },
+                ]
+                continue
+            if response.stop_reason == "refusal":
+                raise RuntimeError(
+                    "O Claude recusou gerar os metadados. Revise o roteiro ou use a skill /metadados-youtube."
+                )
+            if response.stop_reason == "max_tokens" or response.parsed_output is None:
+                raise RuntimeError(f"Resposta incompleta do Claude (stop_reason={response.stop_reason}). Rode de novo.")
+            self._record(slug, "metadata", self.aux_model, response.usage)
+            return response.parsed_output
+        raise RuntimeError(
+            f"Os metadados falharam na validação {MAX_METADATA_ATTEMPTS} vezes. Último erro:\n{last_error}"
         )
-        if response.stop_reason == "refusal":
-            raise RuntimeError(
-                "O Claude recusou gerar os metadados. Revise o roteiro ou use a skill /metadados-youtube."
-            )
-        if response.stop_reason == "max_tokens" or response.parsed_output is None:
-            raise RuntimeError(f"Resposta incompleta do Claude (stop_reason={response.stop_reason}). Rode de novo.")
-        self._record(slug, "metadata", self.aux_model, response.usage)
-        return response.parsed_output
 
     # ------------------------------------------------------------------ conformidade
 

@@ -8,7 +8,7 @@ import pytest
 from pydantic import ValidationError
 
 from lem import config
-from lem.models import Book, BookResearch, Script, ScriptDraft
+from lem.models import Book, BookResearch, MetadataDraft, Script, ScriptDraft
 from lem.providers.llm.claude import ClaudeLLM, estimate_usd
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -190,3 +190,55 @@ def test_structured_output_schemas_fit_api_limits():
     for model in (ScriptDraft, BookResearch, MetadataDraft, ComplianceReview):
         optional, unions = _schema_counts(model)
         assert optional <= 24 and unions <= 16, f"{model.__name__}: {optional} opcionais, {unions} uniões"
+
+
+# --------------------------------------------------------------------------- metadados
+
+METADATA = {
+    "main": {
+        "titles": [
+            "A Arte da Guerra: vença sem lutar",
+            "A Arte da Guerra (Sun Tzu): estratégia para o trabalho",
+            "A Arte da Guerra em 5 lições",
+        ],
+        "intro": "Estratégia sem briga.\nA Arte da Guerra, de Sun Tzu.",
+        "summary": "Resumo parafraseado com a opinião do canal.",
+        "tags": [f"tag {i}" for i in range(10)],
+        "hashtags": ["#livros"],
+        "pinned_comment": "Qual conflito você evitaria?",
+        "community_poll": {"question": "Já leu?", "options": ["Sim", "Não"]},
+    }
+}
+
+
+def metadata_validation_error() -> ValidationError:
+    long_title = "A Arte de Fazer Acontecer (David Allen): organize tarefas e pare de esquecer"
+    main = {**METADATA["main"], "titles": [long_title, *METADATA["main"]["titles"][1:]]}
+    try:
+        MetadataDraft.model_validate({"main": main})
+    except ValidationError as e:
+        return e
+    raise AssertionError
+
+
+def metadata_llm(results) -> tuple[ClaudeLLM, FakeBeta]:
+    messages = FakeBeta(results)
+    client = SimpleNamespace(messages=messages, beta=SimpleNamespace(messages=messages))
+    return ClaudeLLM("claude-sonnet-5-5", "claude-haiku-5-5", client=client), messages
+
+
+def test_metadata_retries_when_a_title_is_too_long():
+    draft = MetadataDraft.model_validate(METADATA)
+    llm, fake = metadata_llm([metadata_validation_error(), parsed(draft)])
+    out = llm.generate_metadata("instruções\n## Livro\ndados", slug="a-arte-da-guerra")
+    assert out == draft
+    assert len(fake.parse_calls) == 2
+    retry = fake.parse_calls[1]["messages"][-1]["content"]
+    assert "rejeitada pela validação" in retry and "70 caracteres" in retry
+    assert fake.parse_calls[1]["model"] == "claude-haiku-5-5"
+
+
+def test_metadata_gives_up_after_three_invalid_attempts():
+    llm, _ = metadata_llm([metadata_validation_error()] * 3)
+    with pytest.raises(RuntimeError, match="3 vezes"):
+        llm.generate_metadata("instruções\n## Livro\ndados", slug="a-arte-da-guerra")
