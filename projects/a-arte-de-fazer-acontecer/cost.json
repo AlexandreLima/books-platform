@@ -44,7 +44,41 @@
       "chars": 6183,
       "files": 17,
       "cache_key": "pt-BR-AntonioNeural|speed=1.0|pause=250"
+    },
+    {
+      "at": "2026-12-01T10:24:41+00:00",
+      "stage": "tts",
+      "provider": "azure",
+      "usd": 0.09893,
+      "chars": 6183,
+      "files": 17,
+      "cache_key": "pt-BR-AntonioNeural|speed=1.0|pause=250"
+    },
+    {
+      "at": "2026-12-01T10:39:46+00:00",
+      "stage": "metadata",
+      "provider": "claude:claude-haiku-5-5",
+      "usd": 0.0016,
+      "input_tokens": 3188,
+      "output_tokens": 1614,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-12-01T10:39:55+00:00",
+      "stage": "compliance",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.032,
+      "input_tokens": 6649,
+      "output_tokens": 1229,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-12-01T10:40:18+00:00",
+      "stage": "publish",
+      "provider": "youtube",
+      "usd": 0.0,
+      "videos": 3
     }
   ],
-  "total_usd": 0.8306
+  "total_usd": 0.9631
 }

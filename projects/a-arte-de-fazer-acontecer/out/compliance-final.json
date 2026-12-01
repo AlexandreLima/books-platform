@@ -1,0 +1,16 @@
+{
+  "slug": "a-arte-de-fazer-acontecer",
+  "phase": "final",
+  "at": "2026-12-01T10:39:55+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Metadados coerentes com o conteúdo: o título e a thumbnail correspondem ao vídeo, as tags são relevantes e o aviso de narração por IA está na descrição e nos Shorts. O link da Amazon é comum, sem preço, desconto ou uso da marca, então não exige declaração de Associado. Resta só um ajuste de redação na descrição.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "\"A palavra-chave aqui é A Arte de Fazer Acontecer (David Allen), o clássico sobre produtividade e organização pessoal.\"",
+      "fix": "Reescreva a frase como apresentação natural do livro e remova a menção explícita à \"palavra-chave\", que soa como preenchimento para SEO."
+    }
+  ]
+}
