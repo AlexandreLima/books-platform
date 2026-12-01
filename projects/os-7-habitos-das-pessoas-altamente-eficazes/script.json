@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "Os 7 Hábitos das Pessoas Altamente Eficazes",
+    "author": "Stephen R. Covey",
+    "year": 1989
+  },
+  "angle": "Por que a ordem dos sete hábitos importa, do domínio pessoal à colaboração, e onde o livro deixa a desejar.",
+  "title_hook": "Ganhe rumo sem mais horas",
+  "theme_id": "warm-editorial",
+  "target_minutes": 8,
+  "target_duration_s": 510,
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "narration": "Mais horas de trabalho não resolvem uma semana sem rumo. Covey explica por quê, e dá um caminho em sete hábitos. Você sai com um critério para decidir o que fazer primeiro.",
+      "on_screen_text": "Menos urgência",
+      "emphasis_words": [
+        "rumo",
+        "sete hábitos"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "desk on fire calm person",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s2",
+      "type": "context",
+      "narration": "Em mil novecentos e oitenta e nove, Stephen Covey publicou este livro. Segundo a CNN, ele já passou de vinte milhões de cópias. Muita gente acredita que eficácia é questão de imagem e de técnica. Covey defende o contrário. Para ele, a eficácia nasce de princípios e de caráter. Mas fica uma dúvida. São sete hábitos, então por que a ordem deles importa tanto? Guarde essa pergunta, porque a resposta só vem no final. Antes, vale o primeiro passo do livro. Ele consiste em mudar a forma como você enxerga o mundo. Covey chama isso de paradigma. Um exemplo simples. Dois motoristas pegam o mesmo trânsito. Um vê perda de tempo, o outro vê tempo de ouvir um curso. O trânsito é igual, o paradigma não.",
+      "on_screen_text": "Princípios antes de truques",
+      "emphasis_words": [
+        "paradigma",
+        "ordem"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "open book spotlight",
+        "layout": "split-left"
+      },
+      "confidence": "low",
+      "short_candidate": false
+    },
+    {
+      "id": "s3",
+      "type": "idea",
+      "narration": "O primeiro hábito é ser proativo. Isso significa assumir que você responde pelas próprias escolhas. Covey separa dois círculos. No círculo de preocupação cabe tudo o que te incomoda, como o clima, o preço do mercado e o humor do chefe. No círculo de influência cabe só o que você pode mudar. Mas o hábito comum é gastar energia no primeiro. Portanto, o círculo de influência encolhe. Pense na reunião que sempre atrasa. Reclamar do atraso é preocupação. Mandar a pauta na véspera e propor horário de término é influência. Para aplicar, anote hoje três coisas que te irritam. Marque ao lado de cada uma se você pode agir. Só invista tempo nas que têm sim.",
+      "on_screen_text": "Hábito 1: seja proativo",
+      "emphasis_words": [
+        "proativo",
+        "influência"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "two concentric circles",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s4",
+      "type": "story",
+      "narration": "Mas agir sobre o que importa exige saber o que importa. É aqui que entra o hábito dois, começar com o fim em mente. Covey propõe um exercício. Imagine o seu velório e pense no que gostaria que dissessem de você. Esse exercício revela os valores que você já tem, mesmo sem perceber. Com isso, você escreve uma missão pessoal, em poucas linhas. Essa missão vira um critério. Mas a missão só vale se virar decisão. Portanto, escreva a sua em um papel e deixe à vista. Diante de um convite, de um projeto ou de uma tarefa, você pergunta algo simples. Isso me aproxima do que escrevi? Se alguém quer ser lembrado como presente na família, uma terceira reunião noturna na semana já tem resposta.",
+      "on_screen_text": "Hábito 2: o fim em mente",
+      "emphasis_words": [
+        "missão pessoal",
+        "critério"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "person writing at desk",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s5",
+      "type": "quiz",
+      "narration": "Hora do quiz. Pause o vídeo e responda. Você recebeu o convite para um projeto novo. Qual atitude mostra o hábito dois em ação?",
+      "on_screen_text": "Qual atitude mostra o hábito 2?",
+      "emphasis_words": [
+        "hábito dois"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "question mark cards",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Você recebeu o convite para um projeto novo. Qual atitude mostra o hábito dois em ação?",
+        "options": [
+          "Aceitar porque todo mundo está aceitando",
+          "Comparar o convite com a sua missão pessoal antes de responder",
+          "Recusar tudo para evitar qualquer risco"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A resposta é a B. O hábito dois transforma a missão pessoal em critério de decisão. Aceitar por impulso é reagir ao que os outros fazem. Recusar tudo também ignora o critério, só troca o impulso pelo medo. Compare o convite com a sua missão e decida a partir daí."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s6",
+      "type": "idea",
+      "narration": "Com a missão definida, falta tempo para ela. O hábito três é fazer primeiro o mais importante. Covey usa a matriz do tempo, que cruza duas perguntas. Isso é urgente? Isso é importante? O problema é que o urgente grita e o importante espera. Portanto, muita gente vive apagando incêndios. Um exemplo é o grupo de trabalho no celular, que cobra resposta na hora. Já estudar para uma promoção, ou conversar com um parente distante, é importante e raramente é urgente. Por isso costuma ficar para depois. A aplicação é reservar um bloco fixo na semana para uma tarefa importante e não urgente. Trate esse bloco como um compromisso com um cliente. A pergunta de cada manhã é qual tarefa importante cabe antes dos incêndios do dia.",
+      "on_screen_text": "Hábito 3: o importante primeiro",
+      "emphasis_words": [
+        "urgente",
+        "importante"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "time matrix four quadrants",
+        "layout": "list-reveal"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s7",
+      "type": "idea",
+      "narration": "Até aqui, tudo dependia só de você. Os três primeiros hábitos levam da dependência à independência pessoal. Mas boa parte dos seus resultados passa por outras pessoas. Portanto, entram os hábitos quatro a seis, a vitória pública. O quatro é pensar ganha-ganha, buscando um acordo bom para os dois lados. O cinco é buscar primeiro compreender, para só depois ser compreendido. Imagine uma conversa com seu filho adolescente sobre o celular. Se você já chega com o veredito, a conversa acaba antes de começar. Se pergunta e escuta, descobre o que está em jogo para ele. O seis é a sinergia, quando as duas visões juntas resolvem melhor do que cada uma sozinha. Para aplicar, na próxima discussão, repita com suas palavras o que a outra pessoa disse antes de responder.",
+      "on_screen_text": "Hábitos 4 a 6: vitória pública",
+      "emphasis_words": [
+        "ganha-ganha",
+        "compreender",
+        "sinergia"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "two people listening conversation",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s8",
+      "type": "idea",
+      "narration": "Mas há um risco. Quem pratica os seis hábitos sem pausa se esgota. Por isso existe o hábito sete, afiar a serra. A ideia é se renovar com regularidade em quatro dimensões. A física, a mental, a social e emocional, e a espiritual. Covey ilustra com a fábula da galinha dos ovos de ouro. Quem só quer ovos e maltrata a galinha acaba sem ovos. Os ovos são a produção. A galinha é a sua capacidade de produzir. Pense em quem vive no limite para entregar projetos e chega ao fim do ano sem energia para nada. Para aplicar, escolha uma ação pequena para cada dimensão. Por exemplo, caminhar, ler vinte páginas, ligar para um amigo e reservar meia hora de silêncio.",
+      "on_screen_text": "Hábito 7: afiar a serra",
+      "emphasis_words": [
+        "serra",
+        "galinha"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "saw sharpening golden egg",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s9",
+      "type": "idea",
+      "narration": "E o que a gente acha do livro? Na nossa leitura, o ponto forte é a estrutura. A ordem, do pessoal ao coletivo, dá um mapa fácil de lembrar e de aplicar em fases. Mas há limites. A crítica mais comum, vinda de resenhas secundárias, é esta. Covey reembala bom senso. Ele se apoia mais em histórias do que em evidência empírica. Também há quem ache o livro vago para virar ação. Outros o consideram datado, por ser de mil novecentos e oitenta e nove. Por isso ele serve mais a quem está começando a organizar prioridades e relações. Quem busca método passo a passo, ou estudos empíricos, deve procurar outros livros.",
+      "on_screen_text": "Ponto forte e limites",
+      "emphasis_words": [
+        "estrutura",
+        "vago"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "balance scale pros cons",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s10",
+      "type": "self_check",
+      "narration": "Hora de se avaliar. Responda sim ou não para cada frase. Primeira, eu sei dizer o que quero que lembrem de mim. Segunda, esta semana reservei tempo para algo importante e não urgente. Terceira, antes de responder alguém, eu escuto até o fim. Quarta, tenho uma rotina que renova meu corpo e minha mente. Cada sim vale um ponto. Com um ponto ou menos, comece pelo hábito um, o ponto de partida dos outros. Com dois ou mais, escolha o hábito mais fraco e treine por vinte e quatro horas.",
+      "on_screen_text": "Quantos sim você tem?",
+      "emphasis_words": [
+        "sim",
+        "vinte e quatro horas"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "checklist with ticks",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Sei dizer como quero ser lembrado",
+        "Reservei tempo para algo importante e não urgente esta semana",
+        "Escuto até o fim antes de responder",
+        "Tenho uma rotina que renova corpo e mente"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s11",
+      "type": "recap",
+      "narration": "Voltemos à pergunta do começo. A ordem importa porque, para Covey, só dá para colaborar de verdade depois de conquistar a independência pessoal. Os três primeiros hábitos tiram você da dependência. Só então os três seguintes funcionam, na interdependência. E o sétimo mantém tudo de pé. Em resumo. Um, seja proativo e invista no que você pode mudar. Dois, comece com o fim em mente e use sua missão como critério. Três, primeiro o mais importante, protegendo o que não é urgente. Quatro a seis, pense ganha-ganha, compreenda antes de ser compreendido e crie sinergia. Sete, afie a serra e cuide da galinha, não só dos ovos.",
+      "on_screen_text": "Da dependência à interdependência",
+      "emphasis_words": [
+        "ordem",
+        "interdependência"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "staircase three steps growth",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s12",
+      "type": "cta",
+      "narration": "Agora é a sua vez. Qual destes sete hábitos você mais ignora hoje, e por quê? Responda nos comentários e compare com o que outras pessoas escreveram. Diga também qual hábito você começa a treinar amanhã. No próximo vídeo, o canal traz mais um livro para você aplicar em poucos minutos. Inscreva-se para não perder.",
+      "on_screen_text": "Qual hábito você ignora?",
+      "emphasis_words": [
+        "comentários",
+        "próximo vídeo"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "comment bubble book",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short1",
+      "title": "Convite novo no trabalho? Teste do hábito 2 de Covey #shorts",
+      "hook_narration": "Um convite chegou. Qual hábito de Covey decide a resposta?",
+      "hook_text": "Aceitar ou recusar?",
+      "scene_ids": [
+        "s5"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short2",
+      "title": "Pare de gastar energia com o que você não controla #shorts",
+      "hook_narration": "Você gasta energia com o que não pode mudar?",
+      "hook_text": "Onde vai sua energia?",
+      "scene_ids": [
+        "s3"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/The_7_Habits_of_Highly_Effective_People",
+    "https://www.newworldencyclopedia.org/entry/Stephen_Covey"
+  ],
+  "personal_take": "Análise do canal: o ponto forte do livro é a estrutura. A ordem dos hábitos, do pessoal ao coletivo, dá um mapa fácil de lembrar e de aplicar em fases. A ressalva é que a crítica mais comum, vinda de resenhas secundárias, aponta que Covey reembala bom senso e se apoia mais em anedotas do que em evidência empírica. Há quem o ache vago para virar ação concreta e datado, por ser de 1989. Vale mais para quem está começando a organizar prioridades e relações. Quem busca método passo a passo ou estudos empíricos deve procurar outros livros.",
+  "thumbnail_text": "Menos urgência"
+}

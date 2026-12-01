@@ -1,0 +1,22 @@
+{
+  "slug": "os-7-habitos-das-pessoas-altamente-eficazes",
+  "phase": "final",
+  "at": "2026-12-01T15:23:08+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Metadados coerentes com o conteúdo: o título e o gancho do roteiro batem, a descrição avisa que a narração é gerada por IA e não há link de afiliado, então as regras da Amazon e do CONAR não se aplicam. Só há um ajuste recomendado nas tags, sem impedir a publicação.",
+  "issues": [
+    {
+      "policy": "Monetização: mid-roll",
+      "severity": "warning",
+      "evidence": "faixa de 8 min, mas o vídeo tem 7.3 min",
+      "fix": "Abaixo de 8:00 o YouTube não libera anúncios no meio; aumente o roteiro na próxima vez."
+    },
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Tags: \"livros para ler em 2024\" (e, em menor grau, \"hábitos de alta performance\")",
+      "fix": "Remova \"livros para ler em 2024\", que sugere uma lista de lançamentos ou indicações do ano e não corresponde a um resumo de livro de 1989, e troque \"hábitos de alta performance\" por uma tag mais fiel ao conteúdo, como \"eficácia pessoal\"."
+    }
+  ]
+}
