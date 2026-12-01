@@ -333,6 +333,11 @@ def daily(
         None, "--affiliate-link", help="Link amzn.to do livro (grava em affiliate_link no book.yaml)."
     ),
     dry_run: bool = typer.Option(False, "--dry-run", help="Só mostra qual livro seria produzido hoje."),
+    publish_time: str = typer.Option(
+        None,
+        "--publish-time",
+        help="Horário (HH:MM, Brasília) da publicação agendada deste vídeo; padrão: automation.publish_time.",
+    ),
 ) -> None:
     """Vídeo do dia de ponta a ponta: backlog → pesquisa → roteiro → conformidade → vídeo → upload agendado."""
     from .backlog import Backlog
@@ -342,7 +347,14 @@ def daily(
         item = Backlog(load_config()).next_item()
         console.print(f"Próximo: [bold]{item.title}[/] ({item.status})" if item else "Backlog vazio.")
         return
-    result = Daily(console=console, affiliate_link=affiliate_link).run(book=book)
+    if publish_time:
+        from .daily import parse_publish_time
+
+        try:
+            parse_publish_time(publish_time)
+        except ValueError as e:
+            raise typer.BadParameter(str(e), param_hint="--publish-time") from e
+    result = Daily(console=console, affiliate_link=affiliate_link, publish_time=publish_time).run(book=book)
     if result.status == "blocked":
         raise typer.Exit(2)
     for key, url in result.urls.items():

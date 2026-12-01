@@ -86,6 +86,20 @@ def test_publish_at_is_next_day_noon_in_brasilia():
     assert daily.publish_at(CFG, now) == "2026-11-29T15:00:00Z"
 
 
+def test_publish_time_override_per_run():
+    now = datetime(2026, 11, 28, 18, 0, tzinfo=UTC)
+    d = daily.Daily(CFG, stages={}, now=now, publish_time="18:00")
+    assert daily.publish_at(d.cfg, now) == "2026-11-29T21:00:00Z"  # 18h em Brasília
+    assert CFG.get("automation", {}).get("publish_time", "12:00") != "18:00"  # config original intacta
+
+
+def test_parse_publish_time_rejects_invalid():
+    assert daily.parse_publish_time("06:30") == (6, 30)
+    for bad in ("18h", "25:00", "12:60", ""):
+        with pytest.raises(ValueError, match="Horário de publicação inválido"):
+            daily.parse_publish_time(bad)
+
+
 # --------------------------------------------------------------------------- fluxo completo
 
 
