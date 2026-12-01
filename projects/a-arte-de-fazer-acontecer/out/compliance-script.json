@@ -1,0 +1,52 @@
+{
+  "slug": "a-arte-de-fazer-acontecer",
+  "phase": "script",
+  "at": "2026-12-01T09:21:34+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro é aprovável: não há estatística inventada, falsa experiência pessoal, citação literal nem abertura genérica, e o open loop da mente como água é fechado no recap. Restam apenas melhorias editoriais e um termo não verificado em s8.",
+  "issues": [
+    {
+      "policy": "Precisão: afirmação não confirmada",
+      "severity": "warning",
+      "evidence": "cenas com confiança baixa: s8_idea_organizar",
+      "fix": "Confirme o fato ou reformule sem afirmá-lo."
+    },
+    {
+      "policy": "YouTube: conteúdo inautêntico/repetitivo",
+      "severity": "warning",
+      "evidence": "tema visual 'warm-editorial' repetido pelo 3º vídeo seguido",
+      "fix": "Escolha outro theme_id para variar a identidade visual."
+    },
+    {
+      "policy": "Qualidade editorial / conteúdo inautêntico",
+      "severity": "warning",
+      "evidence": "s1_hook: \"Em poucos minutos, você vê como tirar tudo da cabeça e parar de esquecer o que importa.\" (o hook de Micro-hábitos termina com \"Em poucos minutos, você vê como começar um hábito sem depender dela.\")",
+      "fix": "Reescreva a 2ª frase do hook com uma promessa específica deste livro (ex.: a pergunta da próxima ação), para não repetir o molde \"Sua X é... Em poucos minutos, você vê como...\" de vídeos anteriores."
+    },
+    {
+      "policy": "Qualidade editorial (hook x título)",
+      "severity": "warning",
+      "evidence": "s1_hook: \"Sua cabeça é péssima para guardar tarefas...\" frente ao gancho do título \"tire tudo da cabeça e pare de esquecer\"",
+      "fix": "Abra o hook com a ideia do gancho do título (tirar tudo da cabeça e parar de esquecer) e deixe a frase sobre a cabeça ruim para guardar tarefas como segunda frase."
+    },
+    {
+      "policy": "Desinformação (pontos não confirmados)",
+      "severity": "warning",
+      "evidence": "s8_idea_organizar: \"o que você aguarda de outras pessoas e o algum dia talvez\" (os termos em português não foram verificados no texto da Sextante)",
+      "fix": "Descreva essas listas com palavras próprias (\"o que depende de outras pessoas\" e \"ideias para um dia\") em vez de apresentá-las como termos literais do livro, ou confirme na edição brasileira."
+    },
+    {
+      "policy": "Qualidade editorial (quiz)",
+      "severity": "warning",
+      "evidence": "s6_quiz: \"Qual versão é uma próxima ação? A resposta é a segunda.\" (as versões nunca são lidas na narração)",
+      "fix": "Narre as duas ou três alternativas antes de dar a resposta, para o quiz funcionar também só no áudio."
+    },
+    {
+      "policy": "Qualidade editorial (fechamento)",
+      "severity": "warning",
+      "evidence": "s13_cta: \"No próximo vídeo, trazemos mais um livro para você aplicar em poucos minutos.\"",
+      "fix": "Encerre na pergunta dos comentários e na próxima ação, sem a chamada de próximo vídeo, que soa como despedida padrão."
+    }
+  ]
+}

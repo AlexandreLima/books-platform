@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "A Arte de Fazer Acontecer",
+    "author": "David Allen",
+    "year": 2001
+  },
+  "angle": "Como tirar as pendências da cabeça com a pergunta da próxima ação e sustentar o sistema com a revisão semanal",
+  "title_hook": "tire tudo da cabeça e pare de esquecer",
+  "theme_id": "warm-editorial",
+  "target_minutes": 7,
+  "target_duration_s": 450,
+  "scenes": [
+    {
+      "id": "s1_hook",
+      "type": "hook",
+      "narration": "Sua cabeça é péssima para guardar tarefas, e David Allen diz que isso explica a sua ansiedade. Em poucos minutos, você vê como tirar tudo da cabeça e parar de esquecer o que importa.",
+      "on_screen_text": "Tire tudo da cabeça",
+      "emphasis_words": [
+        "péssima",
+        "ansiedade"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "overloaded head notes",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s2_context",
+      "type": "context",
+      "narration": "Allen abre o método com uma imagem das artes marciais. Jogue uma pedra num lago e a água responde na medida exata, sem exagero e sem demora. Ele chama isso de mente como água. É o oposto da cabeça lotada de lembretes. Agora, uma pergunta. Por que quase ninguém chega a esse estado, mesmo com agenda e aplicativos? A resposta só aparece no fim do vídeo. Antes, o contexto. O livro é A Arte de Fazer Acontecer, de David Allen, lançado em dois mil e um. Ele propõe cinco passos para organizar compromissos e tirar a ansiedade da cabeça. São eles capturar, esclarecer, organizar, refletir e engajar.",
+      "on_screen_text": "Mente como água",
+      "emphasis_words": [
+        "mente como água",
+        "cinco passos"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "calm lake pebble ripple",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s3_idea_capturar",
+      "type": "idea",
+      "narration": "A primeira ideia explica a ansiedade. Para Allen, a mente serve para ter ideias, não para guardar pendências. Pense em quando você deita para dormir e lembra do boleto que esqueceu de pagar. Tarefa guardada de cabeça volta na hora errada. Por isso o primeiro passo é capturar. Tudo o que pede sua atenção vai para uma caixa de entrada, seja caderno, aplicativo ou e-mail. Para aplicar hoje, escolha um único lugar de captura e leve-o sempre com você. Despeje tudo ali, sem ordenar nem julgar. O objetivo é esvaziar a cabeça, não resolver nada ainda. Mas capturar não basta. Uma caixa cheia de itens vagos só muda a bagunça de lugar. Portanto, o próximo passo é esclarecer cada item.",
+      "on_screen_text": "Capturar tudo",
+      "emphasis_words": [
+        "capturar",
+        "caixa de entrada"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "mind full of notes",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s4_story_marina",
+      "type": "story",
+      "narration": "Imagine a Marina, gerente de loja em Belo Horizonte. Na segunda, a cabeça dela guarda o pedido do fornecedor, o aniversário da sobrinha e a revisão do carro. Ainda tem o relatório do chefe. Ela passa a reunião tentando não esquecer nada e não ouve metade do que o chefe diz. Quando decide anotar tudo numa lista só, sente alívio em minutos. Mas a lista traz itens como relatório e carro. Ela olha, trava e fecha o caderno. Falta o passo de esclarecer.",
+      "on_screen_text": "Lista cheia, cabeça travada",
+      "emphasis_words": [
+        "trava"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "tired manager notebook desk",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s5_idea_esclarecer",
+      "type": "idea",
+      "narration": "Esclarecer é decidir o que cada item significa e qual é a próxima ação física. Na lista da Marina, relatório do chefe trava, porque ninguém sabe por onde começar. Mas abrir o arquivo e escrever o primeiro parágrafo ela faz hoje. A pergunta que destrava é qual a próxima ação. Para aplicar, comece cada tarefa com um verbo, como ligar, enviar ou comprar. Se você não achou o verbo, o item ainda está vago. Tarefas vagas, como a revisão do carro, ganham uma ação só, como ligar para a oficina.",
+      "on_screen_text": "Projeto trava. Ação destrava.",
+      "emphasis_words": [
+        "próxima ação",
+        "verbo"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "vague task to action",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s6_quiz",
+      "type": "quiz",
+      "narration": "Pause o vídeo e responda. Você anotou o item organizar a viagem de férias. Qual versão é uma próxima ação?",
+      "on_screen_text": "Qual é a próxima ação?",
+      "emphasis_words": [
+        "próxima ação"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "three answer cards",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Qual destas é uma próxima ação para o item organizar a viagem de férias?",
+        "options": [
+          "Planejar as férias",
+          "Abrir o site da companhia e ver preços",
+          "Pensar no destino ideal"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A resposta é a segunda. Abrir o site e ver preços é algo concreto, que você começa agora. Planejar e pensar são projetos disfarçados de tarefa. Eles pedem decisão antes de qualquer movimento."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s7_idea_dois_minutos",
+      "type": "idea",
+      "narration": "Esclarecido o item, surge outro problema. Anotar tudo e revisitar depois também custa tempo. Por isso Allen propõe a regra dos dois minutos. Se a ação leva menos de dois minutos, faça na hora. Responder uma mensagem curta, pagar uma conta no aplicativo ou confirmar um horário se encaixam. Registrar e retomar depois custaria mais do que executar. Na prática, quando abrir a caixa de entrada, resolva primeiro os itens rápidos. Se um deles passar do tempo, devolva para a lista com a próxima ação escrita. Assim você não cai na armadilha de perder uma hora em tarefa pequena. Mas o que não cabe em dois minutos precisa de um lugar certo. Sem lugar, volta para a cabeça.",
+      "on_screen_text": "Menos de dois minutos",
+      "emphasis_words": [
+        "dois minutos",
+        "na hora"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "stopwatch two minutes",
+        "layout": "big-number"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s8_idea_organizar",
+      "type": "idea",
+      "narration": "Organizar é dar a cada coisa o seu lugar. O calendário guarda só o que tem dia e hora, como uma reunião às três da tarde. O resto vai para listas. Há próximas ações por contexto, como telefonemas ou compras, e uma lista de projetos. Há também o que você aguarda de outras pessoas e o algum dia talvez. Por exemplo, ligar para o dentista é uma ação de telefone. A consulta marcada para terça às nove entra no calendário. Mas montar as listas é fácil. O difícil é mantê-las em dia. Por isso existe a revisão semanal. Reserve um horário fixo, esvazie a caixa de entrada e olhe os projetos um a um. Se pular essa etapa, você deixa de confiar nas listas e volta a guardar tudo de cabeça. Aí o método perde a razão de existir.",
+      "on_screen_text": "Cada coisa no seu lugar",
+      "emphasis_words": [
+        "calendário",
+        "revisão semanal"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "organized folders calendar",
+        "layout": "list-reveal"
+      },
+      "confidence": "low",
+      "short_candidate": false
+    },
+    {
+      "id": "s9_idea_analise",
+      "type": "idea",
+      "narration": "Agora a análise do canal. O ponto forte do livro é transformar a sensação difusa de sobrecarga num fluxo concreto, com hábitos fáceis de testar. A pergunta da próxima ação e a regra dos dois minutos rendem mesmo para quem não adota o resto. A crítica mais comum é que o sistema completo exige muita manutenção. Muita gente monta as listas e abandona. Resenhas também dizem que o livro é mais longo do que precisa. Parte dos exemplos lembra o escritório do início dos anos dois mil. E o método ajuda pouco a decidir prioridades. Na nossa leitura, vale mais para quem tem muitos compromissos e vive esquecendo ou travando. Para quem já tem uma rotina enxuta, rende menos.",
+      "on_screen_text": "Ponto forte e limites",
+      "emphasis_words": [
+        "manutenção",
+        "prioridades"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "pros cons balance",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s10_self_check",
+      "type": "self_check",
+      "narration": "Autoavaliação rápida. Conte quantos destes você já faz. Tem um lugar único para anotar pendências. Escreve a próxima ação, e não só o projeto. Faz na hora o que leva menos de dois minutos. Reserva um horário fixo para revisar a semana. Se fez menos de dois, sua cabeça ainda trabalha como arquivo.",
+      "on_screen_text": "Quantos você já faz?",
+      "emphasis_words": [
+        "quantos"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "checklist four items",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Tenho um lugar único para anotar pendências",
+        "Escrevo a próxima ação, não só o projeto",
+        "Faço na hora o que leva menos de dois minutos",
+        "Reservo um horário fixo para revisar a semana"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s11_challenge",
+      "type": "challenge",
+      "narration": "Desafio de vinte e quatro horas. Hoje, anote tudo o que vier à cabeça numa única lista. Depois, escolha cinco itens e escreva a próxima ação de cada um. Faça já o que leva menos de dois minutos. Não precisa de aplicativo novo. Papel e caneta bastam. Amanhã, conte quantas pendências saíram da sua cabeça.",
+      "on_screen_text": "Desafio de vinte e quatro horas",
+      "emphasis_words": [
+        "cinco itens",
+        "próxima ação"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "notebook pen list",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s12_recap",
+      "type": "recap",
+      "narration": "Lembra da pergunta do início? Por que quase ninguém chega à mente como água? Porque o método depende da revisão semanal, e é nela que muita gente desiste. Resumindo. Capturar tira as pendências da cabeça. Esclarecer transforma cada uma em próxima ação. A regra dos dois minutos resolve o que é rápido. Organizar dá um lugar a cada coisa. A revisão mantém você confiando no sistema. No fim, Allen quer que a mente volte a ter ideias, e não a guardar lembretes.",
+      "on_screen_text": "Cinco passos, uma mente leve",
+      "emphasis_words": [
+        "revisão semanal",
+        "mente como água"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "five steps path",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s13_cta",
+      "type": "cta",
+      "narration": "Agora conte nos comentários. Qual pendência está ocupando mais espaço na sua cabeça hoje? Escreva a próxima ação dela. No próximo vídeo, trazemos mais um livro para você aplicar em poucos minutos.",
+      "on_screen_text": "Qual pendência pesa mais?",
+      "emphasis_words": [
+        "comentários"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "comment bubble book",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short_quiz",
+      "title": "Qual é a próxima ação? Teste o método de David Allen #shorts",
+      "hook_narration": "Só 1 entre 3 respostas é uma tarefa de verdade. Qual?",
+      "hook_text": "Qual é a próxima ação?",
+      "scene_ids": [
+        "s6_quiz"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short_esclarecer",
+      "title": "Por que sua tarefa trava e como destravar com um verbo #shorts",
+      "hook_narration": "Sua tarefa trava porque ela ainda não virou uma ação.",
+      "hook_text": "Projeto trava. Ação destrava.",
+      "scene_ids": [
+        "s5_idea_esclarecer"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Getting_Things_Done",
+    "https://gettingthingsdone.com"
+  ],
+  "personal_take": "O ponto forte do livro é transformar a sensação difusa de sobrecarga num fluxo concreto, com hábitos fáceis de testar. A pergunta qual é a próxima ação e a regra dos dois minutos rendem mesmo para quem não adota o resto. A crítica mais comum é que o sistema completo exige muita manutenção, com várias listas que muita gente monta e abandona. Resenhas também dizem que o livro é mais longo do que precisa, que parte dos exemplos remete ao escritório do início dos anos dois mil e que o método ajuda pouco a decidir prioridades. Na nossa leitura, vale mais para quem tem muitos compromissos e vive esquecendo ou travando, e menos para quem já tem uma rotina enxuta ou busca motivação e filosofia de vida.",
+  "thumbnail_text": "Mente como água"
+}

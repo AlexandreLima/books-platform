@@ -1,0 +1,95 @@
+slug: a-arte-de-fazer-acontecer
+title: A Arte de Fazer Acontecer
+author: David Allen
+year: 2001
+category: produtividade
+notes: '- A mente serve para ter ideias, não para guardar pendências. Allen propõe
+  tirar tudo da cabeça e colocar num sistema externo em que você confie, para reduzir
+  a ansiedade e o esquecimento.
+
+  - O método tem cinco passos: capturar, esclarecer, organizar, refletir e engajar.
+  Tudo o que pede sua atenção cai numa caixa de entrada e é processado em sequência.
+
+  - Esclarecer é decidir o que cada item significa e qual é a próxima ação física
+  concreta. "Resolver o projeto" trava, mas "ligar para o contador" destrava.
+
+  - Regra dos dois minutos: se a ação leva menos de dois minutos, faça na hora. Registrar
+  e revisitar depois custaria mais tempo do que simplesmente executar.
+
+  - Cada coisa tem seu lugar. O calendário guarda só o que tem dia e hora. O resto
+  vai para listas de próximas ações por contexto, projetos, "aguardando" e "algum
+  dia/talvez".
+
+  - A revisão semanal sustenta o sistema. Sem ela, você deixa de confiar nas listas
+  e volta a guardar tudo de cabeça, e o método perde a razão de existir.
+
+  - O objetivo final é a "mente como água", uma metáfora das artes marciais: responder
+  com clareza ao que aparece, sem ansiedade nem sensação de ter esquecido algo.
+
+  '
+personal_take: 'O ponto forte é transformar a sensação difusa de sobrecarga num fluxo
+  concreto, com hábitos fáceis de testar. A pergunta "qual é a próxima ação?" e a
+  regra dos dois minutos rendem mesmo para quem não adota o resto. A crítica mais
+  comum é que o sistema completo exige muita manutenção, com várias listas que muita
+  gente monta e abandona. Resenhas também dizem que o livro é mais longo do que precisa,
+  que parte dos exemplos remete ao escritório do início dos anos 2000 e que o método
+  ajuda pouco a decidir prioridades. Vale mais para quem tem muitos compromissos e
+  vive esquecendo ou travando, e menos para quem já tem uma rotina enxuta ou busca
+  motivação e filosofia de vida.
+
+  '
+affiliate_link: null
+buy_link: https://www.amazon.com.br/dp/8543102812
+cover_palette:
+  background: '#013F72'
+  primary: '#FAA21D'
+  accent: '#FFFFFF'
+cover_asin: '8543102812'
+show_cover: null
+public_domain: false
+content_origin: ai_draft
+sources:
+- https://en.wikipedia.org/wiki/Getting_Things_Done
+- https://gettingthingsdone.com/about/
+- https://resources.rework.com/libraries/history-of-productivity/history-of-getting-things-done
+- https://sextante.com.br/livros/a-arte-de-fazer-acontecer-guia-pratico/
+- https://www.travessa.com.br/a-arte-de-fazer-acontecer-estrategias-para-aumentar-a-produtividade-e-reduzir-o-estresse/artigo/f25e8444-a0ac-4888-bb08-f10fb81b1676
+- https://leitura.com.br/a-arte-de-fazer-acontecer-o-metodo-gtd---getting-things-done-L999-9788543102818
+- https://gettingthingsdone.com/2020/05/the-two-minute-rule-2/
+- https://www.anselme.com.br/2021/11/01/resenha-do-a-arte-de-fazer-acontecer/
+- https://grahammann.net/book-notes/getting-things-done-david-allen
+- https://self-development.org/book/getting-things-done/
+- https://mindmapjournal.com/book-summaries/productivity-book-summaries/getting-things-done-by-david-allen-summary/
+- https://pettycash.substack.com/p/getting-things-done-by-david-allen
+- https://alanspicer.com/getting-things-done-review-and-summary/
+- https://www.lesswrong.com/posts/ttN9JCPKRqzzEySXQ/book-review-getting-things-done
+- https://osaberdigital.com.br/wp-content/uploads/2024/11/A-arte-de-fazer-acontecer-David-Allen.pdf
+uncertainties:
+- 'Ambiguidade: a Sextante também publica "A arte de fazer acontecer: Guia prático",
+  obra diferente com lições curtas sobre os mesmos cinco passos. Foi escolhido o livro
+  principal, o mais conhecido.'
+- Existe outro livro em inglês chamado "Getting Things Done", de Edwin Bliss. Não
+  afeta a edição brasileira, mas convém não misturar na pesquisa.
+- 'Cores da capa da edição brasileira: não vi a capa nem encontrei descrição confiável,
+  por isso cover_palette ficou vazio.'
+- Não confirmei se houve edição brasileira anterior à da Sextante de 2015.
+- Número de capítulos e de páginas não confirmado. Travessa e Touché divergem (352
+  e 320 páginas) e a leitura.com indica 2016 como ano da edição.
+- A citação da Time ("o livro de autoajuda para negócios que define sua época") vem
+  do site da empresa do autor e não foi verificada na revista.
+- Não achei crítica de veículo jornalístico de grande porte. As ressalvas vêm de blogs,
+  resenhas e Goodreads. A Wikipédia cita a The New Yorker, mas não li o artigo.
+- Não confirmei a data de nascimento do autor nem se está vivo. public_domain=false
+  se apoia na tradução de 2015 e na ausência de registro de morte.
+- Não verifiquei no texto da Sextante os termos em português "algum dia/talvez" e
+  "aguardando". Vieram de resumos e resenhas.
+- Ano de 2001 confirmado por Wikipédia e site oficial. A data da brochura da Penguin
+  (2003) vem de fonte secundária (Rework).
+- O PDF do osaberdigital.com.br não é fonte oficial. Usei-o só para a ficha técnica
+  (Copyright 2001, 2015).
+target_minutes: 7
+angle_hint: 'Abrir com uma cena de sobrecarga, como a cabeça cheia de pendências às
+  23h, ou com o custo de carregar tudo de memória, e então mostrar o fluxo de cinco
+  passos com foco na próxima ação e na regra dos dois minutos. Evitar o tom de lista
+  genérica de dicas de produtividade e não vender o sistema inteiro como obrigatório:
+  apresentar o núcleo e avisar que o método completo dá trabalho.'
