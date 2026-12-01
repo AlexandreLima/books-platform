@@ -79,8 +79,9 @@ book_link:
 automation:
   release: scheduled        # scheduled: sobe privado e agenda a publicação (janela de veto no YouTube Studio)
                             # private: só sobe privado (você publica) · none: não sobe, deixa o vídeo em out/
-  publish_time: "12:00"     # horário da publicação agendada
-  publish_delay_days: 1     # 1 = no dia seguinte à produção (tempo para vetar)
+  publish_time: "07:00"     # horário da publicação agendada (os dois vídeos do dia)
+  publish_delay_days: 0     # 0 = no mesmo dia (gerado às 05:00, no ar às 07:00) · 1 = dia seguinte (mais tempo para vetar)
+  min_lead_minutes: 15      # se o vídeo ficar pronto depois do horário, publica daqui a esse tempo (o YouTube recusa publishAt no passado)
   timezone: America/Sao_Paulo
   shorts: true              # envia também os Shorts (mesmo horário)
   max_script_attempts: 2    # roteiros gerados por dia antes de marcar o livro como Bloqueado

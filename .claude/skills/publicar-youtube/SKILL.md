@@ -6,7 +6,7 @@ argument-hint: "<slug>"
 
 # Publicar no YouTube
 
-> No pipeline diário (`lem daily`, GitHub Actions), o upload é automático: privado com `publishAt` no dia seguinte às 12h (janela de veto, `automation.release: scheduled`). Esta skill é para uploads avulsos.
+> No pipeline diário (`lem daily`, GitHub Actions), o upload é automático: privado com `publishAt` às 07h do mesmo dia (janela de veto, `automation.release: scheduled`). Esta skill é para uploads avulsos.
 
 ## Checklist antes do upload
 - [ ] `out/video.mp4`, `out/short-*.mp4`, `out/thumb-*.png` e `out/metadata.json` existem

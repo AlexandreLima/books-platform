@@ -5,8 +5,8 @@ name: Instagram
 # impede o upload do YouTube. Tempo típico: 1–3 min por execução.
 on:
   schedule:
-    - cron: "40 15 * * *" # 12:40 em Brasília, depois de o vídeo da VPS ficar público (12:00)
-    - cron: "40 21 * * *" # 18:40 em Brasília, depois de o vídeo do GitHub ficar público (18:00)
+    - cron: "40 10 * * *" # 07:40 em Brasília: os dois vídeos ficam públicos às 07:00 e os posts vencem às 07:30
+    - cron: "40 11 * * *" # 08:40: repescagem, se um vídeo ficou pronto depois das 07:00 e foi ao ar mais tarde
   workflow_dispatch:
 
 permissions:

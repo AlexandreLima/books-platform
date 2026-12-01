@@ -18,8 +18,8 @@ pipeline/            Python (uv): CLI `lem`, modelos, etapas, providers
 renderer/            Remotion 4 (React/TS): MainVideo, Short, Thumbnail, Carousel, Story (Instagram)
   src/schema.ts      espelho zod de Timeline (manter em sincronia com models.py)
 projects/<slug>/     book.yaml, script.json (versionados) + audio/, out/ (ignorados)
-.github/workflows/   ci.yml · video-diario.yml (lem daily todo dia às 06:00 de Brasília)
-                     · instagram.yml (lem instagram publish às 12:40)
+.github/workflows/   ci.yml · video-diario.yml (2 vídeos em sequência às 05:00 de Brasília, no ar às 07:00)
+                     · instagram.yml (lem instagram publish às 07:40)
 .claude/skills/      fluxos: /video-diario /novo-livro /gerar-roteiro /revisar-conformidade
                      /produzir-video /criar-shorts /metadados-youtube /publicar-youtube
                      /analisar-metricas /implementar-milestone
@@ -42,7 +42,7 @@ projects/<slug>/     book.yaml, script.json (versionados) + audio/, out/ (ignora
 - Etapas idempotentes: artefatos em `projects/<slug>/`, cache por hash do input. Custos registrados com `lem.cost.record`.
 - **Portão de aprovação:** nada após `script` roda sem `status: approved` (`require_approved`). Só dois caminhos aprovam: `lem approve` (checklist humano, `approved_by: human`) ou a revisão automática de conformidade sem bloqueios (`lem approve --auto` / `lem daily`, `approved_by: auto:compliance`). Nenhum agente ou skill edita `approved` à mão nem ignora um `blocker`.
 - **Instagram nunca bloqueia o YouTube:** roda depois do upload, isolado (`continue-on-error`, workflow próprio); falha só avisa. Sem `IG_ACCESS_TOKEN` se desliga.
-- **Publicação:** o upload é sempre `private`. No `lem daily` ele sai agendado (`publishAt`, dia seguinte às 12h de Brasília) e o usuário pode vetar no YouTube Studio; nunca publique como `public` direto por código.
+- **Publicação:** o upload é sempre `private`. No `lem daily` ele sai agendado (`publishAt`, 07h de Brasília do mesmo dia) e o usuário pode vetar no YouTube Studio; nunca publique como `public` direto por código.
 - Vídeo com link de afiliado precisa da declaração "Como Associado da Amazon, ganho com compras qualificadas"; narração por IA sempre com `containsSyntheticMedia` e aviso na descrição.
 - Livro criado só pelo nome = `content_origin: ai_draft`: notas e análise geradas por pesquisa, com `sources`. A opinião é **do canal**; nunca invente leitura ou experiência pessoal do apresentador.
 - O roteiro precisa de `personal_take`, 3–5 ideias, quiz, self_check/challenge, recap antes do cta, `title_hook`, palavras dentro da faixa `target_minutes` (5→750–900 … 8→1.200–1.350) e ≤ 2 citações curtas. Roteiros `schema_version: "1.0"` (3–5 min, 450–750 palavras) continuam válidos como histórico. Tudo isso é validado em `models.py`.

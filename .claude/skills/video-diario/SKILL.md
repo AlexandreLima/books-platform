@@ -12,7 +12,7 @@ Guia completo: `docs/05-automacao-diaria.md`. Delegue a condução ao agente **o
 1. `cd pipeline && uv run lem info`: precisa mostrar `mode=low_cost` (Claude + Azure).
 2. `uv run lem backlog check` e `uv run lem daily --dry-run` (mostra o livro do dia).
 3. `uv run lem daily` (ou `--book "<nome>"` para um livro fora do backlog).
-   - Agendado: o GitHub Actions roda sozinho às 06:00 (Brasília) (`.github/workflows/video-diario.yml`, ~15–25 min). Para rodar agora na nuvem: `gh workflow run video-diario.yml [-f book="<nome>"]`.
+   - Agendado: o GitHub Actions roda sozinho às 05:00 (Brasília), dois vídeos em sequência (`.github/workflows/video-diario.yml`, ~25–40 min cada). Para rodar agora na nuvem: `gh workflow run video-diario.yml [-f book="<nome>"]`.
 4. Relate: livro, resultado (Agendado/Bloqueado), links, horário da publicação e custo (`projects/<slug>/cost.json`).
 
 ## Backlog (GitHub Project "books platform project")
@@ -25,4 +25,4 @@ Guia completo: `docs/05-automacao-diaria.md`. Delegue a condução ao agente **o
 3. Depois de corrigir, mova o item para "Em produção" (ou rode `lem daily --book`).
 
 ## Janela de veto
-O vídeo sobe privado e agendado para o dia seguinte às 12h. Para vetar: YouTube Studio → vídeo → Visibilidade → Privado. Nunca publique como público por código.
+O vídeo sobe privado e agendado para as 07h do mesmo dia. Para vetar: YouTube Studio → vídeo → Visibilidade → Privado. Nunca publique como público por código.
