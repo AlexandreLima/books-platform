@@ -65,6 +65,13 @@ youtube:
   synthetic_media: true   # marcar conteúdo alterado/sintético quando usar voz de IA realista
   paid_promotion_with_affiliate: true   # com link de afiliado, marca "inclui promoção paga" no upload
 
+# --- Link do livro na Amazon (descrição do vídeo, Shorts e legendas do Instagram) ---------------------
+# Link comum (sem afiliado) manda o público para a loja sem comissão. Desligado em 01/12/2026 até o
+# Alexandre ser aprovado no Amazon Associados; troque para true quando quiser o link comum de volta.
+book_link:
+  common: false             # link comum da Amazon (amazon.com.br/dp/...) vindo do card do livro
+  affiliate: true           # link de afiliado (amzn.to / tag=), sempre com a declaração de Associado
+
 # --- Vídeo diário automático (lem daily) ------------------------------------------------------
 automation:
   release: scheduled        # scheduled: sobe privado e agenda a publicação (janela de veto no YouTube Studio)

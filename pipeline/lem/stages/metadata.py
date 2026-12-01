@@ -21,7 +21,7 @@ from typing import Any
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from ..config import PROMPTS_DIR, ROOT, load_config, project_dir
+from ..config import PROMPTS_DIR, ROOT, book_links, load_config, project_dir
 from ..io import load_book, require_approved, write_json
 from ..models import TITLE_MAX, MetadataDraft, Script, Timeline
 from ..providers.llm import get_llm
@@ -255,7 +255,9 @@ def run(slug: str, *, cfg: dict[str, Any] | None = None, llm=None) -> MetadataRe
     else:
         write_json(draft_path, json.loads(draft.model_dump_json()))
 
-    affiliate = script.affiliate_link or _book_field(slug, "affiliate_link")
+    affiliate, buy_link = book_links(
+        cfg, script.affiliate_link or _book_field(slug, "affiliate_link"), _book_field(slug, "buy_link")
+    )
     library = ROOT / cfg.get("music", {}).get("library", "assets/music")
     channel = cfg.get("youtube", {}).get("channel_handle")
     metadata = compose(
@@ -266,7 +268,7 @@ def run(slug: str, *, cfg: dict[str, Any] | None = None, llm=None) -> MetadataRe
         music=music_credit(tl, library),
         channel=channel,
         category=_book_field(slug, "category"),
-        buy_link=_book_field(slug, "buy_link"),
+        buy_link=buy_link,
     )
     path = out / "metadata.json"
     write_json(path, metadata)
