@@ -1,0 +1,22 @@
+{
+  "slug": "micro-habitos",
+  "phase": "final",
+  "at": "2026-12-01T00:10:28+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Metadados, título, thumbnail e descrição batem com o conteúdo do vídeo. A narração por IA está declarada e o link da Amazon é comum, sem preço, desconto ou uso da marca. Nada impede a publicação; há só duas melhorias recomendadas.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "\"A palavra-chave é Micro-hábitos, livro de BJ Fogg.\" (descrição)",
+      "fix": "Remova essa frase de otimização de busca; o título e o parágrafo seguinte já deixam o tema claro."
+    },
+    {
+      "policy": "YouTube: conteúdo inautêntico",
+      "severity": "warning",
+      "evidence": "Ângulo \"começar pequeno e ancorar em uma rotina\" próximo ao de Hábitos Atômicos (\"hábitos duram quando começam pequenos demais\"), e hook com a mesma estrutura \"Em poucos minutos, você vê...\".",
+      "fix": "Reforce na descrição o que o vídeo traz de próprio (diagnóstico B=MAP, os cinco elos da habilidade, quiz e análise crítica) e varie a estrutura do hook em próximos vídeos."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+slug: micro-habitos
+title: 'Micro-hábitos: Pequenas mudanças que mudam tudo'
+author: BJ Fogg
+year: 2019
+category: psicologia comportamental
+notes: '- Um comportamento só acontece quando motivação, habilidade e um gatilho coincidem
+  no mesmo momento; é o Modelo de Comportamento de Fogg (B=MAP), útil para diagnosticar
+  por que algo não aconteceu.
+
+  - A motivação oscila e não é confiável, então o método age sobre o que se controla:
+  deixar o comportamento tão pequeno e fácil que quase não exija motivação.
+
+  - A receita é ancorar o novo hábito em algo que você já faz, no formato ''Depois
+  de [âncora], eu vou [ação minúscula]'', de modo que o gatilho venha de uma rotina
+  existente e não de um horário.
+
+  - Segundo Fogg, são as emoções, mais do que a repetição, que fixam um hábito; por
+  isso a celebração logo após a ação, como um gesto ou uma frase positiva, é a peça
+  central do método.
+
+  - Exemplo do próprio autor: fazer duas flexões depois de ir ao banheiro. Um começo
+  ridiculamente pequeno tende a crescer naturalmente, sem exigir uma mudança brusca
+  de vida.
+
+  - A habilidade tem uma cadeia de cinco elos (tempo, dinheiro, esforço físico, esforço
+  mental e encaixe na rotina); o elo mais fraco mostra onde simplificar o hábito.
+
+  - A autocrítica atrapalha: o livro propõe medir o sucesso pela sensação de ter conseguido,
+  não por culpa ou metas rígidas, e adaptar o hábito em vez de se punir quando ele
+  falha.
+
+  '
+personal_take: 'O ponto forte de Micro-hábitos é transformar uma tese simples, a de
+  que o caminho é facilitar e não se forçar, em um método passo a passo, com o diagnóstico
+  B=MAP e a receita de ancoragem. A crítica mais comum, presente em resenhas de leitores
+  e blogs, é que o livro é longo e repetitivo para uma proposta ''mínima'', com histórias
+  de alunos que parecem enchimento e bastante sobreposição com Hábitos Atômicos. Há
+  também a ressalva de que as bases do método vêm sobretudo da pesquisa do próprio
+  autor, sem avaliação independente que eu tenha encontrado. Vale mais para quem quer
+  um método prático e gentil para começar um hábito e já fracassou com metas grandes;
+  vale menos para quem busca evidência científica independente.
+
+  '
+affiliate_link: null
+buy_link: https://www.amazon.com.br/dp/8595086885
+cover_palette:
+  background: '#FFFFFF'
+  primary: '#06A3D8'
+  accent: '#ADCB3D'
+cover_asin: '8595086885'
+show_cover: null
+public_domain: false
+content_origin: ai_draft
+sources:
+- https://www.amazon.com.br/Micro-h%C3%A1bitos-B-J-Fogg-ebook/dp/B085LTXB7H
+- https://www.martinsfontespaulista.com.br/micro-habitos-905206/p?idsku=905206
+- https://en.wikipedia.org/wiki/B._J._Fogg
+- https://goodreads.com/book/show/59428416-tiny-habits
+- https://openlibrary.org/works/OL20641940W/Tiny_Habits
+- https://www.getabstract.com/pt/resumo/micro-habitos/48036
+- https://www.tosummarise.com/book-summary-tiny-habits-by-bj-fogg/
+- https://tinyhabitsacademy.com/fogg-behavior-model/
+- https://www.getstoryshots.com/books/tiny-habits-summary/
+- https://booktrib.com/2019/12/31/tiny-habits-for-the-new-year/
+- https://readingraphics.com/book-summary-tiny-habits/
+- https://hardcover.app/books/tiny-habits/reviews
+- https://bookofthe.day/book/tiny-habits-the-small-changes-that-change-everything-bj-fogg-phd
+- https://www.writingsofamidlifeman.com/2020/09/30/tiny-habits-a-book-review/
+- https://www.goodreads.com/questions/1664726-i-see-a-lot-of-fairly-low-reviews-for-this
+- https://expandbeyondyourself.com/tiny-habits-book-review/
+uncertainties:
+- 'Cores da capa da edição brasileira não verificadas: não encontrei descrição confiável
+  e a busca falhou por limite da ferramenta, então cover_palette ficou vazio.'
+- Número de capítulos e sumário exato não confirmados; só vi que há apêndices, entre
+  eles 300 'receitas' de micro-hábitos e 100 formas de celebrar (readingraphics.com).
+- Data da edição brasileira diverge entre as fontes (31/03/2020 na Amazon, 12–13/04/2020
+  em livrarias).
+- 'Número de páginas varia conforme o catálogo: 336 na edição brasileira; a original
+  aparece com 296, 306 ou 320.'
+- O número de 'mais de 40 mil pessoas' vem da sinopse da editora (autodeclarado);
+  o getAbstract diz '400 mil', provavelmente erro de digitação; nenhum dos dois foi
+  confirmado de forma independente.
+- Não encontrei crítica de veículo de peso nem avaliação independente da eficácia
+  do método; as ressalvas vêm de resenhas de leitores e blogs. O comentário no Goodreads
+  de que Fogg cita quase só a própria pesquisa e usa o livro para vender cursos é
+  opinião de leitor, não fato verificado.
+- A tese de que a repetição não cria hábito é defendida em tom enfático pelo livro;
+  não verifiquei se a literatura científica a sustenta. No roteiro, apresentar como
+  posição de Fogg e não como fato estabelecido.
+- 'Ambiguidade de título leve: não encontrei outro livro conhecido chamado ''Micro-hábitos'',
+  mas termos parecidos aparecem em outras obras e artigos que não pesquisei.'
+- 'Fontes de baixa autoridade: a maioria é de varejo, resumos e resenhas de leitores;
+  as mais sólidas são Wikipédia, Open Library/Goodreads (data original), Amazon e
+  Martins Fontes (metadados brasileiros) e getAbstract (resumo editorial).'
+target_minutes: 7
+angle_hint: 'Abrir com o custo de ignorar o problema: o ciclo de metas grandes que
+  falham e geram culpa; depois apresentar a inversão do livro, em que o problema não
+  é força de vontade, e sim o desenho do hábito. Evitar tom de lista genérica e redundância
+  com Hábitos Atômicos, destacando o ângulo próprio de celebração/emoção e B=MAP.'

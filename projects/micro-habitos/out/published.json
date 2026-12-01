@@ -1,0 +1,20 @@
+{
+  "main": {
+    "video_id": "gCSSrgfaPNs",
+    "url": "https://youtu.be/gCSSrgfaPNs",
+    "privacy": "private",
+    "publish_at": "2026-12-01T15:00:00Z"
+  },
+  "short1": {
+    "video_id": "0yqS_hqnesc",
+    "url": "https://youtu.be/0yqS_hqnesc",
+    "privacy": "private",
+    "publish_at": "2026-12-01T15:00:00Z"
+  },
+  "short2": {
+    "video_id": "e0GUeey7IUA",
+    "url": "https://youtu.be/e0GUeey7IUA",
+    "privacy": "private",
+    "publish_at": "2026-12-01T15:00:00Z"
+  }
+}

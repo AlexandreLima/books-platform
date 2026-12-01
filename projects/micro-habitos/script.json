@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "Micro-hábitos: Pequenas mudanças que mudam tudo",
+    "author": "BJ Fogg",
+    "year": 2019
+  },
+  "angle": "Como começar um hábito sem depender de motivação, usando o método de micro-hábitos de BJ Fogg: tornar a ação minúscula, ancorá-la em uma rotina e celebrar na hora.",
+  "title_hook": "comece sem motivação",
+  "theme_id": "warm-editorial",
+  "target_minutes": 7,
+  "target_duration_s": 450,
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "narration": "Sua motivação vai falhar, e o método de BJ Fogg conta com isso. Em poucos minutos, você vê como começar um hábito sem depender dela.",
+      "on_screen_text": "Ridiculamente pequeno funciona",
+      "emphasis_words": [
+        "motivação",
+        "falhar"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "tiny seed growing",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s2",
+      "type": "context",
+      "narration": "BJ Fogg propõe que você faça duas flexões depois de ir ao banheiro. Só isso. Parece pouco demais para mudar alguma coisa. Mas é o exemplo que o próprio autor usa para mostrar como um começo ridiculamente pequeno tende a crescer sozinho. Então fica uma pergunta. Por que algo tão pequeno pode vencer uma meta ambiciosa? E qual peça do método o autor considera central, mesmo parecendo detalhe? A resposta vem no fim do vídeo. O livro é Micro-hábitos, de BJ Fogg, publicado em dois mil e dezenove. O método se apoia sobretudo na pesquisa do próprio autor.",
+      "on_screen_text": "Duas flexões. Só isso?",
+      "emphasis_words": [
+        "duas flexões",
+        "pergunta"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "person bathroom door push-up",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s3",
+      "type": "idea",
+      "narration": "Para entender por que o pequeno funciona, comece pelo modelo de Fogg, o B igual a M A P. Um comportamento só acontece quando três coisas coincidem no mesmo momento. Motivação, habilidade e um gatilho. Pense em quem quer estudar inglês e nunca estuda. Talvez falte um gatilho. Ninguém lembra, na hora certa, de abrir o aplicativo. Ou falta habilidade, porque a aula de uma hora não cabe na terça-feira cheia. Mas o modelo serve para diagnosticar, não para se culpar. Portanto, quando o hábito não acontece, pergunte qual das três peças está faltando, antes de concluir que falta disciplina.",
+      "on_screen_text": "B = MAP",
+      "emphasis_words": [
+        "motivação",
+        "habilidade",
+        "gatilho"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "three overlapping circles",
+        "layout": "list-reveal"
+      },
+      "chapter": "O modelo B igual a M A P",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s4",
+      "type": "story",
+      "narration": "Imagine a Marina, que promete correr uma hora toda manhã. Na primeira semana, a motivação está alta e ela cumpre. Na terceira, chove, ela dorme mal e pula um dia. Pula outro. Então vem a culpa, e a culpa piora tudo. Pelo modelo de Fogg, a meta pedia muita habilidade e dependia de uma motivação que acabou. Portanto, o plano falhou sem que a Marina tivesse falhado. A saída é reduzir o hábito a algo que ela faria até num dia ruim.",
+      "on_screen_text": "O plano falhou, não ela",
+      "emphasis_words": [
+        "culpa",
+        "plano"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "rainy window running shoes",
+        "layout": "full-bleed"
+      },
+      "chapter": "Quando a meta é grande demais",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s5",
+      "type": "idea",
+      "narration": "Esse é o problema central. A motivação oscila e não dá para confiar nela. Portanto, o método age sobre o que você controla. Deixe o hábito tão pequeno que quase não exija vontade. Depois, ancore o hábito em algo que você já faz. A fórmula é simples. Depois de uma âncora, eu vou fazer uma ação minúscula. Por exemplo, depois de colocar a água do café para esquentar, eu vou abrir o livro numa página. Outro exemplo. Depois de sentar no ônibus, eu vou respirar fundo três vezes. O gatilho deixa de ser o relógio e passa a ser a sua rotina. Ela já acontece todo dia, então o lembrete vem de graça.",
+      "on_screen_text": "Depois de ___, eu vou ___",
+      "emphasis_words": [
+        "âncora",
+        "minúscula"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "anchor linked to habit",
+        "layout": "split-right"
+      },
+      "chapter": "A receita da ancoragem",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s6",
+      "type": "quiz",
+      "narration": "Hora de testar. Pause o vídeo e responda. Qual destas é a melhor receita de hábito, segundo Fogg? A, ler dez páginas todo dia às sete da noite. B, depois de escovar os dentes, ler uma frase. C, ler sempre que bater a vontade.",
+      "on_screen_text": "Qual é a melhor receita?",
+      "emphasis_words": [
+        "Pause",
+        "responda"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "three answer cards",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Qual destas é a melhor receita de hábito, segundo Fogg?",
+        "options": [
+          "Ler dez páginas todo dia às sete da noite",
+          "Depois de escovar os dentes, ler uma frase",
+          "Ler sempre que bater a vontade"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A resposta é B. Ela tem uma âncora que já existe, uma ação minúscula e não depende de motivação. A opção A depende de horário e de esforço grande. A C depende da vontade, justamente o que oscila. Se a frase parecer pequena demais, é de propósito."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s7",
+      "type": "idea",
+      "narration": "Agora vem a peça que o autor considera central. Segundo Fogg, o que fixa um hábito são as emoções, mais do que a repetição. Essa é a posição dele, e não um fato estabelecido. Na prática, a celebração vem logo depois da ação. Pode ser um gesto, um sorriso ou uma frase positiva. Parece bobagem. Mas é nesse instante que você liga a ação a uma sensação boa. Se a celebração parecer artificial no começo, escolha um gesto que combine com você. Portanto, termine as flexões e comemore na hora. Não espere o resultado aparecer no espelho.",
+      "on_screen_text": "Celebre na hora",
+      "emphasis_words": [
+        "celebração",
+        "emoções"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "raised fist celebration",
+        "layout": "center-burst"
+      },
+      "chapter": "A celebração",
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s8",
+      "type": "idea",
+      "narration": "Mas e se o hábito mínimo ainda assim não acontecer? Fogg descreve a habilidade como uma cadeia de cinco elos. Tempo, dinheiro, esforço físico, esforço mental e encaixe na rotina. O elo mais fraco mostra onde simplificar. Imagine que você quer correr de manhã e nunca sai de casa. O tempo cabe e o dinheiro não pesa. O elo fraco é o esforço mental de achar a roupa e decidir o trajeto. Portanto, deixe o tênis e a roupa separados na noite anterior. Você não aumentou a motivação, você tirou o atrito do caminho. Isso vale para qualquer hábito. Se falta dinheiro, procure a versão gratuita. Se falta tempo, encurte a ação. Se falta encaixe, mude a âncora.",
+      "on_screen_text": "O elo mais fraco",
+      "emphasis_words": [
+        "cinco elos",
+        "elo mais fraco"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "chain with weak link",
+        "layout": "list-reveal"
+      },
+      "chapter": "Os cinco elos da habilidade",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s9",
+      "type": "idea",
+      "narration": "Na nossa leitura, o ponto forte do livro é transformar uma tese simples em método. A tese é que o caminho passa por facilitar o hábito. O diagnóstico e a ancoragem dão o passo a passo. Mas há ressalvas. A crítica mais comum entre leitores é que o livro é longo e repetitivo para uma proposta mínima. Há histórias de alunos que parecem enchimento e bastante sobreposição com Hábitos Atômicos. Além disso, as bases vêm sobretudo da pesquisa do próprio autor, sem avaliação independente que encontramos. Vale mais para quem já fracassou com metas grandes. Vale menos para quem busca evidência científica independente.",
+      "on_screen_text": "Pontos fortes e ressalvas",
+      "emphasis_words": [
+        "repetitivo",
+        "independente"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "balance scale pros cons",
+        "layout": "split-left"
+      },
+      "chapter": "A análise do canal",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s10",
+      "type": "self_check",
+      "narration": "Faça um teste rápido. Conte quantas destas frases descrevem você. Um, você começa com metas grandes e depende de vontade. Dois, você escolhe um horário em vez de uma âncora. Três, você se critica quando falha, em vez de ajustar o hábito. Quanto mais frases, mais o método de Fogg combina com você. O livro propõe medir o sucesso pela sensação de ter conseguido. Culpa e metas rígidas ficam de fora.",
+      "on_screen_text": "Quantas frases são suas?",
+      "emphasis_words": [
+        "âncora",
+        "ajustar"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "checklist with ticks",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Começo com metas grandes e dependo de vontade",
+        "Escolho um horário em vez de uma âncora",
+        "Me critico quando falho em vez de ajustar o hábito"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s11",
+      "type": "challenge",
+      "narration": "Agora, o desafio de vinte e quatro horas. Escolha uma âncora que acontece todo dia sem falta. Escreva a frase com uma ação que leve poucos segundos. Por exemplo, depois de servir o café, beber um copo de água. Faça hoje, e comemore na hora. Amanhã, se esquecer, ajuste a âncora em vez de se punir.",
+      "on_screen_text": "Desafio de 24 horas",
+      "emphasis_words": [
+        "âncora",
+        "comemore"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "clock twenty four hours",
+        "layout": "big-number"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s12",
+      "type": "recap",
+      "narration": "Voltando à pergunta do início. Duas flexões depois do banheiro tendem a funcionar. O gatilho vem de uma rotina e a ação quase não exige vontade. E a peça central é a celebração, que fixa o hábito pela emoção, segundo Fogg. Resumindo. Primeiro, motivação, habilidade e gatilho precisam coincidir. Segundo, a motivação oscila, então deixe o hábito minúsculo. Terceiro, ancore em algo que você já faz. Quarto, celebre logo depois. Quinto, ache o elo mais fraco e simplifique. Por fim, quando falhar, ajuste o hábito em vez de se punir.",
+      "on_screen_text": "Pequeno, ancorado, celebrado",
+      "emphasis_words": [
+        "celebração",
+        "ancore"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "steps staircase small",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s13",
+      "type": "cta",
+      "narration": "Agora é com você. Qual âncora você vai usar no seu primeiro micro-hábito? Escreva a frase completa nos comentários, no formato depois de, eu vou. Assim você já treina o método. O próximo livro do canal já está na fila. Inscreva-se para receber o resumo. Se conhece alguém que desistiu de uma meta grande, envie este vídeo para essa pessoa.",
+      "on_screen_text": "Qual é a sua âncora?",
+      "emphasis_words": [
+        "âncora",
+        "comentários"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "comment speech bubble",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short1",
+      "title": "Qual frase cria um hábito de verdade? Teste do método BJ Fogg #shorts",
+      "hook_narration": "Só uma destas três frases cria um hábito. Qual?",
+      "hook_text": "Qual cria um hábito?",
+      "scene_ids": [
+        "s6"
+      ],
+      "cta_narration": "O resumo completo de Micro-hábitos está no canal."
+    },
+    {
+      "id": "short2",
+      "title": "O que realmente fixa um hábito, segundo BJ Fogg #shorts",
+      "hook_narration": "A peça que fixa um hábito, segundo Fogg, não é a repetição.",
+      "hook_text": "Não é a repetição",
+      "scene_ids": [
+        "s7"
+      ],
+      "cta_narration": "O resumo completo de Micro-hábitos está no canal."
+    }
+  ],
+  "sources": [
+    "https://readingraphics.com",
+    "https://www.getabstract.com",
+    "https://www.martinsfontespaulista.com.br"
+  ],
+  "personal_take": "Na análise do canal, o ponto forte de Micro-hábitos é transformar uma tese simples, a de que o caminho é facilitar e não se forçar, em um método passo a passo, com o diagnóstico B igual a M A P e a receita de ancoragem. A crítica mais comum, presente em resenhas de leitores e blogs, é que o livro é longo e repetitivo para uma proposta mínima, com histórias de alunos que parecem enchimento e bastante sobreposição com Hábitos Atômicos. Há também a ressalva de que as bases do método vêm sobretudo da pesquisa do próprio autor, sem avaliação independente que tenhamos encontrado. A tese de que as emoções fixam o hábito mais do que a repetição é a posição de Fogg, não um fato estabelecido. Vale mais para quem quer um método prático e gentil para começar um hábito e já fracassou com metas grandes; vale menos para quem busca evidência científica independente.",
+  "thumbnail_text": "Ridiculamente pequeno"
+}

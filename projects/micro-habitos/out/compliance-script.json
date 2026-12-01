@@ -1,0 +1,28 @@
+{
+  "slug": "micro-habitos",
+  "phase": "script",
+  "at": "2026-11-30T23:53:33+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Roteiro apto a seguir para narração: sem blockers. Atribui a tese de Fogg sobre emoção e repetição ao autor, traz análise crítica própria, quiz e desafio, e fecha o open loop da pergunta inicial no recap. Restam dois ajustes de warning: uma expressão que sugere leitura pessoal e o uso repetitivo de \"Portanto\".",
+  "issues": [
+    {
+      "policy": "YouTube: conteúdo inautêntico/repetitivo",
+      "severity": "warning",
+      "evidence": "tema visual 'warm-editorial' repetido pelo 3º vídeo seguido",
+      "fix": "Escolha outro theme_id para variar a identidade visual."
+    },
+    {
+      "policy": "Honestidade sobre a origem (ai_draft)",
+      "severity": "warning",
+      "evidence": "[s9] \"Na nossa leitura, o ponto forte do livro é transformar uma tese simples em método.\"",
+      "fix": "Trocar por \"Na análise do canal\", expressão já usada no personal_take, para não sugerir que alguém leu o livro."
+    },
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "\"Portanto\" aparece como conector em s3, s4 (duas vezes), s5, s7 e s8, quase sempre no início de frase.",
+      "fix": "Variar a ligação causal (\"por isso\", \"então\", \"e aí\") ou deixar a consequência implícita em parte dos trechos, para o texto soar menos moldado."
+    }
+  ]
+}
