@@ -55,7 +55,7 @@ def main() -> int:
         try:
             path.write_bytes(generate(f"{BASE} Style: {style}", key))
         except urllib.error.HTTPError as e:  # mostra o motivo da OpenAI (a chave nunca aparece no log)
-            print(f"::error::OpenAI respondeu {e.code} em {name}: {e.read().decode(errors='replace')[:600]}")
+            print(f"::error::OpenAI respondeu {e.code} em {name}: {' '.join(e.read().decode(errors='replace').split())[:600]}")
             return 1
         print(f"ok: {path.name} (gpt-image-1, 1536x1024, qualidade medium: ~US$ 0,06)")
     return 0
