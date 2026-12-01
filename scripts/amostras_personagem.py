@@ -52,7 +52,7 @@ def main() -> int:
     for name, style in STYLES.items():
         path = OUT / f"{name}.png"
         path.write_bytes(generate(f"{BASE} Style: {style}", key))
-        print(f"ok: {path.name}")
+        print(f"ok: {path.name} (gpt-image-1, 1536x1024, qualidade medium: ~US$ 0,06)")
     return 0
 
 
