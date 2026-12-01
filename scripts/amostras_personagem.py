@@ -10,6 +10,7 @@ import base64
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -46,12 +47,16 @@ def generate(prompt: str, key: str) -> bytes:
 def main() -> int:
     key = os.environ.get("OPENAI_API_KEY", "").strip()
     if not key:
-        print("Falta o secret OPENAI_API_KEY no repositório (Settings > Secrets and variables > Actions).")
+        print("::error::Falta o secret OPENAI_API_KEY no repositório (Settings > Secrets and variables > Actions).")
         return 1
     OUT.mkdir(parents=True, exist_ok=True)
     for name, style in STYLES.items():
         path = OUT / f"{name}.png"
-        path.write_bytes(generate(f"{BASE} Style: {style}", key))
+        try:
+            path.write_bytes(generate(f"{BASE} Style: {style}", key))
+        except urllib.error.HTTPError as e:  # mostra o motivo da OpenAI (a chave nunca aparece no log)
+            print(f"::error::OpenAI respondeu {e.code} em {name}: {e.read().decode(errors='replace')[:600]}")
+            return 1
         print(f"ok: {path.name} (gpt-image-1, 1536x1024, qualidade medium: ~US$ 0,06)")
     return 0
 
