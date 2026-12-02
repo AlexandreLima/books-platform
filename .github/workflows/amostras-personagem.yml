@@ -4,7 +4,7 @@ name: Amostras de personagem
 on:
   push:
     branches: [claude/amostras-personagem]
-    paths: [scripts/amostras_personagem.py, .github/workflows/amostras-personagem.yml]
+    paths: [scripts/*.py, .github/workflows/amostras-personagem.yml]
 
 permissions:
   contents: write
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: python3 scripts/amostras_personagem.py
+      - run: python3 scripts/figurinos_personagem.py
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       - run: |
