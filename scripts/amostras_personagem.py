@@ -17,17 +17,20 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "previews" / "personagens"
 BASE = (
     "Wide image, two full-body views of the SAME fictional Brazilian man in his early 30s, short dark hair, "
-    "light stubble, plain sky-blue t-shirt and dark jeans, standing side by side on a plain flat dark navy "
+    "plain sky-blue t-shirt and dark jeans, standing side by side on a plain flat dark navy "
     "background (#10141F), nothing else in the scene, no text, no logos. LEFT: tired and frustrated, slumped "
     "shoulders, worried eyebrows, slight frown, a messy pile of unfinished notebooks at his feet. RIGHT: the "
     "same man energetic and confident, big genuine smile, standing tall with one fist raised. Expressive faces "
-    "readable at small size, strong rim light, high contrast, YouTube thumbnail character art. Not a real or "
+    "readable at small size, strong rim light, high contrast, YouTube thumbnail character art, original character design. Not a real or "
     "famous person."
 )
 STYLES = {
-    "realista": "Photorealistic studio photograph, natural skin texture, 50mm lens, soft key light.",
-    "semirrealista": "Semi-realistic digital painting, painterly brush strokes, slightly stylized proportions, "
-    "clean shapes, vibrant colors, like a premium editorial illustration.",
+    "cartoon-plano": "Flat 2D vector cartoon illustration, bold clean shapes, no gradients, thick friendly outlines, "
+    "big expressive eyes, simplified proportions (slightly larger head), limited palette of sky blue (#5BC8FA), "
+    "warm yellow (#F5C451) and navy, like a modern explainer-video character.",
+    "cartoon-rabisco": "Hand-drawn doodle cartoon, black ink marker lines with loose sketchy feel, white skin fill "
+    "and flat spot colors only on the t-shirt (sky blue) and accents (yellow), whiteboard-animation look, very "
+    "expressive simple face.",
 }
 
 
