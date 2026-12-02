@@ -133,6 +133,7 @@ def research(sources):
         sources=sources,
         target_minutes=5,
         angle_hint="Aplicar os princípios a conflitos de trabalho.",
+        outfit="casual",
     )
 
 

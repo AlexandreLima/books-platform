@@ -237,7 +237,9 @@ class Daily:
     def produce(self, slug: str) -> None:
         for stage in ("tts", "align", "timeline", "render", "shorts", "thumbnails"):
             self.log(f"{stage}…")
-            self.stages[stage](slug)
+            result = self.stages[stage](slug)
+            for w in getattr(result, "warnings", None) or []:
+                self.log(f"aviso: {w}")
         self.log("metadata…")
         meta = self.stages["metadata"](slug)
         if getattr(meta, "waiting_for_draft", False):

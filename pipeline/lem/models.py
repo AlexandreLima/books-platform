@@ -42,6 +42,14 @@ def word_budget(target_minutes: int) -> tuple[int, int]:
     return target_minutes * WORDS_PER_MINUTE, (target_minutes + 1) * WORDS_PER_MINUTE
 
 
+# Figurino do personagem das thumbnails (lem/character.py), escolhido pelo tema do livro.
+Outfit = Literal["casual", "treino", "terno", "estrategista", "filosofo", "cientista", "orador"]
+OUTFIT_HELP = (
+    "Figurino do personagem da thumbnail pelo tema: casual (geral), treino (hábitos, saúde, disciplina), terno "
+    "(finanças, carreira, negócios, liderança), estrategista (estratégia, guerra, poder), filosofo (filosofia, "
+    "estoicismo), cientista (psicologia, ciência, cérebro), orador (comunicação, oratória, persuasão)."
+)
+
 TargetMinutes = Field(
     None,
     ge=MIN_TARGET_MINUTES,
@@ -107,6 +115,7 @@ class Book(BaseModel):
     angle_hint: str = Field(
         "", description="Estratégia editorial sugerida pela pesquisa (ângulo, tipo de abertura, o que evitar)."
     )
+    outfit: Outfit | None = Field(None, description=OUTFIT_HELP + " Vazio: casual.")
 
     @property
     def minutes(self) -> int:
@@ -159,6 +168,7 @@ class BookResearch(BaseModel):
         description="1 a 2 frases: ângulo editorial, tipo de abertura (dilema, cena no meio da história, custo de "
         "ignorar o problema) e o que evitar."
     )
+    outfit: Outfit = Field(description=OUTFIT_HELP)
 
     @field_validator("key_ideas")
     @classmethod
@@ -184,6 +194,8 @@ class BookResearch(BaseModel):
                 # faixa escolhida à mão no book.yaml tem prioridade sobre a da pesquisa
                 "target_minutes": book.target_minutes or self.target_minutes,
                 "angle_hint": self.angle_hint,
+                # figurino escolhido à mão no book.yaml tem prioridade sobre o da pesquisa
+                "outfit": book.outfit or self.outfit,
                 # cores escolhidas à mão no book.yaml têm prioridade sobre as da pesquisa
                 "cover_palette": book.cover_palette or self.cover_palette,
             }

@@ -6,6 +6,7 @@ Registre aqui **todo** asset adicionado em `assets/` (música, efeitos, fontes, 
 |---|---|---|---|---|
 | _exemplo_ `music/calm-focus.mp3` | música | YouTube Audio Library | Livre para monetização | Ver a faixa |
 | `renderer/public/sfx/whoosh.wav`, `pop.wav` | efeitos sonoros | Sintetizados pelo projeto (`renderer/scripts/gerar_sfx.py`, ruído e senoides) | Próprios (sem restrição) | Não |
+| `characters/personagem-referencia.png` (e as variações por figurino em `projects/<slug>/images/character.png`) | personagem das thumbnails | Gerado pelo projeto com a API de imagens da OpenAI (gpt-image), 02/12/2026 | Termos da OpenAI: o conteúdo gerado pertence a quem gera, uso comercial permitido | Não (personagem original; o vídeo já é marcado como conteúdo sintético) |
 | Ícones Lucide (`@iconify-json/lucide`, dependência do renderer) | ícones | https://lucide.dev | ISC (uso comercial permitido) | Não |
 
 Fontes recomendadas: Google Fonts (OFL). Ícones: Iconify / Lucide (MIT) / Tabler (MIT). Música: YouTube Audio Library, Pixabay Music.

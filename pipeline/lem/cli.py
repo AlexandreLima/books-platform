@@ -224,6 +224,8 @@ def shorts(
 def thumbnails(slug: str) -> None:
     """M6 — 3 variações de thumbnail (1280x720) em out/thumb-1..3.png, com as cores do tema."""
     report = thumbnails_stage.run(slug)
+    for w in report.warnings:
+        console.print(f"[yellow]aviso:[/] {w}")
     console.print(f"[green]Thumbnails prontas[/] ({report.title!r}):")
     for image in report.images:
         console.print(f"  {image}")

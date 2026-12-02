@@ -36,6 +36,7 @@ def research(**over) -> BookResearch:
         uncertainties=["Não confirmei o número de capítulos."],
         target_minutes=7,
         angle_hint="Abordagem investigativa pelos estudos de caso; diferenciar de Hábitos Atômicos.",
+        outfit="treino",
     )
     data.update(over)
     return BookResearch(**data)

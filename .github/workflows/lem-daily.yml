@@ -38,6 +38,7 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }} # personagem das thumbnails (opcional)
       GH_PROJECT_TOKEN: ${{ secrets.GH_PROJECT_TOKEN }}
       YT_CLIENT_SECRET_FILE: .secrets/client_secret.json
       YT_TOKEN_FILE: .secrets/youtube_token.json
