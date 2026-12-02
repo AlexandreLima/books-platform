@@ -1,0 +1,90 @@
+slug: trabalho-focado
+title: 'Trabalho Focado: Como ter sucesso em um mundo distraído'
+author: Cal Newport
+year: 2016
+category: produtividade
+notes: '- Trabalho focado é a capacidade de se concentrar sem distração numa tarefa
+  mental exigente, habilidade que Newport vê como cada vez mais rara e, ao mesmo tempo,
+  mais valiosa.
+
+  - A qualidade do que você produz depende do tempo gasto multiplicado pela intensidade
+  do foco: poucas horas realmente profundas rendem mais do que um dia picotado por
+  interrupções.
+
+  - Trocar de tarefa deixa um resíduo de atenção, conceito da pesquisadora Sophie
+  Leroy: parte da cabeça fica na tarefa anterior, e por isso checar e-mail no meio
+  de um trabalho difícil custa caro.
+
+  - O livro descreve quatro jeitos de encaixar o trabalho profundo na agenda: monástico,
+  bimodal, rítmico e jornalístico. Para a maioria, o mais viável é o rítmico, com
+  o mesmo horário todo dia.
+
+  - Concentração se treina como um músculo: é preciso aceitar o tédio e evitar pegar
+  o celular a cada pausa, senão a capacidade de sustentar o foco se enfraquece.
+
+  - Segundo as resenhas, o livro propõe avaliar redes sociais e ferramentas digitais
+  pelo benefício real que trazem, e não por conveniência ou medo de ficar de fora.
+
+  - O trabalho raso, como mensagens e logística, deve ter um limite combinado e ser
+  planejado, em vez de ocupar todos os espaços da agenda.
+
+  - Encerre o expediente com um ritual de desligamento: revise pendências, esboce
+  o dia seguinte e declare o trabalho encerrado, para a mente descansar e render mais
+  depois.
+
+  '
+personal_take: 'O ponto forte do livro é transformar uma queixa comum, passar o dia
+  ocupado sem entregar nada, num argumento organizado, com conceitos nomeados e práticas
+  aplicáveis. A crítica mais recorrente nas resenhas é que ele é repetitivo e se estica
+  nos capítulos finais, além de partir do lugar privilegiado de um professor com agenda
+  flexível, dando pouco conselho a quem tem chefe, reuniões e chat para responder.
+  Também há reparos ao tom de tudo ou nada e à predominância de exemplos masculinos.
+  Vale mais para quem faz trabalho de conhecimento com alguma autonomia (estudantes,
+  programadores, escritores, pesquisadores) e menos para quem depende de disponibilidade
+  imediata.
+
+  '
+affiliate_link: null
+buy_link: https://www.amazon.com.br/dp/8550802328
+cover_palette:
+  background: '#DE9627'
+  primary: '#151113'
+  accent: '#151113'
+cover_asin: '8550802328'
+show_cover: null
+public_domain: false
+content_origin: ai_draft
+sources:
+- https://altabooks.com.br/produto/trabalho-focado/
+- https://www.travessa.com.br/trabalho-focado-como-ter-sucesso-em-um-mundo-distraido/artigo/354a66ac-2d72-40d8-8e7e-d14c063eb4d7
+- https://en.wikipedia.org/wiki/Cal_Newport
+- https://books.google.com/books/about/Deep_Work.html?id=4QTzCAAAQBAJ
+- https://grahammann.net/book-notes/deep-work-cal-newport
+- https://www.tosummarise.com/book-summary-deep-work-by-cal-newport/
+- https://sunapp.ai/books/deep-work-by-cal-newport
+- https://www.shortform.com/blog/deep-work-review/
+- https://anacanhoto.com/2019/04/25/book-review-deep-work-by-cal-newport/
+- https://ken-saunders.com/deep-work-review
+- https://www.leapaheadapp.com/en/blog/deep-work-review
+- https://knowledge.wharton.upenn.edu/article/deep-work-the-secret-to-achieving-peak-productivity/
+uncertainties:
+- 'Ano da primeira publicação: um blog cita 2015, mas Google Books e Wikipédia indicam
+  2016; adotei 2016.'
+- Não confirmei o número de capítulos nem os títulos exatos das quatro regras na tradução
+  brasileira; os nomes usados são tradução livre do original em inglês.
+- 'Cores da capa da edição brasileira não confirmadas: não achei descrição ou imagem
+  confiável, então cover_palette ficou vazio.'
+- Os exemplos do livro vêm de resumos de terceiros, não de leitura direta; conferir
+  nomes e detalhes antes de gravar. Descartei o exemplo de Bill Gates e BASIC por
+  estar mal documentado.
+- Boa parte das resenhas é de blogs e sites de resumos; não consegui consultar veículos
+  de imprensa de peso nem entrevistas do autor, então as críticas refletem o que é
+  recorrente entre leitores e resenhistas, não um consenso.
+- A busca teve limite de uso e falhou em duas consultas (cores da capa e um segundo
+  lote de resenhas).
+target_minutes: 7
+angle_hint: 'Abra com o custo de ignorar o problema: a cena do dia cheio de notificações
+  sem entrega concreta, e depois apresente a atenção residual como explicação. Evite
+  o tom de lista genérica de dicas de foco e a redundância com outros vídeos de hábitos
+  do canal, incluindo uma ressalva honesta sobre empregos sem autonomia.'
+outfit: terno

@@ -1,0 +1,46 @@
+{
+  "slug": "trabalho-focado",
+  "phase": "script",
+  "at": "2026-12-02T12:29:09+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro está em boa forma: sem estatísticas inventadas, sem citações literais, sem promessas de resultado, com hook alinhado ao título e a pergunta das cinco da tarde fechada no recap. Não há bloqueios. Restam ajustes de honestidade sobre a origem (\"nossa leitura\"), um quiz sem alternativas faladas e alguns tiques de estilo e repetição com vídeos anteriores.",
+  "issues": [
+    {
+      "policy": "Precisão: afirmação não confirmada",
+      "severity": "warning",
+      "evidence": "cenas com confiança baixa: s4, s8",
+      "fix": "Confirme o fato ou reformule sem afirmá-lo."
+    },
+    {
+      "policy": "Qualidade: anti-slop",
+      "severity": "warning",
+      "evidence": "3 frases com mais de 20 palavras (ex.: s1: 'Checar um e-mail rápido no meio de uma tarefa difícil custa bem mais caro do que…')",
+      "fix": "Quebre em frases mais curtas, escritas para o ouvido."
+    },
+    {
+      "policy": "Honestidade sobre a origem (ai_draft)",
+      "severity": "warning",
+      "evidence": "[s12] \"Na nossa leitura, o livro tem limites.\"",
+      "fix": "Trocar por \"Na análise do canal\" ou \"Pelo que as resenhas apontam\", já que as notas vêm de resumos de terceiros e não de leitura direta do livro."
+    },
+    {
+      "policy": "Qualidade editorial (retenção/clareza)",
+      "severity": "warning",
+      "evidence": "[s5] \"O que o resíduo de atenção sugere? A resposta certa é a segunda.\" (as alternativas não aparecem no texto narrado)",
+      "fix": "Narrar as duas ou três alternativas (ou garantir que apareçam na tela e dizer \"a segunda opção, na tela\") para o espectador conseguir responder ao pausar."
+    },
+    {
+      "policy": "Qualidade editorial (anti-slop)",
+      "severity": "warning",
+      "evidence": "\"Aplique hoje.\" repetido em s3, s4, s6 e s9, mais sequências de imperativos curtos (\"Revise as pendências do dia. Esboce o plano de amanhã.\") e \"Questione as outras.\"",
+      "fix": "Variar ou cortar a fórmula \"Aplique hoje.\" e juntar os imperativos curtos em frases com causa e efeito, para soar menos moldado."
+    },
+    {
+      "policy": "YouTube: conteúdo inautêntico (repetição)",
+      "severity": "warning",
+      "evidence": "[s3] \"Você passou o dia ocupado e não entregou nada?\" lembra o gancho de Essencialismo (\"passar o dia inteiro ocupado e ainda assim não chegar a lugar nenhum\").",
+      "fix": "Reabrir s3 com o ângulo próprio do vídeo (resíduo de atenção e intensidade do foco), sem repetir a pergunta de abertura de um vídeo anterior."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "trabalho-focado",
+  "phase": "final",
+  "at": "2026-12-02T12:50:25+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Metadados coerentes com o conteúdo: título e thumbnail espelham o gancho, as tags são relevantes e a descrição avisa que a narração é gerada por IA. Não há link de afiliado, então a declaração da Amazon e a divulgação de comissão não se aplicam. Não encontrei bloqueios, só dois ajustes de descrição recomendados.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Palavra-chave principal: Trabalho Focado, livro de Cal Newport.",
+      "fix": "Remover essa frase de meta-SEO da descrição, porque soa como keyword stuffing e não ajuda o espectador."
+    },
+    {
+      "policy": "Honestidade sobre a origem",
+      "severity": "warning",
+      "evidence": "Na nossa leitura, o livro é repetitivo, se estica nos capítulos finais, parte da rotina de um professor com agenda flexível...",
+      "fix": "Trocar por \"Segundo resenhas e na análise do canal\", já que a crítica vem de resenhas de terceiros e não de leitura direta do livro."
+    }
+  ]
+}

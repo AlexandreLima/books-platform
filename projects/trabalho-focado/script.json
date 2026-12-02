@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "Trabalho Focado: Como ter sucesso em um mundo distraído",
+    "author": "Cal Newport",
+    "year": 2016
+  },
+  "angle": "Por que checar e-mail no meio de uma tarefa difícil custa caro, e como montar uma rotina de foco que cabe na agenda de quem trabalha com conhecimento.",
+  "title_hook": "o custo de checar e-mail",
+  "theme_id": "midnight-focus",
+  "target_minutes": 7,
+  "target_duration_s": 450,
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "narration": "Checar um e-mail rápido no meio de uma tarefa difícil custa bem mais caro do que os dois minutos que ele leva. Você vai ver por que, e como montar uma rotina de foco que cabe na sua agenda.",
+      "on_screen_text": "Resíduo de atenção",
+      "emphasis_words": [
+        "custa",
+        "foco"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "email notification distraction",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s2",
+      "type": "context",
+      "narration": "A pesquisadora Sophie Leroy mostrou que, ao trocar de tarefa, parte da sua atenção fica presa na anterior. Ela chamou isso de resíduo de atenção. Por isso, olhar o e-mail no meio de um trabalho difícil deixa você pensando menos no que importa. O livro é Trabalho Focado, de Cal Newport, lançado em dois mil e dezesseis. Newport defende que foco é uma habilidade cada vez mais rara e mais valiosa. Guarde esta pergunta. O que fazer às cinco da tarde para render mais amanhã? A resposta só aparece perto do fim.",
+      "on_screen_text": "Atenção presa na tarefa anterior",
+      "emphasis_words": [
+        "Sophie Leroy",
+        "resíduo de atenção"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "split attention brain",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s3",
+      "type": "idea",
+      "narration": "Você passou o dia ocupado e não entregou nada? Para Newport, a qualidade do que você produz depende do tempo gasto vezes a intensidade do foco. Poucas horas realmente profundas rendem mais do que um dia picotado por interrupções. Pense num estudante de cursinho resolvendo exercícios com o celular vibrando ao lado. A cada aviso, ele perde o fio. Agora tire o celular da mesa por uma hora. A atenção inteira volta para o exercício. Aplique hoje. Escolha uma tarefa difícil e trabalhe nela uma hora, sem notificações. Isso resolve o dia picotado, mas não diz em que horário esse bloco cabe na sua agenda.",
+      "on_screen_text": "Tempo × intensidade do foco",
+      "emphasis_words": [
+        "intensidade",
+        "uma hora"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "focus time intensity",
+        "layout": "big-number"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s4",
+      "type": "idea",
+      "narration": "Newport descreve quatro jeitos de encaixar o trabalho profundo. O monástico isola você quase por completo. O bimodal separa dias inteiros de foco e dias normais. O jornalístico aproveita qualquer brecha livre. E o rítmico marca o mesmo horário todos os dias. Para a maioria, o rítmico é o mais viável. Um programador com reuniões à tarde, por exemplo, pode proteger das sete às nove da manhã, sempre. O horário fixo evita ter de decidir todo dia quando começar. Aplique hoje. Marque esse horário na agenda como um compromisso. Mas horário marcado não basta se, no primeiro intervalo, você corre para o celular.",
+      "on_screen_text": "Rítmico: mesmo horário, todo dia",
+      "emphasis_words": [
+        "rítmico",
+        "mesmo horário"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "four paths calendar",
+        "layout": "list-reveal"
+      },
+      "confidence": "low",
+      "short_candidate": false
+    },
+    {
+      "id": "s5",
+      "type": "quiz",
+      "narration": "Pause o vídeo e responda. Você está no meio de um relatório difícil e chega uma mensagem. O que o resíduo de atenção sugere?",
+      "on_screen_text": "Pause e responda",
+      "emphasis_words": [
+        "Pause"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "message during hard work",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Você está no meio de um relatório difícil e chega uma mensagem. O que o resíduo de atenção sugere?",
+        "options": [
+          "Responder rápido, porque dois minutos não custam nada",
+          "Esperar o fim do bloco, porque a atenção fica presa na mensagem",
+          "Responder e voltar, desde que seja só uma frase"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A resposta certa é a segunda. Mesmo uma resposta rápida deixa parte da cabeça na mensagem quando você volta ao relatório. Combine um horário para as mensagens e deixe o relatório em paz."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s6",
+      "type": "idea",
+      "narration": "E se o problema não for a agenda, e sim o treino? Newport compara a concentração a um músculo. Se toda pausa vira celular, a capacidade de sustentar o foco enfraquece. Quando você aceita o tédio, ela cresce. Pense na fila do banco ou no ônibus. Em vez de abrir uma rede social, deixe a cabeça ficar parada por alguns minutos. Parece pouco, mas é treino. Aplique hoje. Escolha uma pausa do dia e passe por ela sem tela. Isso treina o foco, mas ainda deixa uma dúvida. O que fazer com e-mails, redes sociais e mensagens que não vão embora?",
+      "on_screen_text": "Foco é músculo",
+      "emphasis_words": [
+        "músculo",
+        "tédio"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "bored person window",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s7",
+      "type": "story",
+      "narration": "Imagine a Marina, analista numa empresa em Recife. Ela começa o dia respondendo mensagens, só por cinco minutos. Quando percebe, é hora do almoço. À tarde, as reuniões ocupam o resto. No fim do dia, o relatório importante nem foi aberto. Marina não foi preguiçosa. Ela deixou o trabalho raso ocupar todos os espaços. Quando o trabalho raso manda na agenda, o que sobra para o trabalho profundo é só o cansaço. É esse cenário que o livro quer evitar.",
+      "on_screen_text": "O relatório nem foi aberto",
+      "emphasis_words": [
+        "trabalho raso"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "busy office worker",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s8",
+      "type": "idea",
+      "narration": "O livro chama esse tipo de tarefa de trabalho raso, como mensagens e logística. Você não elimina tudo isso. Você limita e planeja. Combine um teto de tempo para o raso e reserve horários para ele, em vez de deixá-lo ocupar todos os espaços. Com as ferramentas digitais, vale o mesmo princípio. Segundo as resenhas, o livro propõe medir cada rede social pelo benefício real que ela traz, e não pela conveniência ou pelo medo de ficar de fora. Pergunte-se qual rede realmente ajuda no seu trabalho. Questione as outras. Menos telas abertas deixam menos resíduo na cabeça. Agora falta o momento em que o expediente acaba.",
+      "on_screen_text": "Limite para o trabalho raso",
+      "emphasis_words": [
+        "limita",
+        "benefício real"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "limit sign inbox",
+        "layout": "center-burst"
+      },
+      "confidence": "low",
+      "short_candidate": false
+    },
+    {
+      "id": "s9",
+      "type": "idea",
+      "narration": "O último hábito é o fim do expediente. Muita gente fecha o computador, mas a cabeça segue no trabalho. Newport propõe um ritual de desligamento. Revise as pendências do dia. Esboce o plano de amanhã. Depois declare o trabalho encerrado, com uma frase sua. Assim a mente descansa e rende mais no dia seguinte. Aplique hoje. Repita o mesmo roteiro todos os dias, para que vire um sinal claro de fim. Com isso, o método está completo. Antes de fechar, vale testar o quanto dele você já usa.",
+      "on_screen_text": "Ritual de desligamento",
+      "emphasis_words": [
+        "ritual",
+        "encerrado"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "closing laptop evening",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s10",
+      "type": "self_check",
+      "narration": "Quantos destes cinco hábitos você já faz? Trabalhar em bloco sem notificações. Ter um horário fixo para o foco. Passar uma pausa sem celular. Limitar o tempo de mensagens. Encerrar o dia com um ritual. Se você faz poucos, comece pelo horário fixo. Se faz a maioria, ajuste o que falta.",
+      "on_screen_text": "Quantos você já faz?",
+      "emphasis_words": [
+        "horário fixo"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "habit checklist",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Trabalho em bloco sem notificações",
+        "Horário fixo para o foco",
+        "Pausa sem celular",
+        "Tempo limitado para mensagens",
+        "Ritual de desligamento no fim do dia"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s11",
+      "type": "challenge",
+      "narration": "Desafio das próximas vinte e quatro horas. Amanhã, escolha um bloco de foco no mesmo horário. Deixe o celular em outro cômodo. Na hora de parar, faça o ritual de desligamento. Revise, esboce o dia seguinte e declare o trabalho encerrado.",
+      "on_screen_text": "Desafio de 24 horas",
+      "emphasis_words": [
+        "vinte e quatro horas",
+        "celular"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "phone another room",
+        "layout": "big-number"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s12",
+      "type": "recap",
+      "narration": "Vamos fechar o ciclo. E a pergunta das cinco da tarde? A resposta é o ritual de desligamento. Foco rende pela intensidade, não só pelo tempo. Um horário fixo, o jeito rítmico, protege esse foco. Pausas sem celular treinam a concentração. O trabalho raso ganha limite e as ferramentas passam por um critério. O ritual de desligamento fecha o dia. Tudo começa no resíduo de atenção, que cobra caro cada interrupção. Se levar uma coisa só, leve o horário fixo. Na nossa leitura, o livro tem limites. A crítica mais comum das resenhas é que ele é repetitivo e se estica nos capítulos finais. Newport também parte do lugar de um professor com agenda flexível. Quem tem chefe, reuniões e chat para responder recebe pouco conselho. Há reparos ao tom de tudo ou nada e à predominância de exemplos masculinos. Por isso, adapte. Se você depende de resposta imediata, proteja um bloco curto, mesmo que seja de trinta minutos. O livro rende mais para estudantes, programadores, escritores e pesquisadores com alguma autonomia.",
+      "on_screen_text": "O que levar do livro",
+      "emphasis_words": [
+        "ritual",
+        "horário fixo",
+        "adapte"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "five steps path",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s13",
+      "type": "cta",
+      "narration": "Agora a pergunta para os comentários. Qual é o seu maior ladrão de foco no meio do trabalho, o celular, o e-mail ou o chat? Conte lá. Para continuar, assista ao vídeo sobre A Única Coisa. Ele mostra por que sua lista de tarefas atrapalha. O link está na descrição.",
+      "on_screen_text": "Celular, e-mail ou chat?",
+      "emphasis_words": [
+        "comentários",
+        "A Única Coisa"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "comment speech bubble",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short-1",
+      "title": "Responder uma mensagem rápida no meio do trabalho custa caro #shorts",
+      "hook_narration": "Você responde uma mensagem rápida no meio do trabalho difícil? Veja o que isso custa.",
+      "hook_text": "Resíduo de atenção",
+      "scene_ids": [
+        "s5"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short-2",
+      "title": "O ritual de fim de expediente que faz sua mente descansar #shorts",
+      "hook_narration": "Seu expediente acaba, mas sua cabeça continua no trabalho? Faça isto.",
+      "hook_text": "Ritual de desligamento",
+      "scene_ids": [
+        "s9"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [],
+  "personal_take": "O ponto forte do livro é transformar uma queixa comum, passar o dia ocupado sem entregar nada, num argumento organizado, com conceitos nomeados e práticas aplicáveis. A crítica mais recorrente nas resenhas é que ele é repetitivo e se estica nos capítulos finais. Newport também parte do lugar privilegiado de um professor com agenda flexível e dá pouco conselho a quem tem chefe, reuniões e chat para responder. Há ainda reparos ao tom de tudo ou nada e à predominância de exemplos masculinos. Vale mais para quem faz trabalho de conhecimento com alguma autonomia, como estudantes, programadores, escritores e pesquisadores, e menos para quem depende de disponibilidade imediata.",
+  "thumbnail_text": "Resíduo de atenção",
+  "next_video": "a-unica-coisa"
+}
