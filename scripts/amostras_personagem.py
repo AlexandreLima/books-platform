@@ -40,7 +40,7 @@ def generate(prompt: str, key: str) -> bytes:
         data=body,
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
     )
-    with urllib.request.urlopen(req, timeout=300) as resp:
+    with urllib.request.urlopen(req, timeout=600) as resp:
         return base64.b64decode(json.load(resp)["data"][0]["b64_json"])
 
 
