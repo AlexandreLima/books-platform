@@ -42,6 +42,7 @@ def test_research_keeps_hand_picked_palette():
         sources=["https://a"],
         target_minutes=5,
         angle_hint="h",
+        outfit="casual",
         cover_palette=CoverPalette(background="#000000", primary="#FFFFFF", accent="#FF0000"),
     )
     assert research.apply_to(Book(slug="x", title="X", cover_palette=YELLOW)).cover_palette == YELLOW
