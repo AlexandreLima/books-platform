@@ -31,10 +31,23 @@ STYLES = {
 }
 
 
-def generate(prompt: str, key: str) -> bytes:
-    body = json.dumps(
-        {"model": "gpt-image-1", "prompt": prompt, "size": "1536x1024", "quality": "medium", "n": 1}
-    ).encode()
+def image_model(key: str) -> str:
+    """Modelo de imagem mais novo que a conta enxerga (gpt-image-*; senão dall-e-3)."""
+    req = urllib.request.Request("https://api.openai.com/v1/models", headers={"Authorization": f"Bearer {key}"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        ids = [m["id"] for m in json.load(resp)["data"]]
+    gpt = sorted((i for i in ids if i.startswith("gpt-image") and "mini" not in i), reverse=True)
+    model = gpt[0] if gpt else ("dall-e-3" if "dall-e-3" in ids else "")
+    print(f"modelos de imagem disponíveis: {[i for i in ids if 'image' in i or 'dall' in i]} -> {model or 'nenhum'}")
+    return model
+
+
+def generate(prompt: str, key: str, model: str) -> bytes:
+    if model.startswith("dall-e"):
+        params = {"size": "1792x1024", "quality": "hd", "response_format": "b64_json"}
+    else:
+        params = {"size": "1536x1024", "quality": "medium"}
+    body = json.dumps({"model": model, "prompt": prompt, "n": 1, **params}).encode()
     req = urllib.request.Request(
         "https://api.openai.com/v1/images/generations",
         data=body,
@@ -50,14 +63,18 @@ def main() -> int:
         print("::error::Falta o secret OPENAI_API_KEY no repositório (Settings > Secrets and variables > Actions).")
         return 1
     OUT.mkdir(parents=True, exist_ok=True)
+    model = image_model(key)
+    if not model:
+        print("::error::A conta da OpenAI não tem acesso a nenhum modelo de imagem.")
+        return 1
     for name, style in STYLES.items():
         path = OUT / f"{name}.png"
         try:
-            path.write_bytes(generate(f"{BASE} Style: {style}", key))
+            path.write_bytes(generate(f"{BASE} Style: {style}", key, model))
         except urllib.error.HTTPError as e:  # mostra o motivo da OpenAI (a chave nunca aparece no log)
             print(f"::error::OpenAI respondeu {e.code} em {name}: {' '.join(e.read().decode(errors='replace').split())[:600]}")
             return 1
-        print(f"ok: {path.name} (gpt-image-1, 1536x1024, qualidade medium: ~US$ 0,06)")
+        print(f"ok: {path.name} ({model})")
     return 0
 
 
