@@ -52,7 +52,7 @@ def multipart(fields: dict[str, str], file_field: str, path: Path) -> tuple[byte
 
 def edit(prompt: str, key: str, model: str) -> bytes:
     body, ctype = multipart(
-        {"model": model, "prompt": prompt, "size": "1536x1024", "quality": "medium", "n": "1"}, "image[]", REF
+        {"model": model, "prompt": prompt, "size": "1536x1024", "quality": "low", "n": "1"}, "image[]", REF
     )
     req = urllib.request.Request(
         "https://api.openai.com/v1/images/edits",
@@ -71,7 +71,7 @@ def main() -> int:
     model = image_model(key)
     for name, outfit in OUTFITS.items():
         try:
-            (DIR / f"{name}.png").write_bytes(edit(KEEP + outfit, key, model))
+            (DIR / f"{name}-low.png").write_bytes(edit(KEEP + outfit, key, model))
         except urllib.error.HTTPError as e:
             print(f"::error::OpenAI respondeu {e.code} em {name}: {' '.join(e.read().decode(errors='replace').split())[:600]}")
             return 1
