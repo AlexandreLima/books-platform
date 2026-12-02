@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "A Única Coisa",
+    "author": "Gary Keller e Jay Papasan",
+    "year": 2013
+  },
+  "angle": "Sua lista de tarefas cresce porque trata tudo com o mesmo peso. O livro propõe escolher a ação que derruba as demais, como um dominó.",
+  "title_hook": "Por que sua lista de tarefas atrapalha",
+  "theme_id": "warm-editorial",
+  "target_minutes": 6,
+  "target_duration_s": 390,
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "narration": "Sua lista de tarefas cresce mais rápido do que você consegue riscar, e o problema não é disciplina. Fique até o fim e descubra como escolher uma única coisa por vez.",
+      "on_screen_text": "Lista infinita?",
+      "emphasis_words": [
+        "lista de tarefas",
+        "única coisa"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "endless to-do list",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s2",
+      "type": "context",
+      "narration": "O título do livro já diz tudo, A Única Coisa, no singular. Os autores, Gary Keller e Jay Papasan, não pedem cinco prioridades, pedem uma só. Eles defendem que foco estreito rende mais do que esforço espalhado em tudo. Isso soa bonito, mas fica uma dúvida. Se fazer menos pode render mais, o que exatamente você deveria cortar hoje? Guarde essa pergunta, porque a resposta fecha o vídeo. Antes dela, falta entender como o livro chega a essa conclusão. O primeiro passo é desmontar a sua lista de tarefas.",
+      "on_screen_text": "O que cortar hoje?",
+      "emphasis_words": [
+        "singular",
+        "cortar"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "single highlighted book",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s3",
+      "type": "idea",
+      "narration": "Pense na sua lista de tarefas. Ela mistura a reunião, o e-mail, a conta para pagar e aquele projeto importante, tudo com o mesmo peso. Por isso ela só cresce e nunca dá sensação de vitória. O livro propõe trocá-la por uma lista de sucesso, montada em torno do que realmente gera resultado. Na prática, antes de abrir o aplicativo de tarefas, pergunte qual item mais move o seu objetivo. Esse item vai para o topo e ganha o seu melhor horário. O resto espera sua vez. Isso organiza a manhã, mas ainda não explica por que um único item pode valer tanto.",
+      "on_screen_text": "Lista de sucesso",
+      "emphasis_words": [
+        "lista de sucesso",
+        "resultado"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "priority list top item",
+        "layout": "list-reveal"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s4",
+      "type": "idea",
+      "narration": "Aqui entra o efeito dominó, a imagem central do livro. Uma peça bem escolhida derruba a seguinte, e a seguinte derruba outra maior. Veja um exemplo do dia a dia. Uma pessoa quer mudar de emprego. Ela pode reescrever o currículo, ajustar o perfil online e ir a eventos. Mas, se a primeira peça for conversar com três profissionais da área que ela quer entrar, o resto fica mais fácil e mais certeiro. Portanto, a pergunta não é o que é mais fácil, e sim qual ação facilita todas as outras. Vamos ver se isso ficou claro.",
+      "on_screen_text": "Efeito dominó",
+      "emphasis_words": [
+        "dominó",
+        "facilita"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "falling dominoes growing larger",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s5",
+      "type": "quiz",
+      "narration": "Pause o vídeo e responda. Você tem cinco tarefas no dia e energia para fazer só uma bem feita. Qual delas você escolhe?",
+      "on_screen_text": "Qual você escolhe?",
+      "emphasis_words": [
+        "uma bem feita"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "three choices question",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Cinco tarefas e energia para uma só. Qual escolher?",
+        "options": [
+          "A mais rápida de riscar",
+          "A que facilita as outras",
+          "A que apareceu primeiro na caixa de e-mail"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A resposta é a segunda. A tarefa mais rápida dá a sensação de progresso, mas não derruba nenhuma outra peça. A que facilita as demais é a que o efeito dominó pede. Se você acertou, já está pensando como o livro."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s6",
+      "type": "idea",
+      "narration": "Escolher uma coisa tem um preço, porque algo precisa sair do dia. O livro aponta que parte do progresso vem de eliminar atividades desnecessárias, e não de somar mais esforço. Pense no grupo de mensagens que você abre vinte vezes por dia. Pense na reunião em que você só escuta. Cada uma rouba tempo da peça certa do dominó. Cortar abre espaço para o que de fato derruba o próximo dominó e dá fôlego para a sua semana. Portanto, escolha uma atividade para cortar ou adiar nesta semana. Só que cortar não basta, se você chega à sua única coisa sem forças.",
+      "on_screen_text": "Eliminar também rende",
+      "emphasis_words": [
+        "eliminar",
+        "cortar"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "scissors cutting tasks",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s7",
+      "type": "idea",
+      "narration": "É aí que entra a energia. Ela é um recurso limitado, então o livro sugere aplicá-la onde rende mais, em vez de espalhá-la por tudo. Imagine uma analista que quer terminar um curso à noite. Ela passa o dia respondendo mensagens e chega ao fim sem energia nenhuma. Na nossa leitura, uma forma de aplicar a ideia é inverter a ordem. Faça primeiro a sua única coisa, quando você está mais disposto, e deixe as mensagens para depois. Mas como decidir o que fica de fora? Propósito e prioridades andam juntos. Quando você sabe o que quer, dizer não pesa menos.",
+      "on_screen_text": "Energia é limitada",
+      "emphasis_words": [
+        "energia",
+        "propósito"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "battery energy low",
+        "layout": "big-number"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s8",
+      "type": "idea",
+      "narration": "Agora, uma ressalva honesta. O ponto forte do livro é a clareza, uma ideia só repetida de vários ângulos. Já a limitação é uma inferência nossa, não uma crítica publicada. Fazer uma coisa de cada vez pode soar simplista para quem acumula várias responsabilidades. O tom também é mais motivacional do que científico. Por isso, o livro serve mais a quem vive disperso e quer um método simples de priorizar. Quem já domina o assunto talvez queira algo mais aprofundado.",
+      "on_screen_text": "Simples, mas com limites",
+      "emphasis_words": [
+        "clareza",
+        "simplista"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "balance scale pros cons",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s9",
+      "type": "self_check",
+      "narration": "Faça uma autoavaliação rápida e conte quantas frases são verdade para você. Primeira, você começa o dia sem saber qual tarefa mais importa. Segunda, você abre as mensagens antes de trabalhar no que move o seu objetivo. Terceira, você aceita compromissos que não ajudam em nada o que você quer. Duas ou mais respostas sim indicam que a ideia do livro vale um teste.",
+      "on_screen_text": "Quantas são verdade?",
+      "emphasis_words": [
+        "autoavaliação"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "self assessment checklist",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Começo o dia sem saber qual tarefa mais importa",
+        "Abro as mensagens antes de trabalhar no que move meu objetivo",
+        "Aceito compromissos que não ajudam no que eu quero"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s10",
+      "type": "challenge",
+      "narration": "Hora do desafio de vinte e quatro horas. Antes de dormir, escreva a única coisa que mais move o seu objetivo amanhã. No dia seguinte, faça essa tarefa antes de qualquer outra que não seja urgente. Depois, escolha uma atividade para cortar ou adiar. Quando terminar, conte nos comentários qual peça do dominó você derrubou.",
+      "on_screen_text": "Desafio de 24 horas",
+      "emphasis_words": [
+        "vinte e quatro horas"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "sunrise notebook one task",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s11",
+      "type": "recap",
+      "narration": "Voltando à pergunta do começo, o que cortar hoje? Tudo o que não ajuda a sua única coisa. Para chegar a essa resposta, o livro deixa cinco ideias. Troque a lista infinita por uma lista de sucesso. Procure a peça do dominó que derruba as outras. Elimine atividades que só ocupam espaço. Guarde a sua energia para o que rende mais. E deixe o seu propósito decidir o que fica de fora. Fazer menos, com intenção, é o que faz o resto render. Se você levar só uma coisa deste vídeo, leve a pergunta sobre o que cortar.",
+      "on_screen_text": "5 ideias, 1 foco",
+      "emphasis_words": [
+        "cortar",
+        "única coisa"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "five steps one focus",
+        "layout": "big-number"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s12",
+      "type": "cta",
+      "narration": "Qual é a sua única coisa para esta semana? Responda nos comentários, em uma frase. Se o seu problema é fazer coisa demais, o próximo vídeo olha para isso por outro caminho. É o Essencialismo, que mostra como fazer menos e avançar mais. O link está na descrição.",
+      "on_screen_text": "Sua única coisa?",
+      "emphasis_words": [
+        "comentários",
+        "Essencialismo"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "comment speech bubble",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short-1",
+      "title": "Uma ação certa derruba todas as outras tarefas do dia #shorts",
+      "hook_narration": "Uma ação certa pode derrubar todas as outras tarefas do dia.",
+      "hook_text": "Uma peça derruba todas",
+      "scene_ids": [
+        "s4"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short-2",
+      "title": "Cinco tarefas e energia para uma: qual você escolhe? #shorts",
+      "hook_narration": "Cinco tarefas e energia para uma só. Qual você escolhe?",
+      "hook_text": "Qual tarefa você escolhe?",
+      "scene_ids": [
+        "s5"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [],
+  "personal_take": "O ponto forte de A Única Coisa é a clareza: uma ideia só, repetida de vários ângulos (foco, prioridade, efeito dominó), fácil de levar para o dia a dia. A ressalva, que é inferência do canal e não uma crítica publicada que tenhamos confirmado, é que a mensagem de fazer uma coisa de cada vez pode soar simplista para quem acumula várias responsabilidades, e o tom é mais motivacional do que científico. Vale mais para quem vive disperso entre tarefas e quer um método simples de priorização; vale menos para quem já domina o tema e busca algo mais aprofundado ou baseado em evidências.",
+  "thumbnail_text": "Derrube o dominó",
+  "next_video": "essencialismo"
+}

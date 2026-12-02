@@ -1,0 +1,28 @@
+{
+  "slug": "a-unica-coisa",
+  "phase": "script",
+  "at": "2026-12-02T08:49:32+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro é seguro para seguir: não finge leitura pessoal, não usa estatística inventada, não traz itens \"não confirmados\" como fato, e o hook, o open loop e o fechamento funcionam. Não há blockers; recomendo corrigir o quiz, que está incompleto, e a ligação com o vídeo anterior sobre Essencialismo.",
+  "issues": [
+    {
+      "policy": "YouTube: conteúdo inautêntico/repetitivo",
+      "severity": "warning",
+      "evidence": "tema visual 'warm-editorial' repetido pelo 3º vídeo seguido",
+      "fix": "Escolha outro theme_id para variar a identidade visual."
+    },
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "[s5 · quiz] \"Você tem cinco tarefas no dia e energia para fazer só uma bem feita. Qual delas você escolhe? A resposta é a segunda.\"",
+      "fix": "Descreva as cinco tarefas (ou ao menos as opções A, B e C) antes de revelar a resposta, para que \"a segunda\" tenha sentido na narração."
+    },
+    {
+      "policy": "YouTube: conteúdo inautêntico (repetição)",
+      "severity": "warning",
+      "evidence": "[s12 · cta] \"o próximo vídeo olha para isso por outro caminho. É o Essencialismo, que mostra como fazer menos e avançar mais\" e [s11] \"Fazer menos, com intenção, é o que faz o resto render\"; o vídeo anterior sobre Essencialismo já usa o gancho \"fazer menos e avançar mais\".",
+      "fix": "Troque \"o próximo vídeo\" por \"o vídeo que já está no canal\" e reescreva o fechamento do recap com um ângulo próprio (o dominó), sem repetir a promessa de \"fazer menos e avançar mais\"."
+    }
+  ]
+}

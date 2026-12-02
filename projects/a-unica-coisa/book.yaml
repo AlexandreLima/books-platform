@@ -1,0 +1,79 @@
+slug: a-unica-coisa
+title: A Única Coisa
+author: Gary Keller e Jay Papasan
+year: 2013
+category: produtividade
+notes: '- Em vez de tentar fazer tudo, vale estreitar o foco até o que realmente mais
+  importa: esse é o eixo central do livro.
+
+  - Uma lista de sucesso, montada em torno do que gera resultado, funciona melhor
+  do que uma lista de tarefas que só cresce.
+
+  - Parte do progresso vem de eliminar atividades desnecessárias, e não de acrescentar
+  mais esforço ao dia.
+
+  - Energia é um recurso limitado, então convém aplicá-la onde ela rende mais, em
+  vez de espalhá-la por tudo.
+
+  - Propósito e prioridades andam juntos: saber o que se quer ajuda a decidir o que
+  fica de fora.
+
+  - O livro usa a imagem do efeito dominó: uma ação bem escolhida desencadeia as seguintes
+  e pode produzir resultados desproporcionais.
+
+  '
+personal_take: 'O ponto forte de A Única Coisa é a clareza: uma ideia só, repetida
+  de vários ângulos (foco, prioridade, efeito dominó), fácil de levar para o dia a
+  dia. A ressalva, que é inferência do canal e não uma crítica publicada que tenhamos
+  confirmado, é que a mensagem de fazer uma coisa de cada vez pode soar simplista
+  para quem acumula várias responsabilidades, e o tom é mais motivacional do que científico.
+  Vale mais para quem vive disperso entre tarefas e quer um método simples de priorização;
+  vale menos para quem já domina o tema da priorização e busca algo mais aprofundado
+  ou baseado em evidências.
+
+  '
+affiliate_link: null
+buy_link: https://www.amazon.com.br/dp/6555641231
+cover_palette:
+  background: '#F15A49'
+  primary: '#FFFFFF'
+  accent: '#FFFFFF'
+cover_asin: '6555641231'
+show_cover: null
+public_domain: false
+content_origin: ai_draft
+sources:
+- https://bardpress.com/books/the-one-thing/
+- https://en.wikipedia.org/wiki/The_One_Thing_(book)
+- https://en.wikipedia.org/wiki/Gary_W._Keller
+- https://sextante.com.br/products/a-unica-coisa
+- https://books.apple.com/us/book/a-%C3%BAnica-coisa/id1554854219
+- https://www.estantevirtual.com.br/livro/a-unica-coisa-0A5-5906-000-BK
+- https://crazyforbooks.com/book/the-one-thing/
+- https://www.amazon.com/One-Thing-Suprisingly-Extraordinary-Results/dp/1848549601
+- https://www.goodreads.com/work/editions/22300682-the-one-thing
+- https://openlibrary.org/books/OL25439827M/The_One_Thing
+uncertainties:
+- 'Ano: Goodreads e Open Library indicam 2012 como primeira publicação, enquanto Bard
+  Press e Wikipédia indicam 1º/4/2013. Usei 2013, mas vale conferir.'
+- 'Autoria: o usuário indicou só Gary Keller, mas o livro é de Gary Keller com Jay
+  Papasan; sugiro citar os dois.'
+- 'Primeira edição brasileira: só confirmei a edição da Sextante de 2021; não sei
+  se houve edição anterior nem se é a mais vendida.'
+- Não confirmei quais são as mentiras e os ladrões do tempo citados na descrição da
+  Amazon, nem a pergunta focal, a regra 80/20 e o bloqueio de tempo; ficaram de fora
+  até haver fonte.
+- Não confirmei o número de capítulos nem de estudos de caso; o target_minutes é provisório.
+- Não encontrei resenha crítica publicada; a ressalva do critical_take é inferência
+  a partir do histórico dos autores e do tom promocional das fontes.
+- Números de vendas variam entre fontes (cerca de 2 milhões no Brasil e 2,4 a 2,5
+  milhões no mundo) e são dados promocionais; evitar usar como fato firme.
+- 'Capa: não vi a capa nem encontrei descrição confiável, então cover_palette ficou
+  vazio.'
+- O exemplo do efeito dominó (Lorne Whitehead, 1983) vem de fonte secundária de qualidade
+  média (Crazy For Books); conferir antes de citar.
+target_minutes: 6
+angle_hint: 'Abrir com o custo de ignorar o problema: a lista de tarefas que nunca
+  termina e deixa o dia cheio sem avanço real, e então apresentar o efeito dominó
+  como virada. Evitar o tom de lista genérica de produtividade e a redundância com
+  o que o canal já disse sobre foco e priorização.'

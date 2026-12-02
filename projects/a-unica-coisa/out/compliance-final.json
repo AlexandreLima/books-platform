@@ -1,0 +1,22 @@
+{
+  "slug": "a-unica-coisa",
+  "phase": "final",
+  "at": "2026-12-02T09:00:52+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Metadados coerentes com o conteúdo: título e thumbnail batem com o roteiro, a descrição avisa que a narração é gerada por IA, e não há link de afiliado nem preço, então a Amazon Associados não se aplica. Não há bloqueios; restam dois ajustes menores de metadados.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Descrição: \"Palavra-chave: A Única Coisa, Gary Keller e Jay Papasan, resumo do livro.\"",
+      "fix": "Remova a linha \"Palavra-chave:\", que parece enchimento de palavras-chave, e deixe os termos aparecerem naturalmente no texto."
+    },
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Tags: \"livros de autoajuda\"",
+      "fix": "Troque por uma tag mais fiel ao tema, como \"livros de produtividade\" (já presente) ou \"foco e prioridades\", ou retire a tag genérica."
+    }
+  ]
+}
