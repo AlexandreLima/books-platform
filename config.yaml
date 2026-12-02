@@ -55,7 +55,7 @@ character:                  # personagem das thumbnails (lem/character.py): semp
   enabled: true             # precisa de OPENAI_API_KEY; sem a chave (ou com erro) a thumbnail sai tipográfica
   reference: assets/characters/personagem-referencia.png   # duas poses: antes (esquerda) e depois (direita)
   model: auto               # auto = gpt-image mais novo da conta
-  quality: medium           # ~US$ 0,07 por livro (1 imagem, com cache)
+  quality: low              # ~US$ 0,02 por livro (1 imagem, com cache); medium ~US$ 0,07
 
 music:
   library: assets/music

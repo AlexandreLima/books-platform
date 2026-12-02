@@ -50,7 +50,7 @@ KEEP = (
     "head near the top, same plain dark navy background. No text, no letters, no logos or brand marks anywhere. "
     "Only change the clothes and the props at his feet: "
 )
-USD_PER_IMAGE = 0.07  # gpt-image, 1536x1024, qualidade medium (estimativa para o cost.json)
+USD_PER_IMAGE = {"low": 0.02, "medium": 0.07, "high": 0.25}  # gpt-image, 1536x1024 (estimativa para o cost.json)
 API = "https://api.openai.com/v1"
 
 Post = Callable[[str, bytes, dict[str, str]], dict[str, Any]]
@@ -146,7 +146,7 @@ def generate(
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(base64.b64decode(data["data"][0]["b64_json"]))
         stamp.write_text(digest, encoding="utf-8")
-        cost.record(slug, "thumbnails", f"openai:{model}", USD_PER_IMAGE, outfit=outfit)
+        cost.record(slug, "thumbnails", f"openai:{model}", USD_PER_IMAGE.get(quality, 0.07), outfit=outfit)
         return CharacterResult(out)
     except urllib.error.HTTPError as e:
         detail = " ".join(e.read().decode(errors="replace").split())[:300]
