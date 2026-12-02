@@ -1,0 +1,16 @@
+{
+  "slug": "sem-esforco",
+  "phase": "final",
+  "at": "2026-12-02T13:05:52+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Na fase final, título, thumbnail, descrição e divulgações estão coerentes com o conteúdo. Não há link de afiliado, então a declaração da Amazon não se aplica, e o aviso de narração por IA está na descrição. Não encontrei blockers; resta uma melhoria de metadados.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Palavras-chave: Sem Esforço, Greg McKeown, resumo do livro Sem Esforço.",
+      "fix": "Remova a linha 'Palavras-chave:' da descrição, porque listar termos soltos lembra keyword stuffing; as palavras já aparecem naturalmente no texto."
+    }
+  ]
+}

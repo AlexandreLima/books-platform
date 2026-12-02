@@ -1,0 +1,28 @@
+{
+  "slug": "sem-esforco",
+  "phase": "script",
+  "at": "2026-12-02T12:55:20+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro é aprovável: a abertura espelha o título, o open loop é fechado em s10, a análise crítica é do canal e não finge leitura, e não há promessas perigosas, estatísticas inventadas, citações literais nem pontos \"não confirmados\" tratados como fato. Há três melhorias editoriais recomendadas, nenhuma impede a publicação.",
+  "issues": [
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "[s6 · quiz] \"Diante de uma tarefa cheia de etapas, qual pergunta o livro sugere primeiro? A resposta é a segunda.\"",
+      "fix": "Leia as alternativas em voz alta antes de dar o gabarito, por exemplo \"A: como correr mais? B: qual passo posso remover?\", porque \"a segunda\" não faz sentido numa narração sem opções."
+    },
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "Finais de seção em pergunta-ponte: s3 \"Mas como saber quando parar e não se perder em tarefas sem fim?\", s5 \"Mas e se o próprio caminho tiver etapas demais?\", s7 \"Como torná-las fáceis de repetir?\"",
+      "fix": "Varie as transições e use a pergunta-ponte só onde ela criar tensão real, ligando as ideias por causa e efeito em vez de repetir o mesmo molde."
+    },
+    {
+      "policy": "YouTube: conteúdo inautêntico (antigo \"repetitivo\")",
+      "severity": "warning",
+      "evidence": "[s1 · hook] \"Em seis minutos, você aprende a pergunta que torna o essencial mais leve e como aplicá-la hoje.\" (mesma fórmula \"Em X minutos, você aprende...\" de Hábitos Atômicos, Micro-hábitos e O Poder do Hábito)",
+      "fix": "Reescreva a segunda frase do hook sem a promessa de duração padrão, apoiando-se no ângulo próprio do vídeo (cortar um passo antes de se esforçar mais)."
+    }
+  ]
+}
