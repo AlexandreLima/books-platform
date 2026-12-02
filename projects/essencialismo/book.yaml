@@ -1,18 +1,78 @@
 slug: essencialismo
-title: Essencialismo
+title: 'Essencialismo: a disciplinada busca por menos'
 author: Greg McKeown
-year: null
-category: desenvolvimento pessoal
-notes: ''
-personal_take: ''
+year: 2014
+category: produtividade
+notes: '- O essencialismo não promete fazer mais coisas em menos tempo: propõe escolher
+  apenas o que realmente importa e dedicar a isso o seu esforço.
+
+  - É uma disciplina sistemática em duas etapas: primeiro descobrir o que é essencial,
+  depois eliminar o que não é.
+
+  - O não essencialista acha que tudo é importante e vive exausto tentando dar conta
+  de tudo. O essencialista discerne, escolhe e protege o que importa.
+
+  - Quem tenta ter tudo acaba fazendo concessões que o afastam da própria meta. Vale
+  mais escolher de forma deliberada do que reagir às demandas dos outros.
+
+  - Dizer não ao trivial abre espaço para o que é vital e dá clareza de foco. Isso
+  exige um critério mais seletivo para o que entra na sua agenda e na sua vida.
+
+  - Estar sobrecarregado e subaproveitado ao mesmo tempo é o dilema central: muita
+  atividade não significa progresso na direção que você escolheu.
+
+  '
+personal_take: 'O ponto forte de Essencialismo é organizar com clareza uma ideia simples,
+  "menos, porém melhor", e estendê-la para trabalho, família e tempo. A ressalva é
+  que a tese pouco acrescenta para quem já consome conteúdo sobre foco e produtividade.
+  Uma resenha de leitor numa loja diz que o livro levanta mais perguntas do que respostas,
+  mas não encontramos críticas de veículos de peso. Vale mais para quem se sente ocupado
+  sem render e menos para quem busca técnicas detalhadas de gestão de tempo.
+
+  '
 affiliate_link: null
-buy_link: null
-cover_palette: null
-cover_asin: null
+buy_link: https://www.amazon.com.br/dp/8543102146
+cover_palette:
+  background: '#FFFFFF'
+  primary: '#C53048'
+  accent: '#222122'
+cover_asin: '8543102146'
 show_cover: null
 public_domain: false
-content_origin: human
-sources: []
-uncertainties: []
+content_origin: ai_draft
+sources:
+- https://www.amazon.com/Essentialism-Disciplined-Pursuit-Greg-McKeown/dp/0804137382
+- https://en.everybodywiki.com/Essentialism:_The_Disciplined_Pursuit_of_Less
+- https://en.wikipedia.org/wiki/Greg_McKeown_(author)
+- https://search.worldcat.org/title/essentialism-the-disciplined-pursuit-of-less/oclc/869378094
+- https://www.estantevirtual.com.br/livro/essencialismo-093-1321-000-BK
+- https://loja.skeelo.com/ebooks/administracao-economia-e-negocios/industrias-e-profissoes/essencialismo-a-disciplinada-busca-por-menos
+- https://www.travessa.com.br/essencialismo-a-disciplinada-busca-por-menos/artigo/9388a676-6b03-42bf-8bc1-d63e5d330b2f
+- https://livrista.com.br/livros/essencialismo-greg-mckeown
+- https://gregmckeown.com/books/essentialism/
+- https://ssir.org/books/excerpts/entry/essentialism_the_disciplined_pursuit_of_less
+- https://www.mercadolivre.com.br/essencialismo-de-greg-mckeown-editora-sextante-capa-dura-em-portugus-2021/p/MLB23609273
+- https://skeelo.com/leitor/en/detalhes/essencialismo/72112/
+uncertainties:
+- A ferramenta de busca atingiu o limite de uso e a pesquisa ficou mais curta do que
+  o planejado; as fontes são em boa parte páginas de lojas.
+- Não confirmei a lista de capítulos nem a estrutura em partes do livro. Por isso
+  não incluí ferramentas ou conceitos nomeados, como regras e rotinas específicas.
+- Não encontrei resenhas de veículos conhecidos nem críticas de jornalistas ou acadêmicos.
+  A única crítica registrada vem de uma resenha de leitor na Skeelo.
+- Não li a página do livro na Wikipédia nem a página da Sextante. A página da Wikipédia
+  consultada é a do autor e só confirma a obra e a editora.
+- O capítulo "Escape" (benefícios de ficar indisponível) ficou fora das ideias-chave
+  porque vi só o início do trecho da SSIR. Confirme o argumento antes de usar.
+- 'Número de páginas e ISBN variam entre as edições: 272 páginas em 2015, 288 em 2021,
+  ISBN 9788543102146 na brochura.'
+- Os números de vendas variam conforme a fonte e a edição (um milhão no Brasil, dois
+  milhões no Google Books). Não usar no roteiro sem checar.
+- Não vi a capa nem encontrei uma descrição confiável dela, então a paleta não foi
+  preenchida.
+- 'Próximo passo: repetir as buscas por resenhas, entrevistas do autor e a página
+  da Sextante antes de aprovar o roteiro.'
 target_minutes: 10
-angle_hint: ''
+angle_hint: Abrir com o dilema de sentir-se sobrecarregado e subutilizado ao mesmo
+  tempo, gancho que vem da própria descrição da editora. Evitar tom de lista genérica
+  de produtividade e não prometer técnicas que não foram verificadas.

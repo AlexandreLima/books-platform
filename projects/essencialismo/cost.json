@@ -1,0 +1,93 @@
+{
+  "entries": [
+    {
+      "at": "2026-12-02T08:12:19+00:00",
+      "stage": "research",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.3919,
+      "input_tokens": 122360,
+      "output_tokens": 6718,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-12-02T08:12:33+00:00",
+      "stage": "research",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.04169,
+      "input_tokens": 10357,
+      "output_tokens": 2098,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-12-02T08:20:05+00:00",
+      "stage": "script",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.26349,
+      "input_tokens": 12384,
+      "output_tokens": 23872,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-12-02T08:20:34+00:00",
+      "stage": "compliance",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.05875,
+      "input_tokens": 6453,
+      "output_tokens": 3944,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-12-02T08:23:08+00:00",
+      "stage": "script",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.27941,
+      "input_tokens": 12540,
+      "output_tokens": 25433,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-12-02T08:23:26+00:00",
+      "stage": "compliance",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.03862,
+      "input_tokens": 6557,
+      "output_tokens": 2499,
+      "cache_read_input_tokens": 2561
+    },
+    {
+      "at": "2026-12-02T08:23:48+00:00",
+      "stage": "tts",
+      "provider": "azure",
+      "usd": 0.14382,
+      "chars": 8989,
+      "files": 18,
+      "cache_key": "pt-BR-AntonioNeural|speed=0.94|pause=+300"
+    },
+    {
+      "at": "2026-12-02T08:45:11+00:00",
+      "stage": "metadata",
+      "provider": "claude:claude-haiku-5-5",
+      "usd": 0.00162,
+      "input_tokens": 4301,
+      "output_tokens": 1437,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-12-02T08:45:21+00:00",
+      "stage": "compliance",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.03533,
+      "input_tokens": 7648,
+      "output_tokens": 1363,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-12-02T08:45:45+00:00",
+      "stage": "publish",
+      "provider": "youtube",
+      "usd": 0.0,
+      "videos": 3
+    }
+  ],
+  "total_usd": 1.2546
+}

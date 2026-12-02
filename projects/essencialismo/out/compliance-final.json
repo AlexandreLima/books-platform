@@ -1,0 +1,16 @@
+{
+  "slug": "essencialismo",
+  "phase": "final",
+  "at": "2026-12-02T08:45:21+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Metadados, título, thumbnail e descrição batem com o conteúdo do vídeo e não prometem o que ele não entrega. Não há link de afiliado, então a política da Amazon e a divulgação de comissão não se aplicam, e a narração sintética está avisada na descrição. Só há uma melhoria recomendada na descrição, sem impedir a publicação.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Palavra-chave: Essencialismo Greg McKeown, resumo do livro sobre foco e escolhas.",
+      "fix": "Remover a linha 'Palavra-chave:' da descrição, porque ela lê como repetição de palavras-chave para busca, e deixar o termo aparecer só no texto corrido."
+    }
+  ]
+}

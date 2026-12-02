@@ -1,0 +1,34 @@
+{
+  "slug": "essencialismo",
+  "phase": "script",
+  "at": "2026-12-02T08:23:26+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro está em boa forma para seguir: deixa claro o que é do livro e o que é leitura do canal, não finge experiência pessoal, não usa estatística inventada nem conteúdo dos pontos não confirmados, e fecha o open loop. Restam só melhorias editoriais e de diferenciação.",
+  "issues": [
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "s01: \"Você pode passar o dia inteiro ocupado e ainda assim não chegar a lugar nenhum.\" (gancho do título: \"faça menos, avance mais\")",
+      "fix": "Começar o hook com a promessa do título, por exemplo \"Fazer menos pode te fazer avançar mais\", e deixar a imagem do dia ocupado para a segunda frase."
+    },
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "s02: \"Vou deixar essa resposta para o final, porque ela depende de três ideias que vêm antes.\" versus s13, que resume cinco pontos",
+      "fix": "Trocar \"três ideias\" por algo que bata com o recap (por exemplo \"algumas ideias\") ou alinhar o número de pontos."
+    },
+    {
+      "policy": "YouTube: conteúdo inautêntico (antigo \"repetitivo\")",
+      "severity": "warning",
+      "evidence": "Ângulo \"Ocupado não é o mesmo que avançar\" e hook de s01 próximos ao vídeo anterior \"Mais horas de trabalho não resolvem uma semana sem rumo\" (Os 7 Hábitos), com a mesma sequência de seções (hook, ideias, quiz, desafio)",
+      "fix": "Reforçar o que é exclusivo deste vídeo (a ressalva crítica, o critério de duas perguntas, os casos Marina e Rafael) e variar a abertura e a ordem das seções em relação ao vídeo dos 7 Hábitos."
+    },
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "s02: \"Isso acontece com gente esforçada, não com gente preguiçosa.\" e s04: \"Quando você não decide o que importa, os outros decidem por você.\"",
+      "fix": "Cortar ou reescrever essas frases de efeito genéricas com um dado concreto do caso, mantendo a ligação de causa e efeito."
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "Essencialismo: a disciplinada busca por menos",
+    "author": "Greg McKeown",
+    "year": 2014
+  },
+  "angle": "Ocupado não é o mesmo que avançar: como escolher o que importa e dizer não ao resto, na leitura do canal.",
+  "title_hook": "faça menos, avance mais",
+  "theme_id": "fresh-minimal",
+  "target_minutes": 10,
+  "target_duration_s": 630,
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "hook",
+      "narration": "Você pode passar o dia inteiro ocupado e ainda assim não chegar a lugar nenhum. Este livro explica como fazer menos e avançar mais, começando por uma pergunta que você pode responder hoje.",
+      "on_screen_text": "Ocupado ou avançando?",
+      "emphasis_words": [
+        "ocupado",
+        "avançar"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "busy calendar clock",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s02",
+      "type": "context",
+      "narration": "Essencialismo saiu em dois mil e catorze, escrito por Greg McKeown. No Brasil, é publicado pela editora Sextante. O título já entrega a tese, buscar menos com disciplina. O livro parte de um dilema que você talvez reconheça. Estar sobrecarregado e subaproveitado ao mesmo tempo. A agenda está lotada, mas nada daquilo caminha na direção que você escolheu. Isso acontece com gente esforçada, não com gente preguiçosa. Então por que acontece? E qual é o movimento que desfaz esse nó? Vou deixar essa resposta para o final, porque ela depende de três ideias que vêm antes.",
+      "on_screen_text": "Sobrecarregado e subaproveitado",
+      "emphasis_words": [
+        "sobrecarregado",
+        "subaproveitado"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "overloaded desk papers",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s03",
+      "type": "idea",
+      "narration": "Comece por uma pergunta simples. Por que você diz sim para quase tudo? O livro separa dois tipos de pessoa. O não essencialista acha que tudo é importante. Por isso vive tentando dar conta de tudo e termina exausto. O essencialista faz outra coisa. Ele discerne, escolhe e protege o que importa. Note que a diferença não está na quantidade de energia. Está no critério. Quem não tem critério trata cada pedido como urgente. Quem tem critério trata cada pedido como uma escolha. Na nossa leitura, dá para resumir o essencialismo em dois movimentos, descobrir o que é essencial e eliminar o resto. É um resumo nosso, não a estrutura oficial dos capítulos. Para aplicar hoje, escreva três coisas que, se andassem, fariam sua semana valer a pena. Isso resolve o começo, mas não explica por que a gente cede quando alguém pede.",
+      "on_screen_text": "Tudo importante x o que importa",
+      "emphasis_words": [
+        "critério",
+        "escolha"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "two paths comparison",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s04",
+      "type": "story",
+      "narration": "Imagine a Marina, analista numa empresa de Belo Horizonte. O caso é um exemplo nosso, não está no livro. Na segunda de manhã, o chefe pede um relatório extra. Uma colega pede ajuda com uma planilha. O grupo da família pede ajuda com a festa de domingo. Marina diz sim para os três. Na sexta, ela trabalhou muito, mas o projeto que ela mesma queria entregar continua parado. Esse é o dilema do livro em ação. Muita atividade, nenhum avanço na direção escolhida. O esforço dela era enorme. Faltou escolher o que merecia esse esforço. Quando você não decide o que importa, os outros decidem por você. Agora olhe para a sua última semana. Quantos pedidos você aceitou sem pensar? Essa resposta leva à segunda ideia, que é sobre escolher em vez de reagir.",
+      "on_screen_text": "Três sins, zero avanço",
+      "emphasis_words": [
+        "sim",
+        "esforço"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "overwhelmed office worker",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s05",
+      "type": "idea",
+      "narration": "Se escolher é tão importante, por que quase ninguém escolhe? Porque reagir é mais fácil. O pedido chega, e o sim sai quase sozinho. O livro defende o contrário. Vale mais escolher de forma deliberada do que responder ao que os outros pedem. Pense numa mesa de restaurante com cardápio enorme. Quanto mais opções, mais difícil decidir, e mais fácil escolher só pelo que está na frente. A sua agenda funciona assim. Quem tenta ter tudo acaba fazendo concessões. Um pouco menos de qualidade aqui, um pouco menos de tempo ali. Cada concessão parece pequena. Somadas, elas afastam você da meta que você tinha. Para aplicar, antes de dizer sim, faça uma pausa de um dia. Diga apenas, deixe eu ver e te respondo amanhã. Essa pausa transforma reação em escolha. Mas existe um custo, e é aqui que muita gente trava.",
+      "on_screen_text": "Escolher em vez de reagir",
+      "emphasis_words": [
+        "deliberada",
+        "concessões"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "restaurant menu choices",
+        "layout": "list-reveal"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s06",
+      "type": "quiz",
+      "narration": "Hora de testar. Pause o vídeo e responda. Para o livro, o que significa estar sobrecarregado e subaproveitado ao mesmo tempo? A primeira opção diz que é ter muita atividade sem avançar no rumo escolhido. A segunda diz que é trabalhar pouco e viver cansado. A terceira diz que é ter muitas habilidades e nenhuma oportunidade.",
+      "on_screen_text": "Pause e responda",
+      "emphasis_words": [
+        "sobrecarregado",
+        "subaproveitado"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "three answer cards",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Para o livro, o que significa estar sobrecarregado e subaproveitado ao mesmo tempo?",
+        "options": [
+          "Ter muita atividade sem avançar na direção que você escolheu",
+          "Trabalhar pouco e viver cansado",
+          "Ter muitas habilidades e nenhuma oportunidade"
+        ],
+        "correct_index": 0,
+        "reveal_narration": "A resposta é a primeira. Para o livro, muita atividade não significa progresso na direção que você escolheu. Uma agenda cheia pode estar totalmente fora do rumo. Por isso vale perguntar para onde o seu esforço está indo."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s07",
+      "type": "idea",
+      "narration": "E se a pausa terminar em um não? Aqui o livro é direto. Dizer não ao trivial abre espaço para o que é vital. Parece óbvio, mas falta fazer a conta completa. Todo sim ocupa um pedaço do seu tempo, e o tempo não estica. Então cada sim para o trivial é um não escondido para o que importa. O livro pede um critério mais seletivo para o que entra na sua agenda e na sua vida. Uma forma de aplicar é criar uma régua de duas perguntas. Isso me aproxima da meta que eu escolhi? Eu diria sim com entusiasmo, ou só por educação? Essa régua é uma sugestão do canal, não uma regra do livro. Se a resposta for não para as duas, o pedido é candidato a um não educado. Mas dizer esse não costuma ser desconfortável. Veja como isso pode acontecer.",
+      "on_screen_text": "Todo sim esconde um não",
+      "emphasis_words": [
+        "trivial",
+        "vital"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "filter funnel",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s08",
+      "type": "story",
+      "narration": "Imagine o Rafael, professor de música em Recife. De novo, é um exemplo nosso, não do livro. Ele dava aula em quatro escolas, tocava em eventos aos sábados e sonhava em gravar um disco. Todo mês, o disco ficava para o mês seguinte. Um dia, Rafael aplicou a régua. Duas escolas e a maioria dos eventos não aproximavam ele do disco. Ele disse não a esses compromissos. Foi desconfortável. Precisou explicar, ouvir reclamação e aguentar a dúvida. Mas surgiram manhãs livres que antes não existiam. O espaço não aparece sozinho. Alguém precisa abri-lo com um não. E aqui entra a pergunta que fica para você. O que, na sua agenda, está ocupando o lugar do que você mais quer?",
+      "on_screen_text": "O espaço nasce de um não",
+      "emphasis_words": [
+        "régua",
+        "espaço"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "musician studio morning",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s09",
+      "type": "idea",
+      "narration": "Decidir o que importa não basta se a semana inteira passa por cima da decisão. O essencialista, segundo o livro, também protege o que escolheu. Proteger quer dizer reservar tempo antes que os pedidos ocupem tudo. O ponto forte do livro é estender a ideia de menos, porém melhor, para o trabalho, a família e o tempo. Veja a família. Você pode ter prometido mais presença, mas deixou os horários do jantar e do fim de semana para o que sobrar. Quase nunca sobra. Aplique assim. Escolha um compromisso que importa e coloque na agenda como se fosse uma reunião com o chefe. Esse é um truque nosso, o livro não é a fonte dele. A ideia é uma semana com menos coisas, mas com as coisas certas protegidas. Resta uma dúvida honesta. Isso basta para quem já ouviu muito sobre foco?",
+      "on_screen_text": "Menos, porém melhor",
+      "emphasis_words": [
+        "protege",
+        "agenda"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "protected calendar block",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s10",
+      "type": "idea",
+      "narration": "Agora a ressalva. Todo livro tem limites, e este tem alguns. O primeiro é a novidade. A tese, menos porém melhor, é clara, mas pouco acrescenta para quem já consome conteúdo sobre foco. Se você já conhece o assunto, pode achar o livro repetitivo. O segundo é a profundidade prática. Se você busca técnicas detalhadas de gestão de tempo, não é aqui que vai encontrar o grosso. Uma resenha de leitor numa loja virtual diz que o livro levanta mais perguntas do que respostas. É só uma opinião, e não encontramos críticas de veículos de peso. Mas ela aponta algo útil. O livro funciona melhor como espelho do que como manual. Ele serve a quem se sente ocupado sem render. Se esse é você, vale a leitura. Se não, talvez seja repetição.",
+      "on_screen_text": "A ressalva do canal",
+      "emphasis_words": [
+        "ressalva",
+        "espelho"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "balance scale",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s11",
+      "type": "self_check",
+      "narration": "Hora de uma autoavaliação rápida. Conte quantas frases abaixo descrevem você. Você aceita pedidos no mesmo minuto em que eles chegam. Sua agenda está cheia, mas o projeto mais importante está parado. Você já disse sim só por educação. Você não sabe dizer quais são as três coisas que mais importam nesta semana. Se você marcou duas ou mais, o dilema do livro provavelmente é seu. Isso costuma ser falta de critério, e critério se constrói.",
+      "on_screen_text": "Quantas descrevem você?",
+      "emphasis_words": [
+        "duas ou mais",
+        "critério"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "self check list",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Aceito pedidos no mesmo minuto em que chegam",
+        "Agenda cheia e projeto principal parado",
+        "Já disse sim só por educação",
+        "Não sei quais são as três coisas que mais importam nesta semana"
+      ],
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s12",
+      "type": "challenge",
+      "narration": "Agora o desafio de vinte e quatro horas. Ele tem três passos. Primeiro, escreva as três coisas que fariam a sua semana valer a pena. Segundo, escolha um compromisso de baixo valor que você pode cancelar ou adiar hoje. Terceiro, use a pausa de um dia no próximo pedido que chegar. Responda só, deixe eu ver e te respondo amanhã. Ao fim das vinte e quatro horas, anote o que mudou na sua cabeça e na sua agenda. Se nada mudou, tudo bem. Você descobriu onde está o seu obstáculo. Esse exercício é adaptação nossa das ideias do livro, não um método dele.",
+      "on_screen_text": "Desafio de 24 horas",
+      "emphasis_words": [
+        "vinte e quatro horas",
+        "pausa"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "challenge 24 hours",
+        "layout": "big-number"
+      },
+      "checklist": [
+        "Escreva as três coisas que valem a sua semana",
+        "Cancele ou adie um compromisso de baixo valor",
+        "Use a pausa de um dia no próximo pedido"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s13",
+      "type": "recap",
+      "narration": "Voltemos à pergunta do começo. Por que gente esforçada fica sobrecarregada e subaproveitada? Na nossa leitura, porque ela reage em vez de escolher. Sem critério, tudo parece importante, e tudo ganha sim. E o movimento que desfaz o nó é escolher de forma deliberada e dizer não ao trivial. Vamos resumir. Primeiro, o essencialista discerne, escolhe e protege o que importa, enquanto o outro tenta dar conta de tudo. Segundo, muita atividade não significa progresso na direção escolhida. Terceiro, quem tenta ter tudo faz concessões que afastam da meta, então vale escolher em vez de reagir. Quarto, dizer não ao trivial abre espaço para o que é vital. Quinto, depois de escolher, proteja o espaço na agenda. E a ressalva continua valendo. Para quem já estuda foco, a tese é familiar. Para quem se sente ocupado sem render, ela dá nome ao problema.",
+      "on_screen_text": "Escolher, dizer não, proteger",
+      "emphasis_words": [
+        "escolher",
+        "não",
+        "proteger"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "path to goal",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s14",
+      "type": "cta",
+      "narration": "Agora é com você. Qual compromisso da sua agenda você cortaria hoje, se tivesse coragem? Conte nos comentários. Para continuar, assista ao vídeo sobre Os Sete Hábitos das Pessoas Altamente Eficazes. Nele você descobre como ganhar rumo sem acrescentar horas ao dia. O link está na descrição. Se esse vídeo te ajudou, deixe o like para ele chegar a mais gente que vive ocupada sem render.",
+      "on_screen_text": "O que você cortaria hoje?",
+      "emphasis_words": [
+        "comentários",
+        "rumo"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "comment speech bubble",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short1",
+      "title": "Sobrecarregado e subaproveitado? Teste rápido do livro Essencialismo #shorts",
+      "hook_narration": "Você sabe o que é estar sobrecarregado e subaproveitado ao mesmo tempo?",
+      "hook_text": "Sobrecarregado e subaproveitado?",
+      "scene_ids": [
+        "s06"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short2",
+      "title": "Sua agenda manda em você? Faça este teste de quatro frases #shorts",
+      "hook_narration": "Quatro frases dizem se a sua agenda manda em você.",
+      "hook_text": "Sua agenda manda em você?",
+      "scene_ids": [
+        "s11"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [],
+  "personal_take": "O ponto forte de Essencialismo é organizar com clareza uma ideia simples, menos, porém melhor, e estendê-la para trabalho, família e tempo. A ressalva é que a tese pouco acrescenta para quem já consome conteúdo sobre foco e produtividade, e o livro vale mais para quem se sente ocupado sem render do que para quem busca técnicas detalhadas de gestão de tempo. Uma resenha de leitor numa loja diz que ele levanta mais perguntas do que respostas, mas não encontramos críticas de veículos de peso. Esta é uma análise do canal. O resumo em descobrir o essencial e eliminar o resto é leitura nossa, não a estrutura oficial dos capítulos.",
+  "thumbnail_text": "Ocupado ou avançando?",
+  "next_video": "os-7-habitos-das-pessoas-altamente-eficazes"
+}
