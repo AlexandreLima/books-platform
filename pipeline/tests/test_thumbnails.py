@@ -8,7 +8,7 @@ import pytest
 
 from lem.io import load_script
 from lem.stages import thumbnails
-from lem.stages.thumbnails import emphasis_for, thumb_title
+from lem.stages.thumbnails import CHARACTER_FALLBACK_ACCENT, character_accent, emphasis_for, props_for, thumb_title
 
 SLUG = "a-arte-da-guerra"
 
@@ -67,3 +67,18 @@ def test_run_renders_three_variants_with_theme(narrated_project, renderer_dir):
 def test_run_reports_failure(narrated_project, renderer_dir):
     with pytest.raises(RuntimeError, match="thumbnail 1"):
         thumbnails.run(SLUG, cfg={}, renderer_dir=renderer_dir, runner=FakeRun(code=1))
+
+
+def test_character_accent_is_readable_on_dark_backgrounds():
+    # Capa clara com destaque preto (Quatro Mil Semanas, 03/12): preto some no navy das thumbs com personagem.
+    assert character_accent({"accent": "#000000", "primary": "#000000"}) == CHARACTER_FALLBACK_ACCENT
+    assert character_accent({"accent": "#000000", "primary": "#F2B33D"}) == "#F2B33D"
+    assert character_accent({"accent": "#FFD24A", "primary": "#000000"}) == "#FFD24A"
+
+
+def test_character_variants_get_readable_accent_and_typographic_keeps_theme(narrated_project):
+    script = load_script(SLUG)
+    with_char = props_for(SLUG, script, 0, "projects/x/character.png")
+    typographic = props_for(SLUG, script, 2, "projects/x/character.png")
+    assert with_char["theme"]["accent"] == character_accent(typographic["theme"])
+    assert "character" not in typographic
