@@ -1,8 +1,9 @@
 name: Vídeo diário
 
-# Um agendamento por dia, às 05:00 (Brasília), com os dois vídeos um depois do outro:
+# Um agendamento por dia, às 05:00 (Brasília), com até dois vídeos um depois do outro:
 #   1º → runner self-hosted da VPS (rótulos vps, books)
-#   2º → runner do GitHub (ubuntu-latest, ~25–40 min/dia dos 3.000 do mês)
+#   2º → runner do GitHub (ubuntu-latest, ~25–40 min/dia dos 3.000 do mês), só se
+#        automation.long_videos_per_day for 2 no config.yaml (com 1, o agendamento produz só o 1º)
 # Os dois sobem privados e agendados para as 07:00 do mesmo dia (automation no config.yaml). Se um deles ficar
 # pronto depois das 07:00, sai 15 min depois do upload (automation.min_lead_minutes).
 # O 2º só começa se o 1º terminar com sucesso (needs + if). Se o 1º falhar, o card fica "Em produção"
@@ -39,6 +40,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    name: Quantos vídeos hoje
+    runs-on: ubuntu-latest
+    outputs:
+      per_day: ${{ steps.read.outputs.per_day }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: config.yaml
+          sparse-checkout-cone-mode: false
+      - id: read
+        run: |
+          n=$(sed -n 's/^  long_videos_per_day: *\([0-9]\+\).*/\1/p' config.yaml | head -1)
+          echo "per_day=${n:-2}" >> "$GITHUB_OUTPUT"
+          echo "automation.long_videos_per_day = ${n:-2 (padrão)}"
+
   vps:
     name: 1º vídeo (VPS)
     if: ${{ github.event_name == 'schedule' || inputs.runner != 'github' }}
@@ -53,9 +70,10 @@ jobs:
 
   github:
     name: 2º vídeo (GitHub)
-    needs: vps
+    needs: [plan, vps]
     # Em sequência: só com o 1º concluído com sucesso. Disparo manual "github" roda sozinho (1º pulado).
-    if: ${{ !cancelled() && (needs.vps.result == 'success' || (github.event_name == 'workflow_dispatch' && inputs.runner == 'github')) }}
+    # No agendamento e no "ambos", só roda com automation.long_videos_per_day = 2.
+    if: ${{ !cancelled() && ((needs.vps.result == 'success' && needs.plan.outputs.per_day != '1') || (github.event_name == 'workflow_dispatch' && inputs.runner == 'github')) }}
     uses: ./.github/workflows/lem-daily.yml
     secrets: inherit
     with:

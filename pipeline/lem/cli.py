@@ -320,10 +320,45 @@ def run(slug: str) -> None:
 
 
 @app.command("youtube-login")
-def youtube_login() -> None:
+def youtube_login(
+    analytics_: bool = typer.Option(
+        False, "--analytics", help="Login só de leitura para o lem analytics (token separado do upload)."
+    ),
+) -> None:
     """Faz o login OAuth do YouTube (abre o navegador) e grava o token em YT_TOKEN_FILE."""
+    if analytics_:
+        from . import analytics as analytics_mod
+
+        analytics_mod.services(interactive=True)
+        console.print(
+            "[green]Login do Analytics feito.[/] Cole o conteúdo de .secrets/youtube_analytics_token.json "
+            "no secret YT_ANALYTICS_TOKEN_JSON do repositório (GitHub → Settings → Secrets → Actions)."
+        )
+        return
     publish_stage.youtube_service()
     console.print("[green]Login feito.[/] Copie o token (YT_TOKEN_FILE) para a VPS.")
+
+
+@app.command()
+def analytics(
+    days: int = typer.Option(28, help="Janela máxima por vídeo, em dias, terminando ontem."),
+) -> None:
+    """Lê as métricas reais dos vídeos enviados e grava projects/<slug>/analytics.json + reports/analytics/<data>.md."""
+    from datetime import date
+
+    from . import analytics as analytics_mod
+    from . import config
+
+    yta, yt = analytics_mod.services()
+    today = date.today()
+    reports, warnings = analytics_mod.collect(yta, yt, today=today, days=days)
+    analytics_mod.save_per_project(reports, today)
+    path = analytics_mod.report_path(today)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(analytics_mod.render_report(reports, warnings, today, days), encoding="utf-8")
+    for w in warnings:
+        _gh_warning(w)
+    console.print(f"[green]{len(reports)} vídeo(s) lidos.[/] Relatório: {path.relative_to(config.ROOT)}")
 
 
 @app.command()
