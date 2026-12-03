@@ -20,18 +20,19 @@ from amostras_personagem import image_model
 DIR = Path(__file__).resolve().parent.parent / "previews" / "personagens"
 REF = DIR / "cartoon-plano.png"
 KEEP = (
-    "Keep EXACTLY the same character from the reference image: same face, same hair, same beard, same skin tone, "
-    "same flat 2D cartoon style with thick outlines and the yellow rim outline, same two poses (left: tired and "
-    "frustrated; right: confident and happy with fist raised), same plain dark navy background, no text. "
-    "Only change the clothes and the props at his feet: "
+    "Use the reference image only for the character's identity: same face, same hair, same short beard, same skin "
+    "tone, same flat 2D cartoon style with thick black outlines and the yellow rim outline. Draw ONLY ONE figure "
+    "(not two), half-body from the waist up, large, filling most of the frame, centered, head near the top with a "
+    "little margin. Plain solid dark navy background (#0C111F), nothing else in the background. No text, no letters, "
+    "no logos or brand marks anywhere. Plain clothes without stripes. Pose, expression and outfit: "
 )
 OUTFITS = {
-    "figurino-terno": "a navy business suit with white shirt and loose yellow tie (left, messy and tie undone) and "
-    "the same suit neat and sharp (right); props: scattered unpaid bills and a broken piggy bank at the left feet.",
-    "figurino-treino": "a sky-blue athletic t-shirt, dark track pants and running shoes; props: an untouched "
-    "dumbbell and a phone showing many notifications at the left feet.",
-    "figurino-estrategista": "an original ancient-inspired strategist outfit: a long dark navy robe with yellow trim "
-    "and a simple leather belt (not a real historical uniform); props: a fallen wooden map board at the left feet.",
+    "pose-orador": "pointing straight at the viewer with his right index finger, big confident grin, eyebrows "
+    "raised; wearing a navy blazer over a plain sky-blue shirt.",
+    "pose-estrategista": "arms crossed, sly confident smirk, one eyebrow raised, looking at the viewer; wearing an "
+    "original long dark navy strategist robe with yellow trim (not a real historical uniform).",
+    "pose-cientista": "one hand on his chin, thinking with a curious smile, the other hand holding up a small glowing "
+    "yellow lightbulb; wearing a white lab coat over a plain sky-blue shirt.",
 }
 
 
@@ -52,7 +53,7 @@ def multipart(fields: dict[str, str], file_field: str, path: Path) -> tuple[byte
 
 def edit(prompt: str, key: str, model: str) -> bytes:
     body, ctype = multipart(
-        {"model": model, "prompt": prompt, "size": "1536x1024", "quality": "low", "n": "1"}, "image[]", REF
+        {"model": model, "prompt": prompt, "size": "1024x1024", "quality": "low", "n": "1"}, "image[]", REF
     )
     req = urllib.request.Request(
         "https://api.openai.com/v1/images/edits",
@@ -71,7 +72,7 @@ def main() -> int:
     model = image_model(key)
     for name, outfit in OUTFITS.items():
         try:
-            (DIR / f"{name}-low.png").write_bytes(edit(KEEP + outfit, key, model))
+            (DIR / f"{name}.png").write_bytes(edit(KEEP + outfit, key, model))
         except urllib.error.HTTPError as e:
             print(f"::error::OpenAI respondeu {e.code} em {name}: {' '.join(e.read().decode(errors='replace').split())[:600]}")
             return 1
