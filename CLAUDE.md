@@ -32,7 +32,7 @@ projects/<slug>/     book.yaml, script.json (versionados) + audio/, out/ (ignora
 - `uv run lem new "<nome do livro>"` (pesquisa automática) · `uv run lem research <slug>`
 - `uv run lem --help` · `uv run lem validate <slug>` · `uv run lem approve <slug> [--auto]`
 - `uv run lem compliance <slug> [--phase script|final]` · `uv run lem daily [--book "<nome>"] [--dry-run]`
-- `uv run lem backlog list|add|check` · `uv run lem youtube-login`
+- `uv run lem backlog list|add|check` · `uv run lem youtube-login [--analytics]` · `uv run lem analytics` (métricas → reports/analytics/)
 - `uv run pytest` · `uv run ruff check . && uv run ruff format --check .`
 - `cd renderer && npm install && npm run studio` (preview) · `npx tsc --noEmit`
 - Still para conferência visual: `npx remotion still src/index.ts <MainVideo|Short|Thumbnail> out/x.png --frame=N`

@@ -83,6 +83,17 @@ lento), ele é agendado para 15 min depois do upload (`automation.min_lead_minut
 da ponta da `main` para ver o estado gravado pelo 1º e não repetir livro. Para testar agora: **Actions → Vídeo
 diário → Run workflow** (`ambos`, `vps` ou `github`; dá para informar um livro e, em `vps`/`github`, o horário). Para pausar: **Actions → Vídeo diário → ⋯ → Disable workflow**.
 
+**Quantos vídeos por dia:** `automation.long_videos_per_day` no `config.yaml`. Com `1` (teste de 03/12 a 17/12/2026,
+estudo do algoritmo de 2026), o agendamento e o "ambos" produzem só o 1º vídeo (VPS); o 2º job fica pulado. Volte
+para `2` para retomar VPS + GitHub. Disparo manual `github` continua funcionando sozinho.
+
+### 5. Métricas do canal (toda segunda)
+`.github/workflows/analytics.yml` roda `lem analytics` às 08:00 de segunda e grava `reports/analytics/<data>.md` e
+`projects/<slug>/analytics.json` (views, views engajadas, CTR, % assistida, retenção aos 30 s, maiores quedas com a
+cena do roteiro, fontes de tráfego). Só leitura, com token próprio: no Mac, `cd pipeline && uv run lem
+youtube-login --analytics` e cole `.secrets/youtube_analytics_token.json` no secret `YT_ANALYTICS_TOKEN_JSON`. Depois,
+`/analisar-metricas canal` transforma o relatório em ajustes.
+
 **Onde roda:** desde 30/11/2026 o 1º vídeo usa um runner self-hosted na VPS da Hostinger (KVM 4: 4 vCPU, 16 GB),
 dentro do projeto Docker `books-runner` (`infra/vps-runner/docker-compose.yml`), então não gasta os minutos
 do Actions. Cada execução leva ~25–40 min (instalação com cache ~3 min, pesquisa/roteiro/revisões ~5 min,
