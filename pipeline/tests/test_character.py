@@ -128,3 +128,23 @@ def test_thumbnails_fall_back_with_warning(narrated_project, tmp_path, monkeypat
     monkeypatch.setattr(character, "generate", lambda *a: character.CharacterResult(None, "sem chave"))
     report = thumbnails.run(SLUG, cfg={}, renderer_dir=renderer, runner=FakeRun())
     assert report.warnings == ["sem chave"] and len(report.images) == 3
+
+
+def test_pose_changes_from_last_video_and_is_in_prompt(ref, monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    api = FakeOpenAI()
+    first = character.pick_pose(SLUG)
+    other = config.PROJECTS_DIR / "outro-livro"
+    other.mkdir(parents=True, exist_ok=True)
+    (other / "cost.json").write_text(
+        json.dumps({"entries": [{"at": "2099-01-01T00:00:00+00:00", "stage": "thumbnails", "pose": first}]}),
+        encoding="utf-8",
+    )
+    pose = character.pick_pose(SLUG)
+    assert pose != first and pose in character.POSES  # não repete a pose do último vídeo
+    character.generate(SLUG, "orador", CFG, post=api.post, get=api.get)
+    body = api.posts[0][1]
+    assert character.POSES[pose].split(",")[0].encode() in body and b"ONLY ONE figure" in body
+    assert b"1024x1024" in body
+    cost = json.loads((config.PROJECTS_DIR / SLUG / "cost.json").read_text(encoding="utf-8"))
+    assert cost["entries"][-1]["pose"] == pose

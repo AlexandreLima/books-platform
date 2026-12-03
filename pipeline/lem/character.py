@@ -1,9 +1,9 @@
 """Personagem do canal nas thumbnails: sempre o mesmo (imagem de referência fixa), com o figurino do tema.
 
-A imagem de referência (`character.reference`, padrão assets/characters/personagem-referencia.png) traz o
-personagem em duas poses lado a lado: à esquerda cansado/frustrado ("antes"), à direita confiante ("depois").
-Para cada livro, a API de imagens da OpenAI (endpoint images/edits) troca só a roupa e os objetos, mantendo
-rosto, cabelo, traço e as duas poses. A thumbnail recorta cada metade.
+A imagem de referência (`character.reference`, padrão assets/characters/personagem-referencia.png) fixa a
+identidade do personagem (rosto, cabelo, barba, traço). Para cada livro, a API de imagens da OpenAI (endpoint
+images/edits) desenha uma figura só, de meio corpo, com a roupa do tema e uma pose da lista POSES. A pose muda a
+cada vídeo: nunca repete a do último livro produzido (lida dos cost.json, que são versionados).
 
 - Opcional e isolado: sem `OPENAI_API_KEY`, desligado no config ou com erro da API, a thumbnail sai no
   formato tipográfico de antes e o vídeo segue (só um aviso).
@@ -24,33 +24,39 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from . import cost
+from . import config, cost
 from .config import ROOT, project_dir
 
 OUTFITS: dict[str, str] = {
-    "casual": "a plain sky-blue t-shirt, dark jeans and white sneakers; props: a messy pile of unfinished "
-    "notebooks at the left feet.",
-    "treino": "a plain sky-blue athletic t-shirt, dark track pants and plain running shoes; props: an untouched "
-    "dumbbell and a phone full of notifications at the left feet.",
-    "terno": "a navy business suit with white shirt and yellow tie (left: messy, tie undone; right: neat and "
-    "sharp); props: scattered unpaid bills and a broken piggy bank at the left feet.",
-    "estrategista": "an original ancient-inspired strategist outfit: long dark navy robe with yellow trim and a "
-    "simple leather belt (not a real historical uniform); props: a fallen wooden map board at the left feet.",
-    "filosofo": "an original classical philosopher outfit: simple off-white draped tunic with a navy sash and "
-    "sandals; props: a dropped scroll and an extinguished oil lamp at the left feet.",
-    "cientista": "a white lab coat over a sky-blue shirt and dark trousers; props: a spilled stack of research "
-    "papers and a tipped-over brain model at the left feet.",
-    "orador": "smart casual: navy blazer over a sky-blue shirt and dark trousers; props: a dropped microphone and "
-    "crumpled speech notes at the left feet.",
+    "casual": "a plain sky-blue t-shirt under an open dark denim overshirt",
+    "treino": "a plain sky-blue athletic t-shirt and a dark zip-up track jacket",
+    "terno": "a navy business suit with white shirt and yellow tie",
+    "estrategista": "an original long dark navy strategist robe with yellow trim and a high collar (not a real "
+    "historical uniform)",
+    "filosofo": "an original simple off-white draped tunic with a navy sash (classical philosopher inspired)",
+    "cientista": "a white lab coat over a plain sky-blue shirt",
+    "orador": "a navy blazer over a plain sky-blue shirt",
+}
+POSES: dict[str, str] = {
+    "apontando": "pointing straight at the viewer with his index finger, big confident grin, eyebrows raised",
+    "bracos-cruzados": "arms crossed, sly confident smirk, one eyebrow raised, looking at the viewer",
+    "lampada": "one hand on his chin, thinking with a curious smile, the other hand holding up a small glowing "
+    "yellow lightbulb",
+    "punho": "fist raised in victory, eyes closed, huge happy smile",
+    "surpreso": "both hands on his cheeks, mouth wide open in surprise, eyes wide, looking at the viewer",
+    "livro": "holding an open plain book (no title, no letters) in one hand and giving a thumbs up with the other, "
+    "smiling at the viewer",
+    "segredo": "leaning slightly forward, one hand next to his mouth as if telling a secret, mischievous smile",
+    "dedo-alto": "index finger raised as if he just had a great idea, excited open smile",
 }
 KEEP = (
-    "Keep EXACTLY the same character from the reference image: same face, same hair, same beard, same skin tone, "
-    "same flat 2D cartoon style with thick outlines and the yellow rim outline, same two poses side by side (left: "
-    "tired and frustrated; right: confident and happy with fist raised), each figure centered in its half with the "
-    "head near the top, same plain dark navy background. No text, no letters, no logos or brand marks anywhere. "
-    "Only change the clothes and the props at his feet: "
+    "Use the reference image only for the character's identity: same face, same hair, same short beard, same skin "
+    "tone, same flat 2D cartoon style with thick black outlines and the yellow rim outline. Draw ONLY ONE figure "
+    "(not two), half-body from the waist up, large, filling most of the frame, centered, head near the top with a "
+    "little margin. Plain solid dark navy background (#0C111F), nothing else in the background. No text, no letters, "
+    "no logos or brand marks anywhere. Plain clothes without stripes. "
 )
-USD_PER_IMAGE = {"low": 0.02, "medium": 0.07, "high": 0.25}  # gpt-image, 1536x1024 (estimativa para o cost.json)
+USD_PER_IMAGE = {"low": 0.02, "medium": 0.07, "high": 0.25}  # gpt-image 1024x1024, estimativa
 API = "https://api.openai.com/v1"
 
 Post = Callable[[str, bytes, dict[str, str]], dict[str, Any]]
@@ -71,8 +77,38 @@ def image_path(slug: str) -> Path:
     return project_dir(slug) / "images" / "character.png"
 
 
-def prompt_for(outfit: str) -> str:
-    return KEEP + OUTFITS.get(outfit, OUTFITS["casual"])
+def prompt_for(outfit: str, pose: str) -> str:
+    return f"{KEEP}Pose and expression: {POSES[pose]}. Wearing {OUTFITS.get(outfit, OUTFITS['casual'])}."
+
+
+def last_pose(slug: str) -> str | None:
+    """Pose do último personagem gerado em outro livro (pelos cost.json versionados)."""
+    latest: tuple[str, str] | None = None
+    for path in config.PROJECTS_DIR.glob("*/cost.json"):
+        if path.parent.name == slug:
+            continue
+        try:
+            entries = json.loads(path.read_text(encoding="utf-8")).get("entries", [])
+        except (OSError, ValueError):
+            continue
+        for e in entries:
+            if e.get("stage") != "thumbnails" or e.get("pose") not in POSES:
+                continue
+            if latest is None or e.get("at", "") > latest[0]:
+                latest = (e.get("at", ""), e["pose"])
+    return latest[1] if latest else None
+
+
+def pick_pose(slug: str) -> str:
+    """Pose fixa por livro (hash do slug), pulando a do último vídeo para não repetir."""
+    names = list(POSES)
+    start = int(hashlib.sha256(slug.encode()).hexdigest(), 16) % len(names)
+    avoid = last_pose(slug)
+    for i in range(len(names)):
+        pose = names[(start + i) % len(names)]
+        if pose != avoid:
+            return pose
+    return names[start]
 
 
 def _http_post(url: str, body: bytes, headers: dict[str, str]) -> dict[str, Any]:
@@ -130,7 +166,11 @@ def generate(
     if not ref.exists():
         return CharacterResult(None, f"personagem desligado: referência {conf['reference']} não existe")
     out = image_path(slug)
-    prompt = prompt_for(outfit)
+    pose_file = out.with_suffix(".pose")
+    pose = pose_file.read_text(encoding="utf-8").strip() if pose_file.exists() else ""
+    if pose not in POSES:
+        pose = pick_pose(slug)
+    prompt = prompt_for(outfit, pose)
     try:
         model = pick_model(key, str(conf.get("model", "auto")), get)
         quality = str(conf.get("quality", "medium"))
@@ -140,13 +180,14 @@ def generate(
         stamp = out.with_suffix(".hash")
         if out.exists() and stamp.exists() and stamp.read_text(encoding="utf-8").strip() == digest:
             return CharacterResult(out)
-        fields = {"model": model, "prompt": prompt, "size": "1536x1024", "quality": quality, "n": "1"}
+        fields = {"model": model, "prompt": prompt, "size": "1024x1024", "quality": quality, "n": "1"}
         body, ctype = multipart(fields, "image[]", ref)
         data = post(f"{API}/images/edits", body, {"Authorization": f"Bearer {key}", "Content-Type": ctype})
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(base64.b64decode(data["data"][0]["b64_json"]))
         stamp.write_text(digest, encoding="utf-8")
-        cost.record(slug, "thumbnails", f"openai:{model}", USD_PER_IMAGE.get(quality, 0.07), outfit=outfit)
+        pose_file.write_text(pose, encoding="utf-8")
+        cost.record(slug, "thumbnails", f"openai:{model}", USD_PER_IMAGE.get(quality, 0.07), outfit=outfit, pose=pose)
         return CharacterResult(out)
     except urllib.error.HTTPError as e:
         detail = " ".join(e.read().decode(errors="replace").split())[:300]
