@@ -10,7 +10,7 @@ export const thumbnailSchema = z.object({
   theme: themeSchema,
   emphasis: z.string().optional(),       // palavra do título destacada com a cor de acento
   badge: z.string().optional(),          // selo curto, ex.: "Resumo em 4 min"
-  character: z.string().optional(),      // personagem do canal (public/): duas poses, antes (esq.) e depois (dir.)
+  character: z.string().optional(),      // personagem do canal (public/): uma figura de meio corpo, pose e roupa do tema
   bookName: z.string().optional(),       // nome curto do livro, sempre visível nas thumbs com personagem
 });
 
@@ -61,70 +61,93 @@ const Badge: React.FC<{ text?: string; theme: Theme; style?: React.CSSProperties
     }}>{text}</div>
   ) : null;
 
-// Uma metade da imagem do personagem (1536x1024): 0 = "antes" (esquerda), 1 = "depois" (direita).
-// A imagem é ampliada para mostrar da cabeça à cintura, com a pessoa centralizada no painel.
-// O fundo da imagem é o mesmo navy da thumbnail (CHAR_BG), então o recorte não aparece; o "lighten" deixa o brilho
-// atrás do personagem passar pelo fundo da imagem.
+// Personagem do canal: uma figura só, de meio corpo, numa imagem quadrada com fundo navy (CHAR_BG). A pose e a
+// roupa mudam a cada livro; o rosto e o traço vêm sempre da mesma referência.
 const CHAR_BG = "#0C111F";
-const CharacterHalf: React.FC<{ src: string; half: 0 | 1; width: number; height: number; style?: React.CSSProperties }> = ({
-  src, half, width, height, style,
-}) => {
-  const imgW = width * 2.3;               // cada metade ocupa ~1,15x a largura do painel
-  const left = width / 2 - imgW * (half === 0 ? 0.25 : 0.75);
-  return (
-    <div style={{ position: "absolute", width, height, overflow: "hidden", borderRadius: 30, ...style }}>
-      <Img src={staticFile(src)} style={{ position: "absolute", width: imgW, height: "auto", left, top: -height * 0.02, mixBlendMode: "lighten" }} />
-    </div>
-  );
-};
+const CHANNEL = "Falando Sobre Livros";
 
-const Tag: React.FC<{ text: string; bg: string; color: string; style: React.CSSProperties }> = ({ text, bg, color, style }) => (
-  <div style={{
-    position: "absolute", fontFamily: "Inter, sans-serif", fontSize: 30, fontWeight: 900, letterSpacing: 2,
-    padding: "8px 18px", borderRadius: 10, background: bg, color, ...style,
-  }}>{text}</div>
+const CharacterFigure: React.FC<{ src: string; size: number; style: React.CSSProperties }> = ({ src, size, style }) => (
+  <Img src={staticFile(src)} style={{ position: "absolute", width: size, height: size, mixBlendMode: "lighten", ...style }} />
 );
 
-// Nome do livro: faixa sólida embaixo, para quem procura pelo livro reconhecer na hora.
-const BookBar: React.FC<{ name: string; theme: Theme; style?: React.CSSProperties }> = ({ name, theme, style }) => (
+const ChannelPill: React.FC<{ theme: Theme; style?: React.CSSProperties }> = ({ theme, style }) => (
   <div style={{
-    position: "absolute", display: "flex", alignItems: "center", gap: 16, padding: "12px 26px 12px 18px",
-    background: theme.accent, borderRadius: 14, boxShadow: "0 12px 30px rgba(0,0,0,.45)", ...style,
+    position: "absolute", display: "flex", alignItems: "center", gap: 14, padding: "14px 30px 14px 20px",
+    background: "#ffffff", borderRadius: "0 26px 0 0", ...style,
   }}>
-    <div style={{ width: 34, height: 46, borderRadius: 5, background: theme.background, boxShadow: `5px 5px 0 ${theme.primary}` }} />
-    <div style={{ fontFamily: theme.font_heading, fontSize: name.length > 22 ? 40 : 50, fontWeight: 900, color: theme.background, letterSpacing: -1, whiteSpace: "nowrap" }}>{name}</div>
+    <div style={{ width: 30, height: 40, borderRadius: 5, background: theme.primary, boxShadow: `5px 5px 0 ${theme.accent}` }} />
+    <div style={{ fontFamily: theme.font_heading, fontSize: 30, fontWeight: 900, color: CHAR_BG, letterSpacing: -0.5 }}>{CHANNEL}</div>
   </div>
 );
 
-// Com personagem: 0 = antes e depois, 1 = personagem confiante ao lado do título. 2 continua tipográfica.
-const CharacterThumb: React.FC<Props & { character: string; bookName: string }> = ({ title, emphasis, theme, variant, character, bookName }) => {
-  const dark = CHAR_BG;
-  const glow = (c: string) => `radial-gradient(circle, ${c}55 0%, ${c}00 65%)`;
+const upperSize = (text: string, max: number) => (text.length <= 10 ? max : text.length <= 16 ? max * 0.8 : text.length <= 22 ? max * 0.66 : max * 0.56);
+
+// Duas variações com personagem, no estilo de thumbs de "melhores momentos": informações do vídeo à esquerda
+// (título, livro, autor e a mensagem curta) e o personagem grande à direita.
+//   0 = painel em diagonal com degradê; 1 = blocos empilhados (rótulo, livro, autor).
+const CharacterThumb: React.FC<Props & { character: string; bookName: string }> = ({ title, subtitle, badge, emphasis, theme, variant, character, bookName }) => {
+  const author = subtitle.split(" · ")[1] ?? "";
+  const glow = (c: string) => `radial-gradient(circle, ${c}66 0%, ${c}00 62%)`;
   if (variant === 1) {
     return (
-      <AbsoluteFill style={{ background: dark }}>
-        <div style={{ position: "absolute", right: -60, top: -40, width: 800, height: 800, background: glow(theme.primary) }} />
-        <CharacterHalf src={character} half={1} width={620} height={720} style={{ right: 10, top: 20, borderRadius: 0 }} />
-        <div style={{ position: "absolute", left: 60, top: 70, width: 640 }}>
-          <Title text={title} emphasis={emphasis} color="#ffffff" accent={theme.accent} size={titleSize(title, 150)} font={theme.font_heading} align="left" />
+      <AbsoluteFill style={{ background: CHAR_BG }}>
+        <div style={{ position: "absolute", right: -80, top: -60, width: 860, height: 860, background: glow(theme.primary) }} />
+        <CharacterFigure src={character} size={760} style={{ right: -40, top: 10 }} />
+        <div style={{ position: "absolute", left: 40, top: 40, width: 600, display: "flex", flexDirection: "column", gap: 14 }}>
+          <div style={{
+            background: theme.accent, color: CHAR_BG, fontFamily: theme.font_heading, fontWeight: 900, letterSpacing: -1,
+            fontSize: upperSize(title, 76), lineHeight: 1, textTransform: "uppercase", padding: "18px 24px",
+          }}>{title}</div>
+          <div style={{ display: "flex", gap: 14 }}>
+            <div style={{ width: 150, background: "#ffffff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ width: 70, height: 96, borderRadius: 8, background: theme.primary, boxShadow: `9px 9px 0 ${theme.accent}` }} />
+            </div>
+            <div style={{
+              flex: 1, background: theme.primary, color: "#ffffff", fontFamily: theme.font_heading, fontWeight: 900,
+              fontSize: bookName.length > 18 ? 52 : 66, lineHeight: 1.02, padding: "26px 24px", letterSpacing: -1,
+            }}>{bookName}</div>
+          </div>
+          {author && (
+            <div style={{ background: "#ffffff", color: CHAR_BG, fontFamily: theme.font_body, fontWeight: 800, fontSize: 38, padding: "14px 24px" }}>{author}</div>
+          )}
+          {badge && (
+            <div style={{ alignSelf: "flex-start", border: `4px solid ${theme.accent}`, color: theme.accent, fontFamily: theme.font_body, fontWeight: 900, fontSize: 34, padding: "8px 20px", textTransform: "uppercase", letterSpacing: 1 }}>{badge}</div>
+          )}
         </div>
-        <BookBar name={bookName} theme={theme} style={{ left: 60, bottom: 60 }} />
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 12, background: `linear-gradient(90deg, ${theme.accent}, ${theme.primary})` }} />
       </AbsoluteFill>
     );
   }
   return (
-    <AbsoluteFill style={{ background: dark }}>
-      <div style={{ position: "absolute", left: 20, top: 120, width: 600, height: 600, background: glow(theme.primary) }} />
-      <div style={{ position: "absolute", left: 660, top: 120, width: 600, height: 600, background: glow(theme.accent) }} />
-      <div style={{ position: "absolute", left: 636, top: 190, width: 8, height: 380, borderRadius: 4, background: theme.accent, opacity: 0.6 }} />
-      <CharacterHalf src={character} half={0} width={560} height={570} style={{ left: 40, top: 150 }} />
-      <CharacterHalf src={character} half={1} width={560} height={570} style={{ left: 680, top: 150 }} />
-      <div style={{ position: "absolute", left: 48, top: 22, right: 40 }}>
-        <Title text={title} emphasis={emphasis} color="#ffffff" accent={theme.accent} size={titleSize(title, 112)} font={theme.font_heading} align="left" />
+    <AbsoluteFill style={{ background: CHAR_BG }}>
+      <div style={{ position: "absolute", right: -60, top: 40, width: 820, height: 820, background: glow(theme.accent) }} />
+      <CharacterFigure src={character} size={780} style={{ right: -60, top: 0 }} />
+      <div style={{
+        position: "absolute", left: 0, top: 0, bottom: 0, width: 760,
+        clipPath: "polygon(0 0, 100% 0, 80% 100%, 0 100%)",
+        background: `radial-gradient(circle at 0% 0%, ${theme.primary}55 0%, ${theme.primary}00 45%), linear-gradient(160deg, #2a3a86 0%, #17204d 55%, #0f1530 100%)`,
+      }} />
+      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 772, clipPath: "polygon(98.4% 0, 100% 0, 80.8% 100%, 79.2% 100%)", background: theme.accent }} />
+      <div style={{ position: "absolute", left: 56, top: 0, bottom: 90, width: 600, display: "flex", flexDirection: "column", justifyContent: "center", gap: 26 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: theme.font_body, fontSize: 24, fontWeight: 800, color: "#ffffff", letterSpacing: 3, textTransform: "uppercase", opacity: 0.85 }}>
+          Resumo do livro
+          <div style={{ width: 160, height: 4, background: theme.accent }} />
+        </div>
+        <div style={{ textTransform: "uppercase" }}>
+          <Title text={title} emphasis={emphasis} color="#ffffff" accent={theme.accent} size={upperSize(title, 132)} font={theme.font_heading} align="left" />
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          <div style={{ width: 52, height: 72, borderRadius: 6, background: "#ffffff", boxShadow: `7px 7px 0 ${theme.accent}`, flexShrink: 0 }} />
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ fontFamily: theme.font_heading, fontSize: bookName.length > 18 ? 46 : 58, fontWeight: 900, color: "#ffffff", lineHeight: 1, letterSpacing: -1 }}>{bookName}</div>
+            {author && <div style={{ fontFamily: theme.font_body, fontSize: 30, fontWeight: 700, color: "#ffffff", opacity: 0.8, marginTop: 6 }}>{author}</div>}
+          </div>
+        </div>
+        {badge && (
+          <div style={{ alignSelf: "flex-start", background: theme.accent, color: CHAR_BG, fontFamily: theme.font_body, fontWeight: 900, fontSize: 32, padding: "8px 20px", borderRadius: 10, textTransform: "uppercase", letterSpacing: 1 }}>{badge}</div>
+        )}
       </div>
-      <Tag text="ANTES" bg={theme.primary} color={dark} style={{ left: 64, top: 176 }} />
-      <Tag text="DEPOIS" bg={theme.accent} color={dark} style={{ right: 64, top: 176 }} />
-      <BookBar name={bookName} theme={theme} style={{ left: "50%", bottom: 34, transform: "translateX(-50%)" }} />
+      <ChannelPill theme={theme} style={{ left: 0, bottom: 0 }} />
     </AbsoluteFill>
   );
 };
