@@ -22,12 +22,27 @@ from .. import character
 from ..config import load_config, project_dir
 from ..io import load_book, require_approved, write_json
 from ..models import SceneType, Script, Timeline
-from ..palette import video_theme
+from ..palette import contrast, video_theme
 from .align import normalize
 from .render import RENDERER_DIR, check_renderer, remotion_command
 from .timeline import timeline_path
 
 MAX_TITLE = 40
+
+# Fundos fixos das thumbs com personagem (Thumbnail.tsx): navy do personagem (CHAR_BG) e o tom mais claro do
+# painel em degradê. O destaque precisa ser legível nos dois; se nenhuma cor da capa servir (capa preta, por
+# exemplo), usa o amarelo do contorno do personagem.
+CHARACTER_BACKGROUNDS = ("#0C111F", "#2A3A86")
+CHARACTER_FALLBACK_ACCENT = "#FFC83D"
+MIN_ACCENT_CONTRAST = 3.0
+
+
+def character_accent(theme: dict[str, Any]) -> str:
+    """Cor de destaque das thumbs com personagem: a 1ª entre accent/primary do tema legível nos fundos escuros."""
+    for color in (theme.get("accent"), theme.get("primary")):
+        if color and all(contrast(color, bg) >= MIN_ACCENT_CONTRAST for bg in CHARACTER_BACKGROUNDS):
+            return color
+    return CHARACTER_FALLBACK_ACCENT
 
 
 @dataclass
@@ -82,6 +97,7 @@ def props_for(slug: str, script: Script, variant: int, character_src: str | None
         props["emphasis"] = emphasis
     if character_src and variant < 2:  # a 3ª fica tipográfica, para comparar
         props["character"] = character_src
+        props["theme"] = {**props["theme"], "accent": character_accent(props["theme"])}
         props["bookName"] = short_title(script.book.title)
     return props
 
