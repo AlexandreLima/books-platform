@@ -2,6 +2,7 @@ import React from "react";
 import { z } from "zod";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { Theme, themeSchema } from "../schema";
+import { contrast, mix, pickReadable, textOn } from "../colors";
 
 export const thumbnailSchema = z.object({
   title: z.string().max(40),             // 2–5 palavras grandes
@@ -70,15 +71,33 @@ const CharacterFigure: React.FC<{ src: string; size: number; style: React.CSSPro
   <Img src={staticFile(src)} style={{ position: "absolute", width: size, height: size, mixBlendMode: "lighten", ...style }} />
 );
 
-const ChannelPill: React.FC<{ theme: Theme; style?: React.CSSProperties }> = ({ theme, style }) => (
+const ChannelPill: React.FC<{ theme: Theme; accent: string; cover: string; style?: React.CSSProperties }> = ({ theme, accent, cover, style }) => (
   <div style={{
     position: "absolute", display: "flex", alignItems: "center", gap: 14, padding: "14px 30px 14px 20px",
     background: "#ffffff", borderRadius: "0 26px 0 0", ...style,
   }}>
-    <div style={{ width: 30, height: 40, borderRadius: 5, background: theme.primary, boxShadow: `5px 5px 0 ${theme.accent}` }} />
+    <BookIcon w={30} h={40} cover={cover} spine={mix(accent, "#000000", 0.15)} lines="#FFFFFF" shadow={accent} />
     <div style={{ fontFamily: theme.font_heading, fontSize: 30, fontWeight: 900, color: CHAR_BG, letterSpacing: -0.5 }}>{CHANNEL}</div>
   </div>
 );
+
+// Ícone de livro em CSS (capa, lombada e duas linhas de título), para não virar um retângulo liso quando a
+// capa e a lombada têm a mesma cor.
+const BookIcon: React.FC<{ w: number; h: number; cover: string; spine: string; lines: string; shadow: string }> = ({ w, h, cover, spine, lines, shadow }) => (
+  <div style={{ width: w, height: h, borderRadius: w * 0.11, background: cover, boxShadow: `${w * 0.13}px ${w * 0.13}px 0 ${shadow}`, position: "relative", overflow: "hidden", flexShrink: 0 }}>
+    <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: w * 0.2, background: spine }} />
+    <div style={{ position: "absolute", left: w * 0.34, right: w * 0.14, top: h * 0.22, height: Math.max(3, h * 0.07), background: lines, borderRadius: 2 }} />
+    <div style={{ position: "absolute", left: w * 0.34, right: w * 0.3, top: h * 0.36, height: Math.max(3, h * 0.07), background: lines, borderRadius: 2, opacity: 0.7 }} />
+  </div>
+);
+
+// Cores das thumbs com personagem (fundo navy fixo, não o do tema): o destaque precisa aparecer no navy. Se a
+// paleta da capa for preta (ex.: Quatro Mil Semanas), usa a cor de fundo da capa, que é a que identifica o livro.
+const characterColors = (theme: Theme) => {
+  const accent = pickReadable([theme.accent, theme.primary, theme.background, theme.surface], CHAR_BG);
+  const cover = contrast(theme.primary, "#FFFFFF") >= 3 ? theme.primary : CHAR_BG;
+  return { accent, onAccent: textOn(accent), cover, spine: mix(accent, "#000000", 0.15) };
+};
 
 const upperSize = (text: string, max: number) => (text.length <= 10 ? max : text.length <= 16 ? max * 0.8 : text.length <= 22 ? max * 0.66 : max * 0.56);
 
@@ -87,6 +106,7 @@ const upperSize = (text: string, max: number) => (text.length <= 10 ? max : text
 //   0 = painel em diagonal com degradê; 1 = blocos empilhados (rótulo, livro, autor).
 const CharacterThumb: React.FC<Props & { character: string; bookName: string }> = ({ title, subtitle, badge, emphasis, theme, variant, character, bookName }) => {
   const author = subtitle.split(" · ")[1] ?? "";
+  const c = characterColors(theme);
   const glow = (c: string) => `radial-gradient(circle, ${c}66 0%, ${c}00 62%)`;
   if (variant === 1) {
     return (
@@ -95,15 +115,15 @@ const CharacterThumb: React.FC<Props & { character: string; bookName: string }> 
         <CharacterFigure src={character} size={760} style={{ right: -40, top: 10 }} />
         <div style={{ position: "absolute", left: 40, top: 40, width: 600, display: "flex", flexDirection: "column", gap: 14 }}>
           <div style={{
-            background: theme.accent, color: CHAR_BG, fontFamily: theme.font_heading, fontWeight: 900, letterSpacing: -1,
+            background: c.accent, color: c.onAccent, fontFamily: theme.font_heading, fontWeight: 900, letterSpacing: -1,
             fontSize: upperSize(title, 76), lineHeight: 1, textTransform: "uppercase", padding: "18px 24px",
           }}>{title}</div>
           <div style={{ display: "flex", gap: 14 }}>
             <div style={{ width: 150, background: "#ffffff", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <div style={{ width: 70, height: 96, borderRadius: 8, background: theme.primary, boxShadow: `9px 9px 0 ${theme.accent}` }} />
+              <BookIcon w={70} h={96} cover={c.cover} spine={c.spine} lines="#FFFFFF" shadow={c.accent} />
             </div>
             <div style={{
-              flex: 1, background: theme.primary, color: "#ffffff", fontFamily: theme.font_heading, fontWeight: 900,
+              flex: 1, background: theme.primary, color: textOn(theme.primary), fontFamily: theme.font_heading, fontWeight: 900,
               fontSize: bookName.length > 18 ? 52 : 66, lineHeight: 1.02, padding: "26px 24px", letterSpacing: -1,
             }}>{bookName}</div>
           </div>
@@ -111,43 +131,43 @@ const CharacterThumb: React.FC<Props & { character: string; bookName: string }> 
             <div style={{ background: "#ffffff", color: CHAR_BG, fontFamily: theme.font_body, fontWeight: 800, fontSize: 38, padding: "14px 24px" }}>{author}</div>
           )}
           {badge && (
-            <div style={{ alignSelf: "flex-start", border: `4px solid ${theme.accent}`, color: theme.accent, fontFamily: theme.font_body, fontWeight: 900, fontSize: 34, padding: "8px 20px", textTransform: "uppercase", letterSpacing: 1 }}>{badge}</div>
+            <div style={{ alignSelf: "flex-start", border: `4px solid ${c.accent}`, color: c.accent, fontFamily: theme.font_body, fontWeight: 900, fontSize: 34, padding: "8px 20px", textTransform: "uppercase", letterSpacing: 1 }}>{badge}</div>
           )}
         </div>
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 12, background: `linear-gradient(90deg, ${theme.accent}, ${theme.primary})` }} />
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 12, background: `linear-gradient(90deg, ${c.accent}, ${theme.primary})` }} />
       </AbsoluteFill>
     );
   }
   return (
     <AbsoluteFill style={{ background: CHAR_BG }}>
-      <div style={{ position: "absolute", right: -60, top: 40, width: 820, height: 820, background: glow(theme.accent) }} />
+      <div style={{ position: "absolute", right: -60, top: 40, width: 820, height: 820, background: glow(c.accent) }} />
       <CharacterFigure src={character} size={780} style={{ right: -60, top: 0 }} />
       <div style={{
         position: "absolute", left: 0, top: 0, bottom: 0, width: 760,
         clipPath: "polygon(0 0, 100% 0, 80% 100%, 0 100%)",
         background: `radial-gradient(circle at 0% 0%, ${theme.primary}55 0%, ${theme.primary}00 45%), linear-gradient(160deg, #2a3a86 0%, #17204d 55%, #0f1530 100%)`,
       }} />
-      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 772, clipPath: "polygon(98.4% 0, 100% 0, 80.8% 100%, 79.2% 100%)", background: theme.accent }} />
+      <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 772, clipPath: "polygon(98.4% 0, 100% 0, 80.8% 100%, 79.2% 100%)", background: c.accent }} />
       <div style={{ position: "absolute", left: 56, top: 0, bottom: 90, width: 600, display: "flex", flexDirection: "column", justifyContent: "center", gap: 26 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: theme.font_body, fontSize: 24, fontWeight: 800, color: "#ffffff", letterSpacing: 3, textTransform: "uppercase", opacity: 0.85 }}>
           Resumo do livro
-          <div style={{ width: 160, height: 4, background: theme.accent }} />
+          <div style={{ width: 160, height: 4, background: c.accent }} />
         </div>
         <div style={{ textTransform: "uppercase" }}>
-          <Title text={title} emphasis={emphasis} color="#ffffff" accent={theme.accent} size={upperSize(title, 132)} font={theme.font_heading} align="left" />
+          <Title text={title} emphasis={emphasis} color="#ffffff" accent={c.accent} size={upperSize(title, 132)} font={theme.font_heading} align="left" />
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div style={{ width: 52, height: 72, borderRadius: 6, background: "#ffffff", boxShadow: `7px 7px 0 ${theme.accent}`, flexShrink: 0 }} />
+          <BookIcon w={52} h={72} cover="#FFFFFF" spine={c.accent} lines={CHAR_BG} shadow={c.accent} />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontFamily: theme.font_heading, fontSize: bookName.length > 18 ? 46 : 58, fontWeight: 900, color: "#ffffff", lineHeight: 1, letterSpacing: -1 }}>{bookName}</div>
             {author && <div style={{ fontFamily: theme.font_body, fontSize: 30, fontWeight: 700, color: "#ffffff", opacity: 0.8, marginTop: 6 }}>{author}</div>}
           </div>
         </div>
         {badge && (
-          <div style={{ alignSelf: "flex-start", background: theme.accent, color: CHAR_BG, fontFamily: theme.font_body, fontWeight: 900, fontSize: 32, padding: "8px 20px", borderRadius: 10, textTransform: "uppercase", letterSpacing: 1 }}>{badge}</div>
+          <div style={{ alignSelf: "flex-start", background: c.accent, color: c.onAccent, fontFamily: theme.font_body, fontWeight: 900, fontSize: 32, padding: "8px 20px", borderRadius: 10, textTransform: "uppercase", letterSpacing: 1 }}>{badge}</div>
         )}
       </div>
-      <ChannelPill theme={theme} style={{ left: 0, bottom: 0 }} />
+      <ChannelPill theme={theme} accent={c.accent} cover={c.cover} style={{ left: 0, bottom: 0 }} />
     </AbsoluteFill>
   );
 };
