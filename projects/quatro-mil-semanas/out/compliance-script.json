@@ -1,0 +1,34 @@
+{
+  "slug": "quatro-mil-semanas",
+  "phase": "script",
+  "at": "2026-12-03T08:21:37+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro está em boa forma. Não há estatística inventada, abertura genérica, citação literal, promessa perigosa nem fingimento de leitura. A ideia não confirmada (alegria de ficar de fora) aparece com ressalva. Restam dois pontos de atenção: a proximidade com o vídeo anterior sobre Essencialismo e a expressão \"na nossa leitura\".",
+  "issues": [
+    {
+      "policy": "Precisão: afirmação não confirmada",
+      "severity": "warning",
+      "evidence": "cenas com confiança baixa: idea3",
+      "fix": "Confirme o fato ou reformule sem afirmá-lo."
+    },
+    {
+      "policy": "Qualidade: anti-slop",
+      "severity": "warning",
+      "evidence": "3 frases com mais de 20 palavras (ex.: idea2: 'Imagine alguém com cinco frentes abertas, um curso de inglês, um concurso, a ref…')",
+      "fix": "Quebre em frases mais curtas, escritas para o ouvido."
+    },
+    {
+      "policy": "YouTube: conteúdo inautêntico",
+      "severity": "warning",
+      "evidence": "Ângulo: \"aceitar isso e escolher, de propósito, o que fica de fora\" vs. vídeo anterior Essencialismo: \"como escolher o que importa e dizer não ao resto\"; o CTA ainda indica o vídeo sobre Essencialismo.",
+      "fix": "Deixar mais explícito o ângulo próprio deste vídeo (a finitude das quatro mil semanas e a aceitação dos limites, em vez de método de priorização) e evitar repetir a mesma estrutura de \"escolher e dizer não\" do vídeo anterior."
+    },
+    {
+      "policy": "Honestidade sobre a origem",
+      "severity": "warning",
+      "evidence": "[recap] \"Na nossa leitura, o ponto forte é inverter a lógica do gênero.\"",
+      "fix": "Trocar por \"Na análise do canal\", já que as notas vêm de resumos e resenhas de terceiros, e a expressão \"leitura\" sugere que o livro foi lido."
+    }
+  ]
+}

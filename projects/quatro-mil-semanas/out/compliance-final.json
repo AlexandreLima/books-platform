@@ -1,0 +1,22 @@
+{
+  "slug": "quatro-mil-semanas",
+  "phase": "final",
+  "at": "2026-12-03T08:39:13+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Título, thumbnail e descrição batem com o conteúdo, a voz sintética está avisada na descrição e não há link de afiliado, então a declaração do Amazon Associados e a divulgação de comissão não se aplicam. Não há bloqueios; recomendo só limpar duas tags.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Tag \"livros para ler em 2024\"",
+      "fix": "Remover a tag: o livro é de 2021 e o vídeo não trata de leituras para 2024, então ela é irrelevante e envelhece rápido."
+    },
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Tag \"essencialismo\"",
+      "fix": "Remover a tag ou manter só a menção ao vídeo no CTA e na descrição, já que o vídeo resume outro livro e a tag pode atrair busca por outra obra."
+    }
+  ]
+}

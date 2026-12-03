@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "Quatro Mil Semanas: Gestão de tempo para mortais",
+    "author": "Oliver Burkeman",
+    "year": 2021
+  },
+  "angle": "Nunca vai caber tudo na sua vida: aceitar isso e escolher, de propósito, o que fica de fora é o que libera tempo para o que importa.",
+  "title_hook": "Nunca vai caber tudo",
+  "theme_id": "warm-editorial",
+  "target_minutes": 7,
+  "target_duration_s": 450,
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "narration": "Nunca vai caber tudo na sua vida, e quanto antes você aceita isso, mais tempo sobra para o que importa. Nos próximos minutos, você aprende a escolher o que fica de fora.",
+      "on_screen_text": "Nunca vai caber tudo",
+      "emphasis_words": [
+        "Nunca",
+        "fora"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "overflowing calendar pages",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "context",
+      "type": "context",
+      "narration": "Uma vida de oitenta anos tem pouco mais de quatro mil semanas. É essa conta que dá nome ao livro de Oliver Burkeman, de dois mil e vinte e um. O livro entrou na lista dos cem livros imperdíveis de dois mil e vinte e um da revista Time. Se você tem quarenta anos, metade delas já passou. Então a pergunta muda. Em vez de como fazer tudo, passa a ser o que merece o seu tempo. Só que existe um movimento que os métodos de produtividade costumam evitar, e o autor o considera central. Qual é ele? Você descobre no final. Mas antes, vamos ao problema dos métodos.",
+      "on_screen_text": "4 mil semanas",
+      "emphasis_words": [
+        "quatro mil semanas",
+        "metade"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "grid of weeks",
+        "layout": "big-number"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "idea1",
+      "type": "idea",
+      "narration": "Você já tentou o aplicativo perfeito de tarefas e, no fim da semana, a lista estava maior? Segundo o livro, isso não é falha sua. A maioria das técnicas cria só uma ilusão de produtividade. Elas não tratam da ansiedade que faz você querer dar conta de tudo. Pense nas mensagens de trabalho no celular. Você zera a caixa de entrada hoje e amanhã chegam outras. Ficar sem tempo é parte da condição humana, e não um defeito de método. Portanto, o primeiro passo é aceitar que nunca vai caber tudo. Faça isto hoje. Escreva o que você quer fazer nesta semana e marque o que vai ficar de fora. Isso alivia a culpa, mas não diz como escolher. Veja um exemplo.",
+      "on_screen_text": "Ilusão de produtividade",
+      "emphasis_words": [
+        "ilusão",
+        "ansiedade"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "endless to-do list",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "story1",
+      "type": "story",
+      "narration": "Imagine a Marina, que trabalha em um escritório em Belo Horizonte. Ela compra um caderno novo, baixa um aplicativo e acorda às cinco para dar conta de tudo. Em três semanas, entrega mais. Então o chefe passa a pedir mais. O tempo ganho some, e a ansiedade continua. Marina não falhou no método. Ela caiu na ilusão que o autor descreve, a de querer virar mágica do tempo. O que muda a história é escolher o que ela não vai mais fazer.",
+      "on_screen_text": "Mágica do tempo?",
+      "emphasis_words": [
+        "mágica do tempo"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "tired office worker morning",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "idea2",
+      "type": "idea",
+      "narration": "E como escolher? O autor sugere reservar tempo para o que é prioritário antes de qualquer outra coisa. Só depois o resto entra na agenda. Ele também propõe limitar a cerca de três os projetos em andamento. Imagine alguém com cinco frentes abertas, um curso de inglês, um concurso, a reforma do apartamento, a corrida de domingo e um negócio paralelo. Todos avançam um pouco e nenhum termina. O obstáculo real nem são as tarefas ruins. São as prioridades medianas, que parecem boas demais para recusar. Portanto, resista a elas. Hoje, escolha no máximo três projetos e agende o primeiro bloco de tempo para o mais importante. O resto vai para uma lista de espera. Vamos ver se isso ficou claro.",
+      "on_screen_text": "No máximo três projetos",
+      "emphasis_words": [
+        "três",
+        "prioritário"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "three priorities",
+        "layout": "list-reveal"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "quiz1",
+      "type": "quiz",
+      "narration": "Pause o vídeo e responda. Segundo o livro, o que ajuda a proteger o que importa?",
+      "on_screen_text": "Pause e responda",
+      "emphasis_words": [
+        "Pause"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "three answer cards",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Segundo o livro, o que ajuda a proteger o que importa?",
+        "options": [
+          "Acordar mais cedo para encaixar todas as tarefas",
+          "Reservar tempo ao prioritário primeiro e manter cerca de três projetos",
+          "Dividir o tempo por igual entre todos os projetos"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A resposta é a segunda opção. Reservar tempo ao prioritário primeiro e limitar a cerca de três projetos protege o que importa. Acordar mais cedo só tenta encaixar mais coisas. Dividir o tempo por igual alimenta as prioridades medianas."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "idea3",
+      "type": "idea",
+      "narration": "Cortar coisas parece só perda. Todo mundo conhece o medo de ficar de fora. Aquela festa, aquele curso, aquela série que todos comentam. Alguns resumos do livro apontam o contrário, a alegria de ficar de fora. Quando você escolhe não fazer algo de propósito, o prazer está no que escolheu. Pense num sábado em que você recusa três convites e fica em casa com a família. Se você não vive medindo o que perdeu, o sábado fica mais leve. Portanto, ao dizer não, lembre a que você está dizendo sim. Esse é o lado bom do corte. Mas ainda falta um problema, o de viver sempre olhando para a frente.",
+      "on_screen_text": "A alegria de ficar de fora",
+      "emphasis_words": [
+        "alegria",
+        "de propósito"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "cozy living room evening",
+        "layout": "split-right"
+      },
+      "confidence": "low",
+      "short_candidate": false
+    },
+    {
+      "id": "idea4",
+      "type": "idea",
+      "narration": "Imagine que você finalmente tira uma tarde livre. Mas já abre o celular pensando em como aproveitar bem o descanso, para voltar mais produtivo na segunda. Segundo o livro, viver sempre voltado ao futuro faz você perder o presente. E tratar o lazer como meio para algo esvazia o descanso. Um hobby vira tarefa. A caminhada vira meta de passos. Portanto, escolha ao menos uma atividade por semana que não sirva para nada além do prazer de fazê-la. Isso resolve o hoje, mas deixa outra pergunta. E se as coisas importantes simplesmente demoram?",
+      "on_screen_text": "Lazer não é meio",
+      "emphasis_words": [
+        "presente",
+        "lazer"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "hammock afternoon rest",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "idea5",
+      "type": "idea",
+      "narration": "Quando você quer resultado rápido, qualquer coisa lenta irrita. Pense em quem começa a estudar violão e desiste no segundo mês porque não toca a música inteira. Para o autor, paciência não é passividade. É deixar as coisas levarem o tempo que levam, e ele a trata como uma forma de poder sobre a própria vida. Quem aceita o ritmo real das coisas para de brigar com o relógio. Portanto, escolha um projeto importante e defina só quanto tempo vai dedicar por semana, sem exigir um prazo curto. Agora vamos checar como anda a sua relação com o tempo.",
+      "on_screen_text": "Paciência é poder",
+      "emphasis_words": [
+        "paciência",
+        "poder"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "guitar practice slow progress",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "selfcheck",
+      "type": "self_check",
+      "narration": "Responda com sinceridade. Quantas destas frases descrevem a sua semana? Você tem mais de três projetos ao mesmo tempo. Sente culpa quando a lista não zera. Transforma o descanso em tarefa. Tem pressa para ver resultado. Se marcou duas ou mais, o livro fala com o seu caso.",
+      "on_screen_text": "Quantas são verdade?",
+      "emphasis_words": [
+        "duas ou mais"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "checklist four items",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Mais de três projetos ao mesmo tempo",
+        "Culpa quando a lista não zera",
+        "Descanso que vira tarefa",
+        "Pressa para ver resultado"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "challenge1",
+      "type": "challenge",
+      "narration": "Desafio de vinte e quatro horas. Escolha uma coisa da sua lista e diga não a ela hoje, de propósito. Depois, reserve uma hora para o seu projeto mais importante antes de abrir qualquer mensagem. À noite, anote como se sentiu ao deixar aquilo de fora. Conte nos comentários.",
+      "on_screen_text": "Desafio de 24 horas",
+      "emphasis_words": [
+        "não",
+        "uma hora"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "clock twenty four hours",
+        "layout": "big-number"
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "narration": "Lembra do movimento que ficou guardado? É escolher, de propósito, o que fica de fora. Resumindo, uma vida tem pouco mais de quatro mil semanas, e nunca vai caber tudo. As técnicas de produtividade criam ilusão e não tratam a ansiedade. Reserve tempo ao prioritário primeiro e limite os projetos a cerca de três. Alguns resumos falam em alegria de ficar de fora. Viver para o futuro faz perder o presente, então deixe o lazer valer por si. E a paciência é uma forma de poder sobre a sua vida. Na nossa leitura, o ponto forte é inverter a lógica do gênero. A ressalva é que há leitores que acham o texto longo, e o subtítulo sugere uma produtividade convencional que o livro não entrega. Serve a quem vive sobrecarregado e já tentou vários sistemas. Serve menos a quem quer método passo a passo.",
+      "on_screen_text": "Escolha o que fica de fora",
+      "emphasis_words": [
+        "escolher",
+        "de fora"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "hand choosing one card",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "narration": "Agora a pergunta para os comentários. Qual projeto você vai tirar da sua lista para sobrar tempo ao que importa? Se quiser continuar nessa linha, assista ao vídeo sobre Essencialismo, que mostra como fazer menos e avançar mais. O link está na descrição.",
+      "on_screen_text": "O que você corta hoje?",
+      "emphasis_words": [
+        "comentários",
+        "Essencialismo"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "speech bubble question",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short1",
+      "title": "Por que você nunca dá conta de tudo, mesmo com aplicativo #shorts",
+      "hook_narration": "Você baixou o aplicativo perfeito e a lista só cresceu.",
+      "hook_text": "A lista só cresce?",
+      "scene_ids": [
+        "story1"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short2",
+      "title": "Teste: o que protege o que realmente importa na sua agenda? #shorts",
+      "hook_narration": "Só três projetos de cada vez. Será que funciona?",
+      "hook_text": "Teste: proteja o que importa",
+      "scene_ids": [
+        "quiz1",
+        "challenge1"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [],
+  "personal_take": "O ponto forte do livro é inverter a lógica do gênero: em vez de ensinar a render mais, propõe aceitar os limites e escolher o que fica de fora. Isso rendeu elogios e um lugar na lista de cem livros imperdíveis de dois mil e vinte e um da Time. A crítica mais comum em resenhas de leitores é de forma e tom: o texto poderia ser mais enxuto e incisivo, e a capa e o subtítulo vendem uma promessa de produtividade convencional que o livro não cumpre. Alguns leitores também acham o enfoque pouco aplicável na prática. Vale para quem vive sobrecarregado e já tentou vários sistemas sem resultado, e vale menos para quem procura método passo a passo ou ferramentas prontas.",
+  "thumbnail_text": "4 mil semanas",
+  "next_video": "essencialismo"
+}

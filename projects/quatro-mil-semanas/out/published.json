@@ -1,0 +1,23 @@
+{
+  "main": {
+    "video_id": "QiuhcmfzBXk",
+    "url": "https://youtu.be/QiuhcmfzBXk",
+    "privacy": "private",
+    "publish_at": "2026-12-03T10:00:00Z",
+    "warnings": [
+      "thumbnail não enviada (HTTP 403: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=QiuhcmfzBXk&alt=json&uploadType=media returned \"The thumbnail can't be set for the specified video. The request might not be properly authorized.\". Details: \"[{'message': \"The thumbnail can't be set for the specified video. The request might not be properly authorized.\", 'domain': 'youtube.thumbnail', 'reason': 'forbidden', 'location': 'videoId', 'locationType': 'parameter'}]\">). Verifique o canal em https://www.youtube.com/verify. Coloque-a no YouTube Studio."
+    ]
+  },
+  "short1": {
+    "video_id": "2U3lLx5K5FA",
+    "url": "https://youtu.be/2U3lLx5K5FA",
+    "privacy": "private",
+    "publish_at": "2026-12-03T10:00:00Z"
+  },
+  "short2": {
+    "video_id": "iivc0Eu6oUY",
+    "url": "https://youtu.be/iivc0Eu6oUY",
+    "privacy": "private",
+    "publish_at": "2026-12-03T10:00:00Z"
+  }
+}
