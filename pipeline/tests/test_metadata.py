@@ -254,3 +254,36 @@ def test_book_links_flags():
     assert book_links({}, aff, buy) == (aff, None)
     assert book_links({"book_link": {"common": True}}, None, buy) == (None, buy)
     assert book_links({"book_link": {"affiliate": False, "common": True}}, aff, buy) == (None, buy)
+
+
+def test_debate_question_goes_to_descriptions():
+    """A pergunta que divide opiniões fecha o resumo do vídeo e entra na descrição de cada Short."""
+    from test_models import modern
+
+    from lem.models import Script
+    from lem.stages.metadata import compose
+
+    script = Script.model_validate(modern(5))
+    data = json.loads(json.dumps(DRAFT))
+    assert MetadataDraft.model_validate(data).main.debate_question == ""  # rascunhos antigos continuam válidos
+    plain = compose(script, MetadataDraft.model_validate(data), affiliate_link=None, chapters=None, music=None)
+    assert "💬" not in plain["main"]["description"]
+
+    data["main"]["debate_question"] = "Sun Tzu está certo: evitar a briga vale mais? Ou isso é fugir?"
+    data["shorts"][0]["question"] = "Você concorda com Sun Tzu?"
+    meta = compose(script, MetadataDraft.model_validate(data), affiliate_link=None, chapters=None, music=None)
+    desc = meta["main"]["description"]
+    assert "💬 Sun Tzu está certo" in desc
+    assert desc.index("Para o canal, vale a releitura.") < desc.index("💬 Sun Tzu está certo")
+    assert any("💬 Você concorda com Sun Tzu?" in s["description"] for s in meta["shorts"])
+
+
+def test_prompts_ask_for_counterintuitive_short_titles_and_debate_question():
+    from test_models import modern
+
+    from lem.models import Script
+    from lem.stages.metadata import render_prompt
+
+    prompt = render_prompt(Script.model_validate(modern(5)), [])
+    assert "conselho contraintuitivo com o nome do autor" in prompt
+    assert "Sun Tzu" in prompt and "`debate_question`" in prompt

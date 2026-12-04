@@ -487,8 +487,18 @@ class MainMetadataDraft(BaseModel):
     summary: str = Field(description="Resumo em 3 a 5 linhas, parafraseado, incluindo a opinião do canal.")
     tags: list[str] = Field(min_length=10, max_length=15, description="10 a 15 tags em PT-BR, sem '#'.")
     hashtags: list[str] = Field(default_factory=list, max_length=3, description="Até 3 hashtags, com '#'.")
-    pinned_comment: str = Field(description="Comentário fixado que repete a pergunta do CTA do vídeo.")
+    pinned_comment: str = Field(
+        description="Comentário fixado: a mesma pergunta que divide opiniões (debate_question / CTA do vídeo)."
+    )
     community_poll: CommunityPoll
+    debate_question: str = Field(
+        "",
+        max_length=160,
+        description=(
+            "Pergunta que divide opiniões, com dois lados defensáveis, ex.: 'Sun Tzu está certo: vale mais evitar"
+            " a briga do que vencê-la? Ou isso é covardia?'. Vai no fim do resumo da descrição."
+        ),
+    )
 
     @field_validator("titles")
     @classmethod
@@ -518,6 +528,11 @@ class ShortMetadataDraft(BaseModel):
         max_length=100, description="Título do Short começando pelo nome do livro e terminando em #shorts."
     )
     description: str = Field(description="1 a 2 linhas que funcionam sozinhas e apontam para o vídeo completo.")
+    question: str = Field(
+        "",
+        max_length=160,
+        description="Pergunta que divide opiniões sobre o gancho do Short, para puxar comentários.",
+    )
 
 
 class CarouselLesson(BaseModel):
