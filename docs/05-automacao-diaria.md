@@ -87,6 +87,12 @@ diário → Run workflow** (`ambos`, `vps` ou `github`; dá para informar um liv
 estudo do algoritmo de 2026), o agendamento e o "ambos" produzem só o 1º vídeo (VPS); o 2º job fica pulado. Volte
 para `2` para retomar VPS + GitHub. Disparo manual `github` continua funcionando sozinho.
 
+**Formatos em rodízio e teste A/B:** cada roteiro sai num de 4 formatos (`lem/formats.py`: missões, os erros que o
+livro corrige, um caso do começo ao fim, vale a pena ler?), escolhido pelo menos usado nos últimos vídeos e nunca o
+mesmo do anterior (`video_format` no book.yaml força um). Depois do upload, `projects/<slug>/out/ab-test.md` traz os 3
+títulos, as 3 thumbs (no artefato do run) e o link do Studio para ligar o "Testar e comparar"; o mesmo texto aparece no
+resumo do run.
+
 ### 5. Métricas do canal (toda segunda)
 `.github/workflows/analytics.yml` roda `lem analytics` às 08:00 de segunda e grava `reports/analytics/<data>.md` e
 `projects/<slug>/analytics.json` (views, views engajadas, CTR, % assistida, retenção aos 30 s, maiores quedas com a

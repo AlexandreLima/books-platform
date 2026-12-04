@@ -63,6 +63,11 @@ TargetMinutes = Field(
 
 
 ContentOrigin = Literal["human", "ai_draft"]
+VideoFormat = Literal["missoes", "erros", "caso", "vale_a_pena"]
+VIDEO_FORMAT_HELP = (
+    "Formato do vídeo (lem/formats.py): missoes (cada ideia é uma missão), erros (os erros que o livro corrige), "
+    "caso (uma história do livro do começo ao fim) ou vale_a_pena (análise crítica: para quem é e para quem não é)."
+)
 HEX_COLOR = r"^#[0-9A-Fa-f]{6}$"
 
 
@@ -116,6 +121,9 @@ class Book(BaseModel):
         "", description="Estratégia editorial sugerida pela pesquisa (ângulo, tipo de abertura, o que evitar)."
     )
     outfit: Outfit | None = Field(None, description=OUTFIT_HELP + " Vazio: casual.")
+    video_format: VideoFormat | None = Field(
+        None, description=VIDEO_FORMAT_HELP + " Vazio: rodízio automático (o menos usado nos últimos vídeos)."
+    )
 
     @property
     def minutes(self) -> int:
@@ -327,6 +335,7 @@ class Script(BaseModel):
     thumbnail_text: str = Field(
         "", max_length=40, description="Texto grande da thumbnail (2–4 palavras). Vazio: usa o on_screen_text do hook."
     )
+    video_format: VideoFormat = Field("missoes", description=VIDEO_FORMAT_HELP)
     next_video: str = Field(
         "",
         description="Slug de um vídeo já publicado do canal que o cta indica como o próximo a assistir (da lista "
@@ -435,6 +444,7 @@ class ScriptDraft(Script):
         description="Faixa de duração do vídeo: N a N+1 minutos (use a do livro).",
     )
     thumbnail_text: str = Field(max_length=40, description="Texto grande da thumbnail (2–4 palavras).")
+    video_format: VideoFormat = Field(description="Formato pedido no prompt (seção 'Formato deste vídeo').")
     next_video: str = Field(
         description="Slug do vídeo já publicado que o cta indica (um da lista do prompt), ou vazio se não houver."
     )
