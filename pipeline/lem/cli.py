@@ -218,6 +218,10 @@ def shorts(
         console.print(f"[green]{short_id}[/] · {seconds:.1f} s")
     for video in report.videos:
         console.print(f"[green]Short pronto:[/] {video}")
+    for image in report.covers:
+        console.print(f"[green]Capa do Short:[/] {image}")
+    for w in report.warnings:
+        console.print(f"[yellow]aviso:[/] {w}")
 
 
 @app.command()

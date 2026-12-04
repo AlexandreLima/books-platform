@@ -13,11 +13,12 @@ Os Shorts são o funil de descoberta do canal. Cada Short precisa funcionar **so
 2. Delegue ao agente **editor-shorts**: ele avalia os candidatos e propõe até 3 Shorts com:
    - `hook_narration` (≤ 15 palavras, prende nos 2 primeiros segundos)
    - `scene_ids` (1–3 cenas; o quiz costuma ser o melhor Short)
+   - `cover_text` (2–4 palavras de impacto: capa no 1º quadro e thumbnail do Short no feed)
    - `title` (≤ 100 caracteres, termina com `#shorts`)
    - Estimativa de duração: (palavras do gancho + cenas + CTA) / 150 × 60 ≤ 55 s
 3. Mostre a proposta. Com o OK do usuário, atualize `shorts` no script.json e rode `uv run lem validate <slug>`.
    - Se o roteiro já estava aprovado, mudar os Shorts exige nova aprovação (`lem approve`).
-4. Renderize: `uv run lem shorts <slug>` (após tts/align). Saída em `out/short-<id>.mp4`.
+4. Renderize: `uv run lem shorts <slug>` (após tts/align). Saída em `out/short-<id>.mp4` + a capa `out/short-<id>-cover.jpg` (vai como thumbnail do Short no upload).
 5. Controle de qualidade: stills em 1 s, no meio e 2 s antes do fim. Verifique que nada importante fica nos 15% inferiores (área da interface do YouTube) e que a legenda não cobre o texto principal.
 
 ## Boas práticas

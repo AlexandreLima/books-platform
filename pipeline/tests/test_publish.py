@@ -254,3 +254,13 @@ def test_affiliate_marks_paid_promotion_on_main_and_shorts(ready_project):
 
 def test_no_affiliate_no_paid_promotion(ready_project):
     assert all("paidProductPlacementDetails" not in u.body for u in publish.build_plan(SLUG, CFG, include_shorts=True))
+
+
+def test_short_cover_goes_as_short_thumbnail(ready_project, ledger):
+    (ready_project / "out" / "short-short1-cover.jpg").write_bytes(b"jpg")
+    plan = publish.build_plan(SLUG, CFG, include_shorts=True)
+    short1, short2 = plan[1], plan[2]
+    assert short1.thumbnail is not None and short1.thumbnail.name == "short-short1-cover.jpg"
+    assert short2.thumbnail is None  # sem capa: o YouTube escolhe o quadro
+    assert publish._image_type(short1.thumbnail) == "image/jpeg"
+    assert publish._image_type(plan[0].thumbnail) == "image/png"

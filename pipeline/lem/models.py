@@ -287,6 +287,11 @@ class ShortSpec(BaseModel):
     hook_text: str = Field(
         "", description="Texto grande na tela durante o gancho (≤ 7 palavras). Vazio: o pipeline deriva do gancho."
     )
+    cover_text: str = Field(
+        "",
+        description="Capa do Short (1º quadro e thumbnail no feed): 2 a 4 palavras de impacto, em tom de alerta ou "
+        "segredo (ex.: 'Pare de confiar nele'). Vazio: o pipeline deriva do gancho ou usa o nome do livro.",
+    )
     scene_ids: list[str] = Field(min_length=1, max_length=3)
     cta_narration: str = "O resumo completo está no canal."
 
@@ -302,6 +307,13 @@ class ShortSpec(BaseModel):
     def _hook_text_len(cls, v: str) -> str:
         if count_words(v) > 7:
             raise ValueError("hook_text do Short deve ter no máximo 7 palavras")
+        return v
+
+    @field_validator("cover_text")
+    @classmethod
+    def _cover_text_len(cls, v: str) -> str:
+        if count_words(v) > 5:
+            raise ValueError("cover_text do Short deve ter no máximo 5 palavras (ideal: 2 a 4)")
         return v
 
 
@@ -629,6 +641,16 @@ class CoverOverlay(BaseModel):
     )
 
 
+class ShortCover(BaseModel):
+    """Capa do Short: tela cheia no 1º quadro (durante o gancho) e a mesma imagem vai como thumbnail do Short."""
+
+    text: str = Field(description="2 a 4 palavras grandes, em caixa alta; a última fica na cor de destaque.")
+    book: str = Field(description="Nome curto do livro (+ autor), numa faixa menor abaixo do texto.")
+    accent: str = Field(description="Cor de destaque legível no fundo navy.")
+    character_src: str | None = Field(None, description="Personagem do canal dentro de renderer/public, se houver.")
+    duration_frames: int = Field(gt=0, description="Quantos quadros a capa fica na tela a partir do quadro 0.")
+
+
 class Timeline(BaseModel):
     schema_version: str = TIMELINE_SCHEMA_VERSION
     format: Literal["main", "short"] = "main"
@@ -643,3 +665,4 @@ class Timeline(BaseModel):
     chapters: list[tuple[int, str]] = Field(default_factory=list)
     scenes: list[TimelineScene]
     cover: CoverOverlay | None = None
+    short_cover: ShortCover | None = None

@@ -60,6 +60,15 @@ export const coverSchema = z.object({
   windows: z.array(z.tuple([z.number().int(), z.number().int().positive()])),
 });
 
+// Capa do Short (opcional): tela cheia do quadro 0 até duration_frames (o gancho). O quadro 0 vira a thumbnail.
+export const shortCoverSchema = z.object({
+  text: z.string(),
+  book: z.string(),
+  accent: z.string(),
+  character_src: z.string().nullable().optional(),
+  duration_frames: z.number().int().positive(),
+});
+
 export const timelineSchema = z.object({
   schema_version: z.literal("1.0"),
   format: z.enum(["main", "short"]),
@@ -74,9 +83,11 @@ export const timelineSchema = z.object({
   chapters: z.array(z.tuple([z.number().int(), z.string()])),
   scenes: z.array(timelineSceneSchema),
   cover: coverSchema.nullable().optional(),
+  short_cover: shortCoverSchema.nullable().optional(),
 });
 
 export type Timeline = z.infer<typeof timelineSchema>;
 export type TimelineScene = z.infer<typeof timelineSceneSchema>;
 export type Theme = z.infer<typeof themeSchema>;
 export type Cover = z.infer<typeof coverSchema>;
+export type ShortCoverProps = z.infer<typeof shortCoverSchema>;

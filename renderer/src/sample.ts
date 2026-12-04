@@ -35,4 +35,5 @@ export const sampleMain: Timeline = {
 export const sampleShort: Timeline = {
   ...sampleMain, format: "short", width: 1080, height: 1920, duration_frames: 450, chapters: [],
   scenes: scenes.slice(0, 2),
+  short_cover: { text: "Pare de confiar nele", book: "O Príncipe · Maquiavel", accent: "#FFC83D", character_src: null, duration_frames: 90 },
 };

@@ -104,6 +104,7 @@ Escolha também `theme_id` entre {{ themes | join(", ") }}, coerente com o tom d
 Preencha `shorts` com 2 Shorts verticais (≤ 59 s) que funcionem **sozinhos**, sem depender do vídeo longo:
 - `hook_narration`: gancho próprio de até 15 palavras (será narrado no início do Short): de preferência um **conselho contraintuitivo atribuído ao autor**, que contraria o senso comum e que o livro de fato defende (ex.: "{{ book.author }} diz para você nunca <X>, mesmo que <Y>.").
 - `hook_text` (opcional): texto grande na tela durante o gancho, até 7 palavras.
+- `cover_text`: capa do Short (1º quadro e imagem no feed), **2 a 4 palavras** de impacto em tom de alerta, ordem ou segredo, que façam a pessoa parar de rolar ("Pare de confiar nele", "Nunca mostre isso", "O erro dos gentis"). Sem o nome do livro (ele já aparece numa faixa), sem ponto final, e fiel ao que o livro defende.
 - `scene_ids`: 1 a 3 cenas do vídeo principal que serão reaproveitadas (de preferência o quiz e a ideia mais forte).
 - `title`: título com até 100 caracteres terminando em `#shorts`, no mesmo espírito do gancho: conselho contraintuitivo com o nome do autor ("Por que {{ book.author }} diz para nunca <X> (mesmo que <Y>)", "<N> regras de {{ book.author }} para <situação>").
 - A soma da narração das cenas escolhidas + gancho + CTA deve caber em cerca de 50 s (≈ 125 palavras).
