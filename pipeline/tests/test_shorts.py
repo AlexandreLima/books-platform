@@ -91,7 +91,7 @@ def test_run_writes_timelines_and_renders_each_short(aligned_project, renderer_d
     assert [p.name for p in report.timelines] == [f"{s.id}.json" for s in script.shorts]
     for path in report.timelines:
         Timeline.model_validate(json.loads(path.read_text(encoding="utf-8")))
-    assert [c[4] for c in runner.calls] == ["Short"] * len(script.shorts)
+    assert [c[4] for c in runner.calls if c[2] == "render"] == ["Short"] * len(script.shorts)
     assert report.videos[0] == aligned_project / "out" / f"short-{script.shorts[0].id}.mp4"
     assert (renderer_dir / "public" / "projects" / SLUG / "audio" / f"short-{script.shorts[0].id}-hook.wav").exists()
 
@@ -116,3 +116,51 @@ def test_short_title_band_drops_subtitle():
     from lem.stages.metadata import short_title
 
     assert short_title("Hábitos Atômicos: um método fácil e comprovado") == "Hábitos Atômicos"
+
+
+def test_cover_text_fallbacks():
+    from lem.stages.shorts import cover_text
+
+    script = load_script(SLUG)
+    spec = script.shorts[0]
+    assert cover_text(spec.model_copy(update={"cover_text": "Pare de confiar nele"}), script) == "Pare de confiar nele"
+    short_hook = spec.model_copy(update={"cover_text": "", "hook_text": "Vença sem lutar"})
+    assert cover_text(short_hook, script) == "Vença sem lutar"
+    long_hook = spec.model_copy(update={"cover_text": "", "hook_text": "A maior vitória é não lutar nunca"})
+    assert cover_text(long_hook, script) == "A Arte da Guerra"
+
+
+def test_cover_text_over_five_words_is_refused():
+    from lem.models import ShortSpec
+
+    script = load_script(SLUG)
+    with pytest.raises(ValueError, match="cover_text"):
+        ShortSpec.model_validate({**script.shorts[0].model_dump(), "cover_text": "um dois três quatro cinco seis"})
+
+
+def test_short_cover_spans_the_hook_and_can_be_turned_off(aligned_project):
+    script = load_script(SLUG)
+    tl = shorts.build(SLUG, script, script.shorts[0], CFG, character_src="projects/x/character.png")
+    assert tl.short_cover is not None
+    assert tl.short_cover.duration_frames == tl.scenes[0].duration_frames
+    assert tl.short_cover.character_src == "projects/x/character.png"
+    assert "Sun Tzu" in tl.short_cover.book
+    off = {**CFG, "video": {**CFG["video"], "short": {**CFG["video"]["short"], "cover": False}}}
+    assert shorts.build(SLUG, script, script.shorts[0], off).short_cover is None
+
+
+def test_run_renders_cover_still_for_each_short(aligned_project, renderer_dir):
+    runner = FakeRun()
+    report = shorts.run(SLUG, cfg=CFG, renderer_dir=renderer_dir, runner=runner)
+    script = load_script(SLUG)
+    stills = [c for c in runner.calls if c[2] == "still"]
+    assert len(stills) == len(script.shorts)
+    assert all("--frame=0" in c and "--image-format=jpeg" in c for c in stills)
+    assert report.covers[0] == aligned_project / "out" / f"short-{script.shorts[0].id}-cover.jpg"
+
+
+def test_cover_accent_skips_white_and_dark_colors():
+    from lem.stages.shorts import cover_accent
+
+    assert cover_accent({"primary": "#BCA329", "accent": "#FFFFFF"}) == "#BCA329"
+    assert cover_accent({"primary": "#000000", "accent": "#FFFFFF"}) == "#FFC83D"

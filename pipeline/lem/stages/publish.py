@@ -7,7 +7,8 @@
   `status.containsSyntheticMedia` (youtube.synthetic_media) e `selfDeclaredMadeForKids = false`.
   Depois: thumbnail escolhida (thumbnails.set) e legenda .srt gerada do timeline (captions.insert).
 - Shorts (opcional, --shorts): out/short-<id>.mp4 com o título/descrição de metadata.json e a legenda
-  do timeline vertical.
+  do timeline vertical. Se `lem shorts` gerou out/short-<id>-cover.jpg (a capa), ela vai como thumbnail do
+  Short; se o YouTube recusar, vira só aviso (o 1º quadro do Short já é a capa).
 - Upload resumable em blocos com retry exponencial (5xx, 429 e falhas de rede).
 - Cota (padrão do Google): 100 videos.insert/dia num balde próprio + 10.000 unidades/dia para o resto
   (thumbnails.set = 50, captions.insert = 400). O uso do dia (horário do Pacífico) fica em
@@ -242,11 +243,17 @@ def build_plan(
             short_srt.write_text(timeline_srt(Timeline.model_validate_json(tl_file.read_text("utf-8"))), "utf-8")
             snippet = _snippet(short["title"], short["description"], short["tags"], yt)
             body = _body(snippet, _status(yt, publish_at), _paid_placement(yt, short))
-            plan.append(Upload(short["id"], video, body, short_srt))
+            # capa do Short (lem shorts); sem ela, o YouTube escolhe o quadro
+            short_cover = out / f"short-{short['id']}-cover.jpg"
+            plan.append(Upload(short["id"], video, body, short_srt, short_cover if short_cover.exists() else None))
     return plan
 
 
 # --------------------------------------------------------------------------- API
+
+
+def _image_type(path: Path) -> str:
+    return "image/jpeg" if path.suffix.lower() in (".jpg", ".jpeg") else "image/png"
 
 
 def _env_path(name: str, default: str) -> Path:
@@ -348,7 +355,9 @@ def attach_extras(
     if item.thumbnail:
         try:
             with_retry(
-                youtube.thumbnails().set(videoId=video_id, media_body=media(item.thumbnail, "image/png")).execute,
+                youtube.thumbnails()
+                .set(videoId=video_id, media_body=media(item.thumbnail, _image_type(item.thumbnail)))
+                .execute,
                 sleep=sleep,
             )
             ledger.add(units=UNITS["thumbnails.set"])
