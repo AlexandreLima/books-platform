@@ -26,7 +26,7 @@ from zoneinfo import ZoneInfo
 
 from rich.console import Console
 
-from . import config, cover
+from . import abtest, config, cover
 from .backlog import Backlog, Item, book_key
 from .config import ROOT, load_config
 from .io import book_path, load_book, load_script, save_book, script_path
@@ -261,6 +261,12 @@ class Daily:
         warnings = [f"{key}: {w}" for key, ws in getattr(report, "warnings", {}).items() for w in ws]
         for w in warnings:
             self.log(f"aviso: {w}")
+        try:
+            ab = abtest.write(slug)
+            if ab:
+                self.log(f"teste A/B pronto: projects/{slug}/out/{ab.name}")
+        except Exception as e:  # noqa: BLE001 - o pacote do A/B nunca derruba o vídeo do dia
+            self.log(f"aviso: não gerei o pacote do teste A/B ({e})")
         status = "scheduled" if when else "uploaded"
         return DailyResult(slug, status, "\n".join(warnings), urls=urls, publish_at=when)
 

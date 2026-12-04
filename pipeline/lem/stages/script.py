@@ -7,6 +7,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from .. import formats
 from ..catalog import PublishedVideo, published_videos
 from ..config import PROMPTS_DIR, THEMES_DIR, load_config, project_dir
 from ..io import load_book, save_script
@@ -18,14 +19,22 @@ def theme_ids() -> list[str]:
     return sorted(p.stem for p in THEMES_DIR.glob("*.json"))
 
 
-def render_prompt(book: Book, catalog: list[PublishedVideo] | None = None) -> str:
-    """`catalog`: vídeos já publicados que o cta pode indicar (padrão: os do repositório, menos este livro)."""
+def render_prompt(book: Book, catalog: list[PublishedVideo] | None = None, video_format: str | None = None) -> str:
+    """`catalog`: vídeos já publicados que o cta pode indicar (padrão: os do repositório, menos este livro).
+    `video_format`: formato do rodízio (padrão: formats.pick)."""
     if catalog is None:
         catalog = published_videos(exclude=book.slug)
+    video_format = video_format or formats.pick(book)
     env = Environment(loader=FileSystemLoader(PROMPTS_DIR), undefined=StrictUndefined, autoescape=False)
     schema = json.dumps(Script.model_json_schema(), ensure_ascii=False, indent=1)
     body = env.get_template("roteiro.md.j2").render(
-        book=book, themes=theme_ids(), minutes=book.minutes, words=word_budget(book.minutes), catalog=catalog
+        book=book,
+        themes=theme_ids(),
+        minutes=book.minutes,
+        words=word_budget(book.minutes),
+        catalog=catalog,
+        video_format=video_format,
+        fmt=formats.FORMATS[video_format],
     )
     return f"{body}\n\n## JSON Schema de `Script`\n```json\n{schema}\n```\n"
 
@@ -40,7 +49,8 @@ def run(slug: str, *, feedback: str = "") -> Path:
             f"Rode a pesquisa automática (lem research {slug} ou /novo-livro no Claude Code) ou preencha à mão."
         )
     catalog = published_videos(exclude=slug)
-    prompt = render_prompt(book, catalog)
+    video_format = formats.pick(book)
+    prompt = render_prompt(book, catalog, video_format)
     if feedback:
         prompt += (
             "\n\n## Correções obrigatórias\nA versão anterior deste roteiro foi bloqueada pela revisão de "
@@ -52,6 +62,7 @@ def run(slug: str, *, feedback: str = "") -> Path:
     script = get_llm(load_config()).generate_script(book, prompt)
     if script is None:  # modo manual
         return prompt_file
+    script = script.model_copy(update={"video_format": video_format})  # o rodízio manda, não o modelo
     return save_script(slug, check_next_video(script, catalog))
 
 

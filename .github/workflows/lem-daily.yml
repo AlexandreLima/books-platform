@@ -105,6 +105,13 @@ jobs:
           [ -n "$AFFILIATE_LINK" ] && args+=(--affiliate-link "$AFFILIATE_LINK")
           uv run lem daily "${args[@]}"
 
+      - name: Teste A/B (títulos e thumbs para o Studio)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          f=$(ls -t projects/*/out/ab-test.md 2>/dev/null | head -1)
+          [ -n "$f" ] && [ "$f" -nt .secrets/youtube_token.json ] && cat "$f" >> "$GITHUB_STEP_SUMMARY" || true
+
       # Instagram: depois do YouTube e isolado dele. continue-on-error + timeout próprio: uma falha aqui
       # nunca derruba o vídeo diário (só aparece como aviso). Sem IG_ACCESS_TOKEN a etapa se desliga.
       - name: Instagram — preparar os posts (não afeta o YouTube)
@@ -129,7 +136,7 @@ jobs:
             [ -e "$f" ] && git add "$f"
           done
           for f in projects/*/out/compliance-*.json projects/*/out/metadata.json projects/*/out/published.json \
-                   projects/*/out/metadata.draft.json projects/*/out/instagram.json; do
+                   projects/*/out/metadata.draft.json projects/*/out/instagram.json projects/*/out/ab-test.md; do
             [ -e "$f" ] && git add -f "$f"
           done
           if ! git diff --cached --quiet; then

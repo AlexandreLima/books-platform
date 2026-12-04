@@ -183,6 +183,7 @@ def repetition_issues(script: Script, previous: list[tuple[str, Script]]) -> lis
                     "Abra o vídeo com uma pergunta, dado ou situação diferente.",
                 )
             )
+    issues += structure_issues(script, previous)
     recent_themes = [other.theme_id for _, other in previous[:2]]
     if len(recent_themes) == 2 and all(t == script.theme_id for t in recent_themes):
         issues.append(
@@ -191,6 +192,38 @@ def repetition_issues(script: Script, previous: list[tuple[str, Script]]) -> lis
                 "warning",
                 f"tema visual '{script.theme_id}' repetido pelo 3º vídeo seguido",
                 "Escolha outro theme_id para variar a identidade visual.",
+            )
+        )
+    return issues
+
+
+STRUCTURE_WINDOW = 10  # roteiros recentes comparados na estrutura
+STRUCTURE_REPEATS = 2  # quantos deles podem ter a mesma sequência de cenas antes do aviso
+
+
+def structure_issues(script: Script, previous: list[tuple[str, Script]]) -> list[ComplianceIssue]:
+    """Molde repetido: mesma sequência de tipos de cena em vários vídeos recentes, ou o mesmo formato seguido."""
+    issues: list[ComplianceIssue] = []
+    seq = [s.type for s in script.scenes]
+    recent = previous[:STRUCTURE_WINDOW]
+    same = [slug for slug, other in recent if [s.type for s in other.scenes] == seq]
+    if len(same) >= STRUCTURE_REPEATS:
+        issues.append(
+            issue(
+                "YouTube: conteúdo inautêntico/repetitivo",
+                "warning",
+                f"mesma sequência de cenas de {len(same)} dos últimos {len(recent)} vídeos ({', '.join(same[:3])})",
+                "Mude a ordem do meio (onde ficam quiz, story e self_check/challenge), como pede o formato.",
+            )
+        )
+    last = [other.video_format for _, other in previous[:2]]
+    if len(last) == 2 and all(f == script.video_format for f in last):
+        issues.append(
+            issue(
+                "YouTube: conteúdo inautêntico/repetitivo",
+                "warning",
+                f"formato '{script.video_format}' pelo 3º vídeo seguido",
+                "Deixe video_format vazio no book.yaml para o rodízio escolher outro formato.",
             )
         )
     return issues
