@@ -1,0 +1,34 @@
+{
+  "slug": "o-principe",
+  "phase": "script",
+  "at": "2026-12-04T08:19:21+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Roteiro sem bloqueios: não finge leitura pessoal, a análise é do canal, não há citação literal nem estatística inventada, e nenhum ponto \"não confirmado\" aparece como fato. O hook espelha o gancho do título, o open loop do dique emprestado é fechado em s10 e o fechamento não tem despedida. Há três ajustes recomendados, de precisão factual e de clareza do quiz.",
+  "issues": [
+    {
+      "policy": "YouTube: conteúdo inautêntico/repetitivo",
+      "severity": "warning",
+      "evidence": "tema visual 'warm-editorial' repetido pelo 3º vídeo seguido",
+      "fix": "Escolha outro theme_id para variar a identidade visual."
+    },
+    {
+      "policy": "Desinformação (fatos precisam estar corretos ou marcados como incertos)",
+      "severity": "warning",
+      "evidence": "[s6] \"Maquiavel diz que a escolha dos auxiliares revela a qualidade de quem lidera. Por isso o livro fala de conselheiros e do perigo dos aduladores.\"",
+      "fix": "Conferir em fonte o trecho dos auxiliares e conselheiros (a pesquisa confirmou só os caps. 6 e 25) ou suavizar para \"o livro também trata de conselheiros e aduladores\", sem atribuir a tese como confirmada."
+    },
+    {
+      "policy": "Desinformação (fatos precisam estar corretos ou marcados como incertos)",
+      "severity": "warning",
+      "evidence": "[s7] \"Ele os apresenta como homens que chegaram ao topo pela própria virtù, e não por sorte.\" e \"Ou seja, preparo conta mais do que berço.\"",
+      "fix": "Acrescentar que, para Maquiavel, a fortuna só lhes deu a oportunidade e a virtù fez o resto, para não simplificar demais o capítulo 6."
+    },
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "[s5] \"Um colega só consegue clientes porque o chefe os indica. Segundo Maquiavel, qual é o maior risco dele? A resposta certa é a segunda.\"",
+      "fix": "Narrar as alternativas (A, B, C) antes de revelar a resposta, ou dizer a resposta por extenso, para o quiz funcionar só com áudio."
+    }
+  ]
+}

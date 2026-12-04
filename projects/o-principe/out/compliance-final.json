@@ -1,0 +1,22 @@
+{
+  "slug": "o-principe",
+  "phase": "final",
+  "at": "2026-12-04T08:36:08+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Metadados, título e divulgações estão em ordem: o título corresponde ao conteúdo, a descrição avisa que a narração é gerada por IA e não há link de afiliado, então as regras da Amazon e do CONAR não se aplicam. Não encontrei bloqueios, só dois ajustes recomendados na descrição, nos capítulos e na linha de palavras-chave.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "⏱️ Capítulos: 00:00 Introdução / 00:11 Capítulo 6 / 00:59 Capítulo 25 / 01:47 Capítulo 6",
+      "fix": "Reescreva os capítulos com títulos descritivos e sem repetição (ex.: 'Fortuna e virtù', 'Armas próprias', 'Quiz', 'Desafio de 24 horas'), cobrindo o vídeo inteiro até os 6 a 7 minutos."
+    },
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Palavra-chave: O Príncipe, Nicolau Maquiavel, resumo.",
+      "fix": "Remova essa linha de palavras-chave da descrição, pois já existem tags e o texto já cita o livro e o autor naturalmente."
+    }
+  ]
+}

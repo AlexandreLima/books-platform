@@ -1,0 +1,89 @@
+slug: o-principe
+title: O Príncipe
+author: Nicolau Maquiavel
+year: 1532
+category: filosofia política
+notes: '- Maquiavel não descreve o governante ideal: escreve um guia realista de como
+  conquistar e manter o poder, apoiado na história e na sua experiência como diplomata
+  em Florença, separando política de moral e religião.
+
+  - Virtù é o que você faz com habilidade, iniciativa e preparo; fortuna é o que acontece
+  com você. No cap. 25, a fortuna lembra um rio que transborda: não se evita a cheia,
+  mas se constroem diques antes.
+
+  - Onde falta virtù organizada, a fortuna manda: quem não se prepara fica refém das
+  circunstâncias e do acaso.
+
+  - Quem depende de forças e recursos alheios nunca está seguro, por isso Maquiavel
+  defende ter armas próprias; Savonarola serve de exemplo de profeta desarmado que
+  fracassa.
+
+  - A escolha dos auxiliares revela a qualidade de quem lidera, daí o livro tratar
+  de conselheiros e do perigo dos aduladores.
+
+  - Fundadores como Moisés, Ciro, Rômulo e Teseu são apresentados como homens que
+  chegaram ao topo pela própria virtù e não por sorte.
+
+  - O governante precisa combinar força e astúcia, a imagem do leão e da raposa (confirmada
+  apenas em resumo de blog; checar antes de usar).
+
+  '
+personal_take: 'O ponto forte de O Príncipe é o realismo: um texto curto que trata
+  o poder como ele funciona, e não como deveria funcionar. A crítica mais comum é
+  a separação entre ética e política, que deu ao autor fama de cínico e levou a Igreja
+  a incluir a obra no Index em 1559; há ainda uma leitura minoritária, associada a
+  Rousseau, de que seria uma sátira aos Médici. Vale para quem se interessa por poder,
+  história e filosofia política. Não é um manual de liderança moderna nem um guia
+  ético: os exemplos vêm da Itália renascentista e pedem contexto.
+
+  '
+affiliate_link: null
+buy_link: https://www.amazon.com.br/dp/6584956199
+cover_palette:
+  background: '#041D00'
+  primary: '#BCA329'
+  accent: '#FFFFFF'
+cover_asin: '6584956199'
+show_cover: null
+public_domain: true
+content_origin: ai_draft
+sources:
+- https://www.britannica.com/topic/The-Prince
+- https://pt.wikipedia.org/wiki/O_Pr%C3%ADncipe
+- https://pt.wikipedia.org/wiki/Nicolau_Maquiavel
+- https://www.britannica.com/biography/Niccolo-Machiavelli
+- https://humanistperspectives.org/216/some-observations-on-machiavellis-the-prince/
+- https://investidura.com.br/resenhas/filosofiadoreito/resenha-sobre-o-livro-o-principe-de-nicolau-maquiavel/
+- https://leituradevalor.com.br/o-principe-maquiavel-resumo/
+- https://plato.stanford.edu/entries/machiavelli/
+- https://web.viu.ca/johnstoi/introser/machiavelli.htm
+- https://cdl-static.s3-sa-east-1.amazonaws.com/trechos/9788563560032.pdf
+uncertainties:
+- Não confirmei o número de capítulos; só por memória são 26, sem fonte. Confirmei
+  apenas o cap. 25 (virtù/fortuna) e o cap. 6 (profetas armados).
+- Não pesquisei a passagem sobre ser amado ou temido, por isso ela não entrou nas
+  ideias-chave.
+- A imagem do leão e da raposa foi confirmada só por títulos de seção de um blog;
+  checar com segunda fonte antes de usar no roteiro.
+- A divisão de 50% fortuna / 50% virtù aparece em blog e não foi conferida no texto;
+  não usar como citação direta.
+- 'Divergência de datas: um PDF do constitution.org indica escrito c. 1505 e publicado
+  1515, enquanto Britannica e Wikipédia indicam escrito em 1513 e publicado em 1532
+  (adotado).'
+- 'public_domain é true para o texto original (Maquiavel morreu em 1527), mas traduções
+  modernas (Maurício Santana Dias, Penguin-Companhia 2010; Diogo Pires Aurélio, Editora
+  34, 2017) têm direitos próprios: parafrasear e não citar trechos; se citar, mudar
+  para false.'
+- Não identifiquei a edição brasileira mais vendida nem vi a capa, por isso cover_palette
+  ficou vazio.
+- Não consultei a página da Companhia das Letras com a sinopse oficial nem resenhas
+  de veículos jornalísticos; a crítica vem de fontes acadêmicas e enciclopédicas.
+- Não consegui abrir o artigo completo da Stanford Encyclopedia sobre O Príncipe;
+  usei apenas trechos e a biografia.
+target_minutes: 6
+angle_hint: Abrir com o dilema 'e se o líder eficaz não for o líder bom?' ou com a
+  cena de Maquiavel, afastado do poder, escrevendo aos Médici; tratar o livro como
+  lição de preparo diante do acaso (virtù contra fortuna). Evitar tom de 'truques
+  de manipulação', a visão de 'maquiavélico = vilão' e a redundância com As 48 Leis
+  do Poder.
+outfit: estrategista

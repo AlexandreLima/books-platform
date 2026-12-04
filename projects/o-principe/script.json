@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "O Príncipe",
+    "author": "Nicolau Maquiavel",
+    "year": 1532
+  },
+  "angle": "Fortuna é um rio que transborda, e a virtù é o dique que você constrói antes da cheia, com recursos que são seus.",
+  "title_hook": "pare de culpar a sorte, construa diques antes",
+  "theme_id": "warm-editorial",
+  "target_minutes": 6,
+  "target_duration_s": 390,
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "narration": "Maquiavel diz que a sorte é um rio que transborda, e quem não construiu diques antes paga o preço. Em seis minutos, você descobre como construir os seus.",
+      "on_screen_text": "Sorte ou dique?",
+      "emphasis_words": [
+        "rio",
+        "diques"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "river flood dam",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s2",
+      "type": "context",
+      "narration": "Em mil quinhentos e treze, Nicolau Maquiavel escreveu O Príncipe com a experiência de diplomata em Florença. No capítulo seis, ele usa Savonarola como exemplo de profeta desarmado que fracassou. Boas intenções, sozinhas, não seguram ninguém. Então por que Savonarola caiu, enquanto fundadores como Moisés e Ciro chegaram ao topo? E existe um dique que você nunca deveria pegar emprestado. Qual? A resposta vem no fim. O livro só foi publicado em mil quinhentos e trinta e dois. Ele não descreve o governante ideal. É um guia realista de como o poder funciona, separado de moral e religião. Por isso as ideias dele servem como lente, desde que você lembre que o cenário é a Itália renascentista.",
+      "on_screen_text": "Florença, 1513",
+      "emphasis_words": [
+        "Savonarola",
+        "dique"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "Renaissance Florence skyline",
+        "layout": "split-left"
+      },
+      "chapter": "Capítulo 6",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s3",
+      "type": "idea",
+      "narration": "Seu projeto deu errado e você culpou o azar? Maquiavel separa duas forças. Fortuna é o que acontece com você. Virtù é o que você faz com habilidade, iniciativa e preparo. No capítulo vinte e cinco, ele compara a fortuna a um rio que transborda. Você não evita a cheia, mas pode construir diques antes dela. Pense numa demissão inesperada. Quem mantém o currículo atualizado e os contatos vivos sente o tranco, mas segue de pé. Quem não tem nada pronto fica refém do acaso. O ganho é menos estrago e mais reação. Aplique hoje assim. Escolha uma cheia provável na sua vida e escreva um dique para ela, em uma frase. Isso resolve o rio, mas não diz de quem esse dique deve ser.",
+      "on_screen_text": "Fortuna é rio, virtù é dique",
+      "emphasis_words": [
+        "fortuna",
+        "virtù",
+        "diques"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "river dam diagram",
+        "layout": "split-right"
+      },
+      "chapter": "Capítulo 25",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s4",
+      "type": "story",
+      "narration": "De quem deve ser o dique? Seu. Maquiavel defende ter armas próprias, porque quem depende de forças e recursos alheios nunca está seguro. Savonarola é o caso do capítulo seis. Tinha discurso e convicção, mas nada próprio para impor o que pregava. Hoje isso se parece com o profissional que depende de um único chefe, de uma única plataforma ou de um único cliente. Quando essa peça sai do jogo, o dique vai junto. Ter armas próprias não significa fazer tudo sozinho. Significa que o essencial não depende da boa vontade de outra pessoa. Portanto, tenha pelo menos uma habilidade ou uma fonte de renda que continue sua se alguém sair de cena. Comece pequeno, com uma habilidade treinada vinte minutos por dia. Mas e as pessoas ao seu redor, ajudam ou atrapalham?",
+      "on_screen_text": "Recurso alheio, risco próprio",
+      "emphasis_words": [
+        "armas próprias",
+        "alheios"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "lone prophet unarmed",
+        "layout": "full-bleed"
+      },
+      "chapter": "Capítulo 6",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s5",
+      "type": "quiz",
+      "narration": "Pause o vídeo e responda. Um colega só consegue clientes porque o chefe os indica. Segundo Maquiavel, qual é o maior risco dele?",
+      "on_screen_text": "Qual é o risco?",
+      "emphasis_words": [
+        "risco"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "three choices question",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Um colega só consegue clientes porque o chefe os indica. Qual é o maior risco dele, segundo Maquiavel?",
+        "options": [
+          "Ele tem pouca sorte",
+          "Depende de um recurso alheio e nunca está seguro",
+          "Ele deveria confiar mais no chefe"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A resposta certa é a segunda. Quem depende de recursos alheios nunca está seguro. O dique precisa ser seu, feito de habilidade que ninguém retira de você."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s6",
+      "type": "idea",
+      "narration": "Agora imagine que seus diques já são seus. Quem você escolhe como ajuda também conta. Maquiavel diz que a escolha dos auxiliares revela a qualidade de quem lidera. Por isso o livro fala de conselheiros e do perigo dos aduladores. No trabalho ou na família, o adulador é quem concorda com tudo para evitar conflito. Ele parece apoio, mas esconde de você a informação que você precisa. Portanto, dê a uma pessoa de confiança a permissão de discordar de você. Quando ela discordar, ouça até o fim antes de responder. Tudo isso vale só para quem já nasceu com herança?",
+      "on_screen_text": "Cuidado com o adulador",
+      "emphasis_words": [
+        "auxiliares",
+        "aduladores"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "advisor whispering to ruler",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s7",
+      "type": "idea",
+      "narration": "Maquiavel responde com os fundadores Moisés, Ciro, Rômulo e Teseu. Ele os apresenta como homens que chegaram ao topo pela própria virtù, e não por sorte. Aqui o livro anima, porque o topo não pertence só a quem já nasce perto dele. Ou seja, preparo conta mais do que berço. Na vida real, pense em quem abre o primeiro negócio sem dinheiro de família, mas com disciplina e uma boa rede de contatos. O caminho é mais lento, porém menos refém do acaso. Troque a pergunta. Em vez de pensar que sorte eu tenho, pergunte que preparo eu controlo. Falta só medir onde você está.",
+      "on_screen_text": "Preparo vence o berço",
+      "emphasis_words": [
+        "virtù",
+        "preparo"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "ancient founder statue",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s8",
+      "type": "self_check",
+      "narration": "Hora de se medir. Quantos destes você já faz? Primeiro, você tem um plano escrito para a próxima cheia provável. Segundo, você tem uma habilidade ou renda que não depende de uma só pessoa. Terceiro, alguém pode discordar de você sem medo. Se marcou menos de três, escolha um item e comece nas próximas vinte e quatro horas.",
+      "on_screen_text": "Quantos você já faz?",
+      "emphasis_words": [
+        "três"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "checklist three items",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Tenho um plano escrito para a próxima cheia provável",
+        "Tenho uma habilidade ou renda que não depende de uma só pessoa",
+        "Alguém pode discordar de mim sem medo"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s9",
+      "type": "challenge",
+      "narration": "Desafio de vinte e quatro horas. Pegue uma folha e divida em duas colunas. Na esquerda, escreva três coisas que podem dar errado neste ano e que você não controla. Na direita, escreva um dique para cada uma. Escolha o mais simples e construa hoje. Amanhã você terá um rio a menos para se preocupar.",
+      "on_screen_text": "Três cheias, três diques",
+      "emphasis_words": [
+        "dique"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "two column notebook",
+        "layout": "big-number"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s10",
+      "type": "recap",
+      "narration": "Voltemos ao dique que você nunca deve pegar emprestado. É o que depende dos recursos de outra pessoa. Foi isso que deixou Savonarola desarmado, e foi o preparo próprio que levou os fundadores ao topo. Em resumo, a fortuna é o rio e a virtù é o dique, construído antes da cheia. Quem depende de recursos alheios nunca está seguro. Quem você escolhe para ajudar revela a sua qualidade, então fuja do adulador. E preparo próprio pode abrir caminho onde não há herança. Mas lembre que os exemplos vêm da Itália renascentista, e o livro não é um manual de liderança moderna.",
+      "on_screen_text": "O dique tem que ser seu",
+      "emphasis_words": [
+        "dique",
+        "preparo próprio"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "four pillars summary",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s11",
+      "type": "cta",
+      "narration": "A crítica mais comum é que Maquiavel separa ética de política e ganha fama de cínico. A Igreja chegou a incluir a obra no Index em mil quinhentos e cinquenta e nove. Na sua opinião, ele acerta ao descrever o poder como ele é, ou isso é um exagero perigoso? Responda nos comentários. Se você gosta de estratégia, o próximo vídeo é sobre Sun Tzu. Você vai descobrir por que, para ele, a melhor vitória é não lutar.",
+      "on_screen_text": "Maquiavel acerta ou exagera?",
+      "emphasis_words": [
+        "comentários"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "debate chat bubbles",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short-1",
+      "title": "Por que Nicolau Maquiavel diz para desconfiar de quem concorda com tudo #shorts",
+      "hook_narration": "Nicolau Maquiavel diz para você desconfiar de quem sempre concorda com você.",
+      "hook_text": "Desconfie de quem concorda sempre",
+      "scene_ids": [
+        "s6"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short-2",
+      "title": "Nicolau Maquiavel diz para não depender de recursos alheios (mesmo com bom chefe) #shorts",
+      "hook_narration": "Nicolau Maquiavel diz que depender de ajuda alheia nunca é seguro, mesmo com bom chefe.",
+      "hook_text": "Ajuda alheia nunca é segura",
+      "scene_ids": [
+        "s5"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [
+    "https://plato.stanford.edu/entries/machiavelli/",
+    "https://www.britannica.com/topic/The-Prince",
+    "https://pt.wikipedia.org/wiki/O_Pr%C3%ADncipe"
+  ],
+  "personal_take": "O ponto forte de O Príncipe é o realismo: um texto curto que trata o poder como ele funciona, e não como deveria funcionar. A crítica mais comum é a separação entre ética e política, que deu ao autor fama de cínico e levou a Igreja a incluir a obra no Index em mil quinhentos e cinquenta e nove. Há ainda uma leitura minoritária, associada a Rousseau, de que seria uma sátira aos Médici. Na nossa leitura, vale para quem se interessa por poder, história e filosofia política. O livro não é um manual de liderança moderna nem um guia ético, e os exemplos vêm da Itália renascentista e pedem contexto.",
+  "thumbnail_text": "Sorte ou dique?",
+  "next_video": "a-arte-da-guerra"
+}
