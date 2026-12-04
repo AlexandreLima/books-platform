@@ -176,6 +176,8 @@ def compose(
     if chapters:
         blocks.append(f"⏱️ Capítulos\n{chapters.strip()}")
     blocks.append(main.summary.strip())
+    if main.debate_question.strip():
+        blocks.append(f"💬 {main.debate_question.strip()}")
     if next_video:
         blocks.append(f"▶ Assista em seguida: {next_video.title}\n{next_video.url}")
     blocks.append("\n".join(x for x in [AI_NOTICE, f"🎵 {music}" if music else ""] if x))
@@ -193,6 +195,8 @@ def compose(
             title = f"{title} #shorts"[:100]
         full = f"▶ Resumo completo no canal: {channel_url(channel)}" if channel else "▶ Resumo completo no canal."
         lines = [d.description.strip() if d else ""]
+        if d and d.question.strip():
+            lines.append(f"💬 {d.question.strip()}")
         if affiliate_link:  # divulgação junto do link, também no Short
             lines.append(f"📚 Livro: {affiliate_link}\n{AFFILIATE_NOTICE}")
         elif buy_link:
