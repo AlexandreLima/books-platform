@@ -73,6 +73,8 @@ class VideoReport:
 
     def alerts(self) -> list[str]:
         out: list[str] = []
+        if not self.metrics.get("views"):  # sem views (ou ainda sem dados): nada a interpretar
+            return out
         ctr = self.metrics.get("videoThumbnailImpressionsClickRate")
         if self.ref.kind == "main" and ctr is not None and ctr < CTR_LOW:
             out.append(f"CTR {ctr:.1f}% (< {CTR_LOW:.0f}%): título/thumb não estão convencendo")
@@ -389,6 +391,13 @@ def render_report(reports: list[VideoReport], warnings: list[str], when: date, d
         )
     lines += ["", '"Assistiu vs. passou" dos Shorts não sai pela API: confira no YouTube Studio.', ""]
     alerts = [(r, a) for r in reports for a in r.alerts()]
+    no_views = [r for r in mains if not r.metrics.get("views")]
+    if mains and len(no_views) == len(mains):
+        warnings = [
+            *warnings,
+            "nenhum vídeo longo com views na janela: confira se o login do Analytics foi feito no canal certo "
+            "(canal de marca, não a conta pessoal) e se o Studio mostra views",
+        ]
     lines += ["## Alertas", ""]
     lines += [f"- {r.title or r.ref.slug} ({r.ref.kind}): {a}" for r, a in alerts] or ["- Nenhum."]
     if warnings:

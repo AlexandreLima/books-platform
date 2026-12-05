@@ -73,6 +73,12 @@ youtube:
   default_language: pt-BR
   synthetic_media: true   # marcar conteúdo alterado/sintético quando usar voz de IA realista
   paid_promotion_with_affiliate: true   # com link de afiliado, marca "inclui promoção paga" no upload
+  playlists:                # vídeo novo entra na playlist da série (lem/playlists.py); ids em projects/playlists.json
+    enabled: true
+    privacy: public         # a playlist; os vídeos continuam privados/agendados como sempre
+    title_prefix: "Resumos de livros: "
+    fallback: Desenvolvimento pessoal
+    # series: [{name: "Hábitos", keywords: [habito]}, ...]   # opcional: troca a lista padrão do código
 
 # --- Link do livro na Amazon (descrição do vídeo, Shorts e legendas do Instagram) ---------------------
 # Link comum (sem afiliado) manda o público para a loja sem comissão. Desligado em 01/12/2026 até o

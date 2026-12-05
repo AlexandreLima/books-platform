@@ -145,3 +145,12 @@ def test_report_and_per_project_files():
     assert "| Título M1 | 2026-11-20 | 100 | 80 |" in md
     assert "## Shorts" in md and "RELATED_VIDEO 60%" in md
     assert "CTR 3.2%" in md
+
+
+def test_no_views_means_no_alerts_and_a_login_hint():
+    refs = [analytics.VideoRef(SLUG, "main", "M1", date(2026, 11, 20))]
+    reports, warnings = analytics.collect(FakeAnalytics(), FakeData(), today=date(2026, 12, 3), refs=refs)
+    reports[0].metrics["views"] = 0
+    assert reports[0].alerts() == []
+    md = analytics.render_report(reports, warnings, date(2026, 12, 3), 28)
+    assert "- Nenhum." in md and "canal certo" in md

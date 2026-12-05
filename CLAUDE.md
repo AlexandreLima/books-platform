@@ -12,6 +12,7 @@ pipeline/            Python (uv): CLI `lem`, modelos, etapas, providers
   lem/daily.py       `lem daily`: orquestra o vídeo do dia de ponta a ponta
   lem/formats.py     rodízio de 4 formatos de roteiro (missoes, erros, caso, vale_a_pena)
   lem/abtest.py      out/ab-test.md: 3 títulos + 3 thumbs para o "Testar e comparar" do Studio
+  lem/playlists.py   playlist por série temática (projects/playlists.json) e link do longo nos Shorts
   lem/backlog.py     backlog no GitHub Project (GraphQL)
   lem/instagram_api.py  Graph API do Instagram + mídias na release pública ig-<slug>
   lem/providers/     llm/ (claude, manual) tts/ (azure, openai, kokoro) image/
