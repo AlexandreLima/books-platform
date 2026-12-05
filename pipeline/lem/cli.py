@@ -339,8 +339,10 @@ def youtube_login(
             "no secret YT_ANALYTICS_TOKEN_JSON do repositório (GitHub → Settings → Secrets → Actions)."
         )
         return
-    publish_stage.youtube_service()
-    console.print("[green]Login feito.[/] Copie o token (YT_TOKEN_FILE) para a VPS.")
+    publish_stage.youtube_service(interactive=True)
+    console.print(
+        "[green]Login feito.[/] Grave o token no repositório: gh secret set YT_TOKEN_JSON < .secrets/youtube_token.json"
+    )
 
 
 @app.command()

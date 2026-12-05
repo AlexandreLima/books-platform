@@ -426,6 +426,7 @@ def _env_path(name: str, default: str) -> Path:
 def services(interactive: bool = False) -> tuple[Any, Any]:  # pragma: no cover - rede e credenciais
     """(YouTube Analytics v2, YouTube Data v3) com o token de leitura (YT_ANALYTICS_TOKEN_FILE)."""
     try:
+        from google.auth.exceptions import RefreshError
         from google.auth.transport.requests import Request
         from google.oauth2.credentials import Credentials
         from google_auth_oauthlib.flow import InstalledAppFlow
@@ -439,7 +440,10 @@ def services(interactive: bool = False) -> tuple[Any, Any]:  # pragma: no cover 
     token = _env_path("YT_ANALYTICS_TOKEN_FILE", ".secrets/youtube_analytics_token.json")
     creds = Credentials.from_authorized_user_file(str(token), SCOPES) if token.exists() else None
     if creds and creds.expired and creds.refresh_token:
-        creds.refresh(Request())
+        try:
+            creds.refresh(Request())
+        except RefreshError:
+            creds = None  # vencido ou revogado: login novo (interativo) ou a mensagem abaixo
     if not creds or not creds.valid:
         if not interactive:
             raise FileNotFoundError(
