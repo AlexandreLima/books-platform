@@ -1,0 +1,76 @@
+{
+  "collected_on": "2026-12-05",
+  "videos": [
+    {
+      "kind": "main",
+      "video_id": "rRXGVpH5_7E",
+      "title": "Os 7 Hábitos das Pessoas Altamente Eficazes: Ganhe rumo sem mais horas",
+      "publish_at": "2026-12-02",
+      "duration_s": 439,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": [
+        "assistem em média 0% (< 40%)"
+      ]
+    },
+    {
+      "kind": "short1",
+      "video_id": "scxoiVR9NZ8",
+      "title": "Os 7 Hábitos das Pessoas Altamente Eficazes: convite novo? Teste do hábito 2 #shorts",
+      "publish_at": "2026-12-02",
+      "duration_s": 39,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    },
+    {
+      "kind": "short2",
+      "video_id": "Xzk12b2eyFo",
+      "title": "Os 7 Hábitos das Pessoas Altamente Eficazes: pare de gastar energia à toa #shorts",
+      "publish_at": "2026-12-02",
+      "duration_s": 49,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    }
+  ]
+}

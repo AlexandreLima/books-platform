@@ -1,0 +1,76 @@
+{
+  "collected_on": "2026-12-05",
+  "videos": [
+    {
+      "kind": "main",
+      "video_id": "-1005vbRO28",
+      "title": "Hábitos Atômicos: Hábitos que duram começam pequenos demais",
+      "publish_at": "2026-11-30",
+      "duration_s": 456,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": [
+        "assistem em média 0% (< 40%)"
+      ]
+    },
+    {
+      "kind": "short1",
+      "video_id": "z8Leu_pbdBY",
+      "title": "Hábitos Atômicos: qual ajuste faz você ler mais à noite? #shorts",
+      "publish_at": "2026-11-30",
+      "duration_s": 38,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    },
+    {
+      "kind": "short2",
+      "video_id": "I4xe_Jyxa5w",
+      "title": "Hábitos Atômicos: quero ler ou sou leitor? A identidade muda #shorts",
+      "publish_at": "2026-11-30",
+      "duration_s": 41,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    }
+  ]
+}

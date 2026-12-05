@@ -1,0 +1,76 @@
+{
+  "collected_on": "2026-12-05",
+  "videos": [
+    {
+      "kind": "main",
+      "video_id": "C4ybXbSEJz8",
+      "title": "Por que Sun Tzu diz que a melhor vitória não tem luta?",
+      "publish_at": "2026-11-29",
+      "duration_s": 212,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": [
+        "assistem em média 0% (< 40%)"
+      ]
+    },
+    {
+      "kind": "short1",
+      "video_id": "7VOz128PH20",
+      "title": "Vença sem lutar: a lição mais inteligente de Sun Tzu #shorts",
+      "publish_at": "2026-11-29",
+      "duration_s": 51,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    },
+    {
+      "kind": "short2",
+      "video_id": "bpd-_DbP7VI",
+      "title": "Seja como a água e escolha seu terreno: Sun Tzu na carreira #shorts",
+      "publish_at": "2026-11-29",
+      "duration_s": 45,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    }
+  ]
+}

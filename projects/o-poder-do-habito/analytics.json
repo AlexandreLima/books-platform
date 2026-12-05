@@ -1,0 +1,76 @@
+{
+  "collected_on": "2026-12-05",
+  "videos": [
+    {
+      "kind": "main",
+      "video_id": "5722HB4MSGc",
+      "title": "O Poder do Hábito: troque a rotina, não o desejo",
+      "publish_at": "2026-12-01",
+      "duration_s": 394,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": [
+        "assistem em média 0% (< 40%)"
+      ]
+    },
+    {
+      "kind": "short1",
+      "video_id": "l7ci6-QfjLE",
+      "title": "O Poder do Hábito: quer largar um hábito? Pare de tentar apagá-lo #shorts",
+      "publish_at": "2026-12-01",
+      "duration_s": 35,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    },
+    {
+      "kind": "short2",
+      "video_id": "Ly2GQnQ25Z8",
+      "title": "O Poder do Hábito: seu salgado das quatro horas pode não ser o problema #shorts",
+      "publish_at": "2026-12-01",
+      "duration_s": 49,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    }
+  ]
+}

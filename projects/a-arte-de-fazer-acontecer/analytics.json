@@ -1,0 +1,76 @@
+{
+  "collected_on": "2026-12-05",
+  "videos": [
+    {
+      "kind": "main",
+      "video_id": "aY2Yamu6kg4",
+      "title": "A Arte de Fazer Acontecer: tire tudo da cabeça e pare de esquecer",
+      "publish_at": "2026-12-02",
+      "duration_s": 393,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": [
+        "assistem em média 0% (< 40%)"
+      ]
+    },
+    {
+      "kind": "short_quiz",
+      "video_id": "nwnUuBJispk",
+      "title": "A Arte de Fazer Acontecer: qual é a próxima ação? #shorts",
+      "publish_at": "2026-12-02",
+      "duration_s": 34,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    },
+    {
+      "kind": "short_esclarecer",
+      "video_id": "0rs5LoMjChE",
+      "title": "A Arte de Fazer Acontecer: por que sua tarefa trava? #shorts",
+      "publish_at": "2026-12-02",
+      "duration_s": 39,
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    }
+  ]
+}
