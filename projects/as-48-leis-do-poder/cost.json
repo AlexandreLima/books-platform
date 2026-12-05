@@ -88,7 +88,49 @@
       "input_tokens": 7875,
       "output_tokens": 1867,
       "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-12-05T23:21:11+00:00",
+      "stage": "tts",
+      "provider": "azure",
+      "usd": 0.11432,
+      "chars": 7145,
+      "files": 16,
+      "cache_key": "pt-BR-AntonioNeural|speed=0.94|pause=+300"
+    },
+    {
+      "at": "2026-12-05T23:36:38+00:00",
+      "stage": "thumbnails",
+      "provider": "openai:gpt-image-2.6-sunburst",
+      "usd": 0.02,
+      "outfit": "estrategista",
+      "pose": "surpreso"
+    },
+    {
+      "at": "2026-12-05T23:40:01+00:00",
+      "stage": "metadata",
+      "provider": "claude:claude-haiku-5-5",
+      "usd": 0.00233,
+      "input_tokens": 3919,
+      "output_tokens": 3785,
+      "cache_read_input_tokens": 4536
+    },
+    {
+      "at": "2026-12-05T23:40:17+00:00",
+      "stage": "compliance",
+      "provider": "claude:claude-sonnet-5-5",
+      "usd": 0.04499,
+      "input_tokens": 7820,
+      "output_tokens": 2294,
+      "cache_read_input_tokens": 0
+    },
+    {
+      "at": "2026-12-05T23:40:40+00:00",
+      "stage": "publish",
+      "provider": "youtube",
+      "usd": 0.0,
+      "videos": 3
     }
   ],
-  "total_usd": 1.2371
+  "total_usd": 1.4187
 }
