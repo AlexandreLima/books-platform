@@ -132,7 +132,7 @@ jobs:
           git config user.email "lem-daily@users.noreply.github.com"
           # Um arquivo por vez: se um padrão não casar (ex.: published.json antes do upload),
           # o git add inteiro falharia e nada de out/ seria guardado.
-          for f in projects/*/book.yaml projects/*/script.json projects/*/cost.json; do
+          for f in projects/*/book.yaml projects/*/script.json projects/*/cost.json projects/playlists.json; do
             [ -e "$f" ] && git add "$f"
           done
           for f in projects/*/out/compliance-*.json projects/*/out/metadata.json projects/*/out/published.json \

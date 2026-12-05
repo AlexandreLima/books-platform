@@ -93,6 +93,15 @@ mesmo do anterior (`video_format` no book.yaml força um). Depois do upload, `pr
 títulos, as 3 thumbs (no artefato do run) e o link do Studio para ligar o "Testar e comparar"; o mesmo texto aparece no
 resumo do run.
 
+**Séries e links entre vídeos:** com `youtube.playlists.enabled`, o vídeo principal entra na playlist da série do
+livro logo depois do upload (série escolhida por palavras do título/categoria em `lem/playlists.py`; a playlist é
+criada na 1ª vez e o id fica em `projects/playlists.json`). Quando a série já tem playlist, o link dela vai na descrição.
+Os Shorts sobem com "▶ Vídeo completo: <link>" no topo da descrição. Falha aqui é só aviso.
+
+**Tela final (manual, uma vez):** a API não cria tela final. No YouTube Studio → Personalização → Layout → Tela
+final padrão (ou em qualquer vídeo → Editor → Tela final → "Importar de vídeo"): elementos "Vídeo: melhor para o
+espectador" + "Playlist" + "Inscrever-se", nos últimos 20 s. Ela passa a valer para os próximos uploads.
+
 ### 5. Métricas do canal (toda segunda)
 `.github/workflows/analytics.yml` roda `lem analytics` às 08:00 de segunda e grava `reports/analytics/<data>.md` e
 `projects/<slug>/analytics.json` (views, views engajadas, CTR, % assistida, retenção aos 30 s, maiores quedas com a
