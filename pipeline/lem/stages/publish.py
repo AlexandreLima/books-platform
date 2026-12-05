@@ -306,8 +306,11 @@ def _env_path(name: str, default: str) -> Path:
     return path if path.is_absolute() else ROOT / path
 
 
-def youtube_service() -> Any:  # pragma: no cover - depende de rede e de credenciais
+def youtube_service(interactive: bool = False) -> Any:  # pragma: no cover - depende de rede e de credenciais
+    """Serviço do YouTube com o token de upload. `interactive` (lem youtube-login): token vencido ou revogado
+    abre o login no navegador; sem ele (Actions), o erro diz como renovar o token."""
     try:
+        from google.auth.exceptions import RefreshError
         from google.auth.transport.requests import Request
         from google.oauth2.credentials import Credentials
         from google_auth_oauthlib.flow import InstalledAppFlow
@@ -320,8 +323,19 @@ def youtube_service() -> Any:  # pragma: no cover - depende de rede e de credenc
     token = _env_path("YT_TOKEN_FILE", ".secrets/youtube_token.json")
     creds = Credentials.from_authorized_user_file(str(token), SCOPES) if token.exists() else None
     if creds and creds.expired and creds.refresh_token:
-        creds.refresh(Request())
+        try:
+            creds.refresh(Request())
+        except RefreshError as e:
+            if not interactive:
+                raise RuntimeError(
+                    "O token do YouTube venceu ou foi revogado (invalid_grant). No Mac: cd pipeline && "
+                    "uv run lem youtube-login; depois gh secret set YT_TOKEN_JSON < .secrets/youtube_token.json. "
+                    "Para não vencer a cada 7 dias, publique o app OAuth no Google Cloud (sair do modo Teste)."
+                ) from e
+            creds = None  # login novo no navegador
     if not creds or not creds.valid:
+        if not interactive and token.exists():
+            raise RuntimeError("Token do YouTube inválido. No Mac: cd pipeline && uv run lem youtube-login")
         if not secret.exists():
             raise FileNotFoundError(
                 f"{secret} não existe. Baixe o JSON do cliente OAuth (app para computador) no Google Cloud "
