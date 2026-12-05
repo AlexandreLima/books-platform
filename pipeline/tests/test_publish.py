@@ -264,3 +264,85 @@ def test_short_cover_goes_as_short_thumbnail(ready_project, ledger):
     assert short2.thumbnail is None  # sem capa: o YouTube escolhe o quadro
     assert publish._image_type(short1.thumbnail) == "image/jpeg"
     assert publish._image_type(plan[0].thumbnail) == "image/png"
+
+
+# --------------------------------------------------------------------------- séries e links (item 4)
+
+PL_CFG = {**CFG, "youtube": {**CFG["youtube"], "playlists": {"enabled": True}}}
+
+
+class PlaylistYouTube(FakeYouTube):
+    def __init__(self) -> None:
+        super().__init__()
+        self.playlist_bodies: list[dict] = []
+        self.items: list[dict] = []
+
+    def playlists(self):
+        yt = self
+
+        class P:
+            def insert(self, part, body):
+                yt.playlist_bodies.append(body)
+                return type("R", (), {"execute": lambda self: {"id": "PL1"}})()
+
+        return P()
+
+    def playlistItems(self):  # noqa: N802 - nome da API do Google
+        yt = self
+
+        class I:
+            def insert(self, part, body):
+                yt.items.append(body)
+                return type("R", (), {"execute": lambda self: {}})()
+
+        return I()
+
+
+def test_series_matching():
+    from lem import playlists
+
+    assert playlists.series_for("O Poder do Hábito", "produtividade", PL_CFG) == "Hábitos"
+    assert playlists.series_for("Essencialismo", "produtividade", PL_CFG) == "Produtividade e foco"
+    assert playlists.series_for("A Arte da Guerra", "estratégia", PL_CFG) == "Estratégia e poder"
+    assert playlists.series_for("Livro X", "culinária", PL_CFG) == "Desenvolvimento pessoal"
+
+
+def test_main_goes_to_series_playlist_and_shorts_link_main(ready_project, ledger):
+    from lem import playlists
+
+    yt = PlaylistYouTube()
+    report = publish.run(
+        SLUG, cfg=PL_CFG, include_shorts=True, youtube=yt, media=fake_media, ledger=ledger, sleep=lambda s: None
+    )
+    assert not report.warnings
+    assert yt.playlist_bodies[0]["snippet"]["title"] == "Resumos de livros: Estratégia e poder"
+    assert yt.items[0]["snippet"] == {"playlistId": "PL1", "resourceId": {"kind": "youtube#video", "videoId": "vid1"}}
+    assert playlists.load_state() == {"Estratégia e poder": "PL1"}
+    published = json.loads(publish.published_path(SLUG).read_text(encoding="utf-8"))
+    assert published["main"]["playlist_id"] == "PL1"
+    # Shorts sobem depois do longo, com o link dele no topo da descrição
+    assert yt.bodies[1]["snippet"]["description"].startswith("▶ Vídeo completo: https://youtu.be/vid1")
+    assert ledger.units == 50 + 3 * 400 + 2 * 50
+
+    # na próxima vez a série já tem playlist: o link entra na descrição do vídeo principal
+    plan = publish.build_plan(SLUG, PL_CFG)
+    assert (
+        "📚 Mais livros da série Estratégia e poder: https://www.youtube.com/playlist?list=PL1"
+        in (plan[0].body["snippet"]["description"])
+    )
+
+
+def test_playlist_failure_is_only_a_warning(ready_project, ledger):
+    class Broken(PlaylistYouTube):
+        def playlists(self):
+            raise HttpError(403)
+
+    report = publish.run(SLUG, cfg=PL_CFG, youtube=Broken(), media=fake_media, ledger=ledger, sleep=lambda s: None)
+    assert report.uploaded == {"main": "vid1"}
+    assert any("playlist" in w for w in report.warnings["main"])
+
+
+def test_playlists_off_by_default(ready_project, ledger):
+    yt = PlaylistYouTube()
+    publish.run(SLUG, cfg=CFG, youtube=yt, media=fake_media, ledger=ledger, sleep=lambda s: None)
+    assert not yt.items and not yt.playlist_bodies

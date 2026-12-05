@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from .. import cost
+from .. import cost, playlists
 from ..config import ROOT, load_config, project_dir
 from ..io import require_approved, write_json
 from ..models import Timeline, TimelineWord
@@ -192,6 +192,45 @@ def _snippet(title: str, description: str, tags: list[str], yt: dict[str, Any]) 
     }
 
 
+def _series(slug: str, cfg: dict[str, Any]) -> tuple[str, str | None]:
+    """(série do livro, id da playlist dela se já existe)."""
+    from ..io import load_book
+
+    book = load_book(slug)
+    serie = playlists.series_for(book.title, book.category, cfg)
+    return serie, playlists.load_state().get(serie)
+
+
+def full_video_line(url: str) -> str:
+    return f"▶ Vídeo completo: {url}"
+
+
+def link_short_to_main(item: Upload, main_url: str) -> None:
+    """Põe o link do vídeo completo no topo da descrição do Short (o vídeo longo sobe antes)."""
+    snippet = item.body["snippet"]
+    line = full_video_line(main_url)
+    if line not in snippet["description"]:
+        snippet["description"] = f"{line}\n\n{snippet['description']}"[:5000]
+
+
+def add_to_series_playlist(
+    youtube: Any, slug: str, video_id: str, cfg: dict[str, Any], ledger: QuotaLedger
+) -> tuple[str | None, list[str]]:
+    """Coloca o vídeo principal na playlist da série. Devolve (id da playlist, avisos)."""
+    if not playlists.settings(cfg)["enabled"]:
+        return None, []
+    try:
+        serie, _ = _series(slug, cfg)
+        playlist_id, created = playlists.ensure_playlist(youtube, serie, cfg)
+        if created:
+            ledger.add(units=playlists.INSERT_UNITS)
+        with_retry(lambda: playlists.add_video(youtube, playlist_id, video_id))
+        ledger.add(units=playlists.INSERT_UNITS)
+        return playlist_id, []
+    except Exception as e:  # noqa: BLE001 - o tipo vem da lib do Google
+        return None, [f"vídeo fora da playlist da série ({_reason(e)}). Adicione no YouTube Studio."]
+
+
 def build_plan(
     slug: str,
     cfg: dict[str, Any],
@@ -216,6 +255,11 @@ def build_plan(
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     main = meta["main"]
     title = main["titles"][int(main.get("selected_title", 0))]
+    description = main["description"]
+    if playlists.settings(cfg)["enabled"]:  # série que já tem playlist: link dela na descrição
+        line = playlists.description_line(*_series(slug, cfg))
+        if line and line not in description:
+            description = f"{description}\n\n{line}"
 
     tl = Timeline.model_validate_json(timeline_path(slug).read_text(encoding="utf-8"))
     srt = out / "captions.srt"
@@ -225,7 +269,7 @@ def build_plan(
             "main",
             out / "video.mp4",
             _body(
-                _snippet(title, main["description"], main["tags"], yt),
+                _snippet(title, description, main["tags"], yt),
                 _status(yt, publish_at),
                 _paid_placement(yt, main),
             ),
@@ -414,13 +458,23 @@ def run(
 
     youtube = youtube or youtube_service()
     for item in todo:
+        main_url = published.get("main", {}).get("url")
+        if item.key != "main" and main_url:
+            link_short_to_main(item, main_url)
         video_id = upload_video(youtube, item, ledger, media=media, sleep=sleep)
         published[item.key] = {"video_id": video_id, "url": report.url(video_id), "privacy": PRIVACY}
         if publish_at:
             published[item.key]["publish_at"] = publish_at
         write_json(pub_path, published)  # grava logo após o upload: nada que falhe depois reenvia o vídeo
         report.uploaded[item.key] = video_id
-        if warnings := attach_extras(youtube, video_id, item, ledger, media=media, sleep=sleep):
+        warnings = attach_extras(youtube, video_id, item, ledger, media=media, sleep=sleep)
+        if item.key == "main":
+            playlist_id, pl_warnings = add_to_series_playlist(youtube, slug, video_id, cfg, ledger)
+            warnings += pl_warnings
+            if playlist_id:
+                published["main"]["playlist_id"] = playlist_id
+                write_json(pub_path, published)
+        if warnings:
             published[item.key]["warnings"] = warnings
             write_json(pub_path, published)
             report.warnings[item.key] = warnings
