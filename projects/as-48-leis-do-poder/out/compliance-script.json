@@ -1,0 +1,40 @@
+{
+  "slug": "as-48-leis-do-poder",
+  "phase": "script",
+  "at": "2026-12-05T22:34:34+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro está em boa forma: o gancho espelha o título, o open loop da Lei 48 é fechado, não há estatística inventada, citação literal nem promessa de resultado, e o caso de Fouquet vem marcado como não conferido. Não há blockers. Restam três ajustes: números e títulos das leis ainda não conferidos, quiz sem alternativas e o uso de \"nossa leitura\" para um livro que não foi lido.",
+  "issues": [
+    {
+      "policy": "Precisão: afirmação não confirmada",
+      "severity": "warning",
+      "evidence": "cenas com confiança baixa: idea_ofuscar",
+      "fix": "Confirme o fato ou reformule sem afirmá-lo."
+    },
+    {
+      "policy": "Qualidade: anti-slop",
+      "severity": "warning",
+      "evidence": "3 frases com mais de 20 palavras (ex.: idea_ofuscar: 'Segundo resumos do livro, o caso clássico é o do ministro Fouquet, que teria caí…')",
+      "fix": "Quebre em frases mais curtas, escritas para o ouvido."
+    },
+    {
+      "policy": "Desinformação (fatos não confirmados) e honestidade sobre a origem",
+      "severity": "warning",
+      "evidence": "\"É o que a Lei 1 chama de nunca ofusque o mestre\" e \"As Leis 3 e 4 falam em ocultar intenções e dizer menos do que o necessário\" (também Leis 2, 5, 6, 9, 35, 47 e 48)",
+      "fix": "Conferir os números e títulos das leis contra o texto ou uma fonte primária antes de narrar, ou dizer que vêm de resumos, como já é feito com Fouquet."
+    },
+    {
+      "policy": "Qualidade editorial (retenção)",
+      "severity": "warning",
+      "evidence": "[quiz_ofuscar] \"Qual destes comportamentos é o erro que a Lei 1 aponta? A resposta é a primeira... As outras duas...\"",
+      "fix": "Incluir na narração as três alternativas antes de revelar a resposta; sem elas o quiz não faz sentido só em áudio."
+    },
+    {
+      "policy": "Honestidade sobre a origem (ai_draft)",
+      "severity": "warning",
+      "evidence": "\"Na nossa leitura, o livro serve para entender dinâmicas de poder...\" e \"O ponto forte do livro é a franqueza, apoiada em muitos casos históricos\"",
+      "fix": "Trocar \"nossa leitura\" por \"na análise do canal, com base em resumos e resenhas\" e atribuir a franqueza às resenhas, já que o livro não foi lido."
+    }
+  ]
+}

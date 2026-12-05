@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "As 48 Leis do Poder",
+    "author": "Robert Greene",
+    "year": 1998
+  },
+  "angle": "Cinco erros comuns no trabalho que As 48 Leis do Poder corrige, a começar por brilhar mais do que quem está acima de você.",
+  "title_hook": "5 erros de poder, começando por brilhar demais",
+  "theme_id": "midnight-focus",
+  "target_minutes": 8,
+  "target_duration_s": 510,
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "narration": "Brilhar mais do que seu chefe pode custar seu cargo, e Robert Greene dedica uma lei inteira a esse erro. Hoje são cinco erros como esse, e você provavelmente comete algum.",
+      "on_screen_text": "Você comete isso?",
+      "emphasis_words": [
+        "chefe",
+        "cinco erros"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "shadow over office desk",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "context",
+      "type": "context",
+      "narration": "O livro reúne quarenta e oito leis. Cada uma vem apoiada em casos históricos de quem seguiu a regra ou pagou por ignorá-la. Robert Greene publicou a obra em mil novecentos e noventa e oito. Ele trata o poder como um jogo permanente de percepção e de relações sociais. Ignorar esse jogo não faz as regras desaparecerem. Só deixa você mais exposto a quem as domina. Um aviso antes de começar. Os exemplos históricos deste vídeo vêm de resumos do livro, e quando algum não estiver confirmado, vamos avisar. Mas existe uma lei, no fim da lista, que muda a forma de usar todas as outras. Voltamos a ela no final. Qual será?",
+      "on_screen_text": "48 leis, um jogo",
+      "emphasis_words": [
+        "quarenta e oito leis",
+        "jogo"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "chess board pieces",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "idea_ofuscar",
+      "type": "idea",
+      "narration": "Erro número um, e o mais caro, é brilhar mais do que quem está acima de você. É o que a Lei 1 chama de nunca ofusque o mestre. Segundo resumos do livro, o caso clássico é o do ministro Fouquet, que teria caído depois de uma festa que humilhou o rei Luís Catorze. Esse relato vem de resumos, e o canal ainda não o conferiu no texto. Mesmo assim, a lógica vale para o seu dia a dia. Chefe que se sente superado fica inseguro, e inseguro vira obstáculo. Pense na reunião em que você corrige o gerente na frente de todo mundo, e com razão. Você ganhou o ponto e perdeu um aliado. A correção prática é fazer quem está acima parecer bom. Leve a ideia antes, em particular, e peça a opinião dele. Depois, deixe que ele apresente, ou dê o crédito em voz alta. Antes de falar em reunião, pergunte se sua fala faz o chefe parecer bom ou parece que você o está corrigindo. A ideia não é se esconder. É não fazer o seu chefe se sentir pequeno enquanto você cresce.",
+      "on_screen_text": "Erro 1: ofuscar o chefe",
+      "emphasis_words": [
+        "Lei 1",
+        "ofusque"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "spotlight on one person",
+        "layout": "full-bleed"
+      },
+      "chapter": "Lei 1",
+      "confidence": "low",
+      "short_candidate": false
+    },
+    {
+      "id": "quiz_ofuscar",
+      "type": "quiz",
+      "narration": "Hora de testar o que você acabou de ouvir. Pause o vídeo e responda. Qual destes comportamentos é o erro que a Lei 1 aponta?",
+      "on_screen_text": "Qual é o erro?",
+      "emphasis_words": [
+        "Pause o vídeo"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "three answer cards",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Qual destes comportamentos é o erro que a Lei 1 aponta?",
+        "options": [
+          "Expor sua ideia em público, deixando o chefe para trás",
+          "Levar a ideia em particular e deixar que ele apresente",
+          "Pedir a opinião dele antes de propor a ideia"
+        ],
+        "correct_index": 0,
+        "reveal_narration": "A resposta é a primeira. Expor a ideia em público, deixando o chefe para trás, é o que a lei condena. As outras duas dão ao chefe a sensação de controle. E é essa sensação que protege a sua posição enquanto você avança."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "idea_intencoes",
+      "type": "idea",
+      "narration": "Evitar o brilho não basta, porque você ainda pode se expor falando. Portanto, o segundo erro é anunciar seus planos. As Leis 3 e 4 falam em ocultar intenções e dizer menos do que o necessário. Quanto menos os outros sabem, mais difícil é antecipar ou sabotar seus passos. Imagine que você escreve no grupo do trabalho que vai disputar a vaga de coordenador. Agora todos sabem o que você quer. Quem também quer a vaga já começa a se mexer. E quem não gosta de você ganha tempo para atrapalhar. A correção é simples de dizer e difícil de fazer. Guarde o plano até existir um primeiro resultado para mostrar. Em conversas, pergunte mais do que afirma. Quem fala menos entrega menos munição.",
+      "on_screen_text": "Erro 2: contar seus planos",
+      "emphasis_words": [
+        "ocultar intenções",
+        "menos"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "sealed envelope lock",
+        "layout": "split-right"
+      },
+      "chapter": "Leis 3 e 4",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "idea_amigos",
+      "type": "idea",
+      "narration": "Só que falar menos não protege você de quem já está perto. Por isso o terceiro erro é confiar demais nos amigos, o tema da Lei 2. O livro trata essa confiança como arriscada. E sugere aprender a tirar proveito de antigos inimigos, que costumam ter mais a provar. Pense em montar sua equipe só com amigos de longa data. Quando a cobrança chega, a amizade complica a conversa. Imagine que o amigo atrasa uma entrega importante. Cobrar vira um dilema entre o trabalho e a amizade. Já o ex-colega com quem você brigou pode se esforçar mais para mostrar valor. A correção é separar confiança pessoal de decisão profissional. Avalie cada pessoa pelo que ela entrega. E não descarte quem já foi seu adversário.",
+      "on_screen_text": "Erro 3: confiar demais",
+      "emphasis_words": [
+        "amigos",
+        "inimigos"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "two coworkers handshake",
+        "layout": "center-burst"
+      },
+      "chapter": "Lei 2",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "idea_acoes",
+      "type": "idea",
+      "narration": "Digamos que você evitou esses três erros. Ainda falta o quarto, que é querer vencer pela discussão. A Lei 9 manda vencer por ações, e não por argumentos. Resultado concreto convence mais e gera menos resistência do que ganhar um debate. Pense na briga eterna sobre o novo processo da equipe. Você pode passar a semana provando que está certo. Ou pode testar o processo sozinho por duas semanas e mostrar os números de antes e depois. Por exemplo, em vez de dizer que um relatório novo é melhor, entregue o relatório pronto e deixe a comparação falar. Quem ouve um argumento tende a se defender. Quem vê um resultado tem mais dificuldade de negar. Isso ainda alimenta a sua reputação, que as Leis 5 e 6 tratam como ativo central. Elas também dizem que quem passa despercebido perde influência. Então resultado visível é uma forma segura de ser notado. A correção é trocar o debate por uma pequena demonstração.",
+      "on_screen_text": "Erro 4: vencer discutindo",
+      "emphasis_words": [
+        "ações",
+        "resultado"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "before after bar chart",
+        "layout": "big-number"
+      },
+      "chapter": "Lei 9",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "idea_momento",
+      "type": "idea",
+      "narration": "Mesmo com resultado na mão, ainda existe o quinto erro, que é passar do ponto. As Leis 35 e 47 tratam de saber a hora certa de agir e de parar no objetivo traçado. Imagine que você conseguiu a promoção que queria. Aí começa a cobrar de todo mundo, a mostrar quem manda e a disputar espaço. Você transforma uma vitória em uma nova guerra. A correção é definir, antes de começar, onde a meta termina. Chegou lá, consolide o que ganhou e pare. Só que regra aplicada de forma rígida também vira problema. A lista fecha justamente com a Lei 48, sobre se adaptar em vez de ficar rígido.",
+      "on_screen_text": "Erro 5: passar do ponto",
+      "emphasis_words": [
+        "parar",
+        "Lei 48"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "finish line tape",
+        "layout": "split-left"
+      },
+      "chapter": "Leis 35 e 47",
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "self_check",
+      "type": "self_check",
+      "narration": "Hora do autoexame. Responda sim ou não para cada erro e conte seus sim. Você brilha mais do que o chefe em público? Você anuncia seus planos para todo mundo? Você confia sem filtro em amigos para decisões de trabalho? Você tenta ganhar discussões em vez de mostrar resultado? Você passa do ponto depois de vencer? Se tiver dúvida em algum, responda sim, porque é melhor corrigir cedo. De zero a um sim, você está bem protegido. Com dois ou três, escolha um erro para corrigir esta semana. Com quatro ou cinco, comece pelo primeiro, que é o mais caro.",
+      "on_screen_text": "Quantos erros você comete?",
+      "emphasis_words": [
+        "autoexame",
+        "sim"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "checklist five items",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Brilho mais do que o chefe em público",
+        "Anuncio meus planos para todo mundo",
+        "Confio sem filtro em amigos no trabalho",
+        "Tento ganhar discussões em vez de mostrar resultado",
+        "Passo do ponto depois de vencer"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "challenge",
+      "type": "challenge",
+      "narration": "Agora um desafio de vinte e quatro horas. Escolha o erro que mais combina com você. Nas próximas vinte e quatro horas, aplique a correção uma única vez. Dê o crédito de uma ideia ao seu chefe. Ou guarde um plano só para você. Ou mostre um resultado em vez de discutir. Depois, anote como as pessoas reagiram.",
+      "on_screen_text": "Desafio de 24 horas",
+      "emphasis_words": [
+        "vinte e quatro horas"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "clock twenty four hours",
+        "layout": "big-number"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "narration": "Vamos fechar o ciclo aberto no começo. A lei que muda a forma de usar todas as outras é a 48, a da adaptação. Seguir cada regra de modo rígido, sem olhar a situação, seria um sexto erro. Em resumo, não ofusque quem está acima e guarde seus planos. Confie no que as pessoas entregam, não só na amizade. Vença por ações e pare no ponto da vitória. Agora a ressalva do canal. O ponto forte do livro é a franqueza, apoiada em muitos casos históricos. A crítica mais comum nas resenhas é a falta de um quadro ético. Há também leis que se contradizem, e os exemplos se concentram em cortes europeias e masculinas. Na nossa leitura, o livro serve para entender dinâmicas de poder e se proteger de manipuladores. Serve menos como guia de conduta ou de relações pessoais saudáveis.",
+      "on_screen_text": "Lei 48: adapte-se",
+      "emphasis_words": [
+        "Lei 48",
+        "adaptação"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "water flowing around rocks",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "narration": "Agora a pergunta que divide opiniões. Greene está certo ao mandar esconder suas intenções, ou isso é receita para viver desconfiando de todo mundo? Conte seu lado nos comentários. Se quiser ver o outro lado do jogo do poder, assista ao vídeo sobre A Arte da Guerra. Nele, você descobre por que Sun Tzu diz que a melhor vitória é não lutar.",
+      "on_screen_text": "Greene está certo ou exagera?",
+      "emphasis_words": [
+        "comentários",
+        "A Arte da Guerra"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "speech bubbles debate",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short_1",
+      "title": "Por que Robert Greene diz para nunca corrigir o chefe em público (mesmo com razão) #shorts",
+      "hook_narration": "Robert Greene diz para você nunca provar que o chefe está errado em público.",
+      "hook_text": "Nunca corrija o chefe em público",
+      "cover_text": "Não corrija o chefe",
+      "scene_ids": [
+        "quiz_ofuscar"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short_2",
+      "title": "Por que Robert Greene diz para parar na vitória (mesmo querendo mais) #shorts",
+      "hook_narration": "Robert Greene diz para você parar de pedir mais, mesmo depois de vencer.",
+      "hook_text": "Vença e pare",
+      "cover_text": "Pare na vitória",
+      "scene_ids": [
+        "idea_momento"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [],
+  "personal_take": "O ponto forte do livro é a franqueza: em vez do otimismo típico da autoajuda, ele mostra como o poder opera na prática, apoiado em muitos casos históricos. A crítica mais comum, segundo resenhas secundárias, é a ausência de um quadro ético, além de leis que se contradizem e exemplos concentrados em cortes europeias e masculinas, com poucos casos contemporâneos. Na nossa leitura, vale mais para quem quer entender dinâmicas de poder no trabalho e na política e se proteger de manipuladores, e serve menos como guia de conduta ou de relações pessoais saudáveis. O caso de Fouquet e os títulos das leis vêm de resumos e precisam ser conferidos contra o texto.",
+  "thumbnail_text": "Você comete isso",
+  "video_format": "erros",
+  "next_video": "a-arte-da-guerra"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "as-48-leis-do-poder",
+  "phase": "final",
+  "at": "2026-12-05T22:54:01+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Metadados, título, descrição e divulgações estão em ordem para publicar. Não há link de afiliado (sem exigência da Amazon), a narração sintética está avisada e o título cumpre o que o vídeo entrega. Restam dois pontos de melhoria menores nos metadados, sem risco de strike.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Descrição: \"Resumo do livro As 48 Leis do Poder com exemplos históricos e a opinião do canal.\"",
+      "fix": "Trocar por algo fiel ao roteiro, como \"com exemplos do dia a dia no trabalho e a opinião do canal\", já que o único caso histórico (Fouquet) aparece hesitante e não confirmado."
+    },
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Tag: \"livros de autoajuda\"",
+      "fix": "Remover a tag, pois o próprio roteiro contrasta o livro com a autoajuda típica; use uma tag mais fiel como \"estratégia\" ou \"poder e estratégia\"."
+    }
+  ]
+}
