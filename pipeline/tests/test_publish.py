@@ -290,12 +290,12 @@ class PlaylistYouTube(FakeYouTube):
     def playlistItems(self):  # noqa: N802 - nome da API do Google
         yt = self
 
-        class I:
+        class Items:
             def insert(self, part, body):
                 yt.items.append(body)
                 return type("R", (), {"execute": lambda self: {}})()
 
-        return I()
+        return Items()
 
 
 def test_series_matching():
