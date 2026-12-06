@@ -7,7 +7,7 @@ import { ShortCover } from "../components/ShortCover";
 import { Timeline } from "../schema";
 
 // Short vertical 9:16 (1080x1920, ≤ 59 s). O pipeline monta o timeline: gancho + cenas escolhidas + CTA
-// (a cena de CTA traz o "Resumo completo no canal", então não há faixa sobreposta aqui).
+// (a cena de CTA traz o "Vídeo completo no canal", então não há faixa sobreposta aqui).
 // "Hábitos Atômicos: um método fácil..." -> "Hábitos Atômicos" (timelines antigos ainda trazem o subtítulo).
 const bookName = (title: string) => title.split(/:| — | – | - | \| /)[0].trim() || title;
 

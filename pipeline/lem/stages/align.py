@@ -227,7 +227,7 @@ def run(slug: str, *, cfg: dict[str, Any] | None = None, aligner: Aligner | None
 
     lazy = aligner
     report = AlignReport(words_dir(slug), aligner="")
-    for name, spoken in narration_items(script):
+    for name, spoken, _tone in narration_items(script):
         entry = manifest.get(name)
         wav = audio_dir / f"{name}.wav"
         if not entry or not wav.exists():

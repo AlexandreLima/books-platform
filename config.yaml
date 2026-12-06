@@ -39,10 +39,21 @@ tts_common:
   speed: 1.0
   target_lufs: -16
 
+# --- Tom da narração por tipo de cena (só Azure; item 8 do estudo do algoritmo) ------------
+# Ajuste leve de velocidade (rate multiplica o speed da voz) e altura (pitch_pct) por trecho, sem trocar a voz.
+# Cena story → story · quiz/self_check/challenge → lively · crítica do canal → serious · gancho → hook · resto neutro.
+# Desligado até o Alexandre aprovar a amostra (`lem tts-tones-sample`).
+tts_tones:
+  enabled: false
+  story:   { rate: 0.95, pitch_pct: -2 }
+  lively:  { rate: 1.05, pitch_pct: 3 }
+  serious: { rate: 0.95, pitch_pct: -4 }
+  hook:    { rate: 1.03, pitch_pct: 1 }
+
 video:
   fps: 30
   main:      { width: 1920, height: 1080, min_duration_s: 270, max_duration_s: 750 }   # 5–9 min (target_minutes); até 12:30 só na faixa longa à mão
-  short:     { width: 1080, height: 1920, max_duration_s: 59, count: 3 }
+  short:     { width: 1080, height: 1920, max_duration_s: 59, count: 3, target_s: [30, 45] }   # target_s: faixa ideal (aviso fora dela)
   thumbnail: { width: 1280, height: 720, variants: 3 }
   cover_thumb:              # miniatura da capa num canto (referência de resenha): pequena, por poucos segundos,
                             # nunca como fundo. A imagem vem da Amazon pelo link do card (ASIN).

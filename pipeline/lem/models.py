@@ -293,7 +293,10 @@ class ShortSpec(BaseModel):
         "segredo (ex.: 'Pare de confiar nele'). Vazio: o pipeline deriva do gancho ou usa o nome do livro.",
     )
     scene_ids: list[str] = Field(min_length=1, max_length=3)
-    cta_narration: str = "O resumo completo está no canal."
+    cta_narration: str = Field(
+        "O vídeo completo está no canal.",
+        description="Fecho do Short: aponta para o vídeo completo e termina numa frase que emenda no gancho (loop).",
+    )
 
     @field_validator("hook_narration")
     @classmethod

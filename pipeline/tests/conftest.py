@@ -67,7 +67,7 @@ def narrated_project(tmp_path, monkeypatch) -> Path:
 
     audio = proj / "audio"
     manifest = {}
-    for name, text in narration_items(load_script("a-arte-da-guerra")):
+    for name, text, _tone in narration_items(load_script("a-arte-da-guerra")):
         seconds = max(0.5, len(text.split()) * 0.02)  # curto para o teste ser rápido
         dur = write_wav(audio / f"{name}.wav", speech_like(seconds), RATE)
         manifest[name] = {"file": f"{name}.wav", "hash": f"h-{name}", "provider": "fake", "duration_s": dur}
