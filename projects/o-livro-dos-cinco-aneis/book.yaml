@@ -1,0 +1,84 @@
+slug: o-livro-dos-cinco-aneis
+title: O Livro dos Cinco Anéis
+author: Miyamoto Musashi
+year: 1645
+category: estratégia
+notes: '- A habilidade real vem de treino constante e sem atalhos: para Musashi, o
+  Caminho está no treinamento diário, repetido até virar natureza.
+
+  - Quem quer dominar uma área precisa conhecer também outras artes e ofícios, porque
+  a esgrima sozinha não basta para enxergar o verdadeiro caminho.
+
+  - Detalhes pequenos importam: Musashi pede atenção até ao que parece trivial e recomenda
+  não fazer nada que seja inútil.
+
+  - Como a água que toma a forma do recipiente, a pessoa deve se adaptar às situações
+  sem perder a base. É a lição do Livro da Água.
+
+  - O Livro do Fogo trata do conflito real: quem se preparou antes decide melhor sob
+  pressão e evita reagir por impulso.
+
+  - Estudar os métodos dos concorrentes faz parte da estratégia. O Livro do Vento
+  compara outras escolas com a de Musashi, a Niten Ichi-ryū, e aponta o que cada uma
+  faz bem e mal.
+
+  - Iniciativa, ritmo e tempo certo contam tanto quanto a técnica, e por isso o livro
+  costuma ser lido como guia de competição e negociação.
+
+  - O Livro do Vazio, o mais curto, aponta para um estado de clareza sem apego a regras
+  e funciona quase como um testamento do autor.
+
+  '
+personal_take: 'O ponto forte é a estrutura em cinco partes (Terra, Água, Fogo, Vento
+  e Vazio), que organiza uma ideia central direta: treinar de verdade, observar com
+  atenção e não depender de truques. A crítica mais comum é que o texto é vago e pouco
+  exemplificado, com orientações do tipo "estude isso a fundo" e quase nenhuma ponte
+  com o mundo moderno, além de aceitar a violência do mundo samurai sem reflexão ética.
+  Vale mais para quem gosta de clássicos de estratégia e aceita extrapolar os princípios
+  por conta própria. Não serve a quem procura passo a passo prático ou um manual de
+  gestão.
+
+  '
+affiliate_link: null
+buy_link: https://www.amazon.com.br/dp/8542806026
+cover_palette:
+  background: '#AE0A25'
+  primary: '#E4B304'
+  accent: '#FFFFFF'
+cover_asin: '8542806026'
+show_cover: null
+public_domain: false
+content_origin: ai_draft
+sources:
+- https://en.wikipedia.org/wiki/The_Book_of_Five_Rings
+- https://en.wikipedia.org/wiki/Miyamoto_Musashi
+- https://pt.wikipedia.org/wiki/O_Livro_dos_Cinco_An%C3%A9is
+- https://miyamoto-musashi.org/en/gorin/
+- https://www.shortform.com/blog/the-book-of-five-rings-review/
+- https://www.goodreads.com/book/show/867247.A_Book_of_Five_Rings
+- https://www.tibetanbuddhistencyclopedia.com/en/wiki/A_Book_of_Five_Rings_(Go_Rin_No_Sho)
+uncertainties:
+- 'Ano: a obra foi escrita entre 1643 e 1645 e circulou como manuscrito. O ano 1645
+  é aproximado e não é de publicação. Não confirmei a primeira edição impressa em
+  japonês nem a primeira tradução ocidental.'
+- 'Não confirmei a edição brasileira mais vendida nem o tradutor: só vi anúncios de
+  venda, sem página de editora. Há várias edições (Avis Rara, Novo Século, Nova Fronteira,
+  Veríssimo).'
+- Não verifiquei o número de capítulos ou páginas da edição brasileira.
+- Data de nascimento de Musashi (1583 ou 1584) e detalhes da juventude são difíceis
+  de verificar. Não afirmar com precisão no vídeo.
+- Número de duelos varia entre as fontes (mais de 60 ou 62). Usar "mais de 60".
+- 'Cores da capa: não encontrei descrição confiável, então cover_palette ficou vazio.'
+- As críticas publicadas vêm de blogs e resenhas de leitores. Não achei crítica acadêmica
+  nem de veículo de grande circulação, então a ressalva tem base mais fraca.
+- Leituras modernas como "Vazio = propósito" ou "Fogo = crise na empresa" vêm de textos
+  de divulgação e não devem ser apresentadas como palavras de Musashi.
+- 'public_domain=false por cautela: o texto original é de domínio público, mas as
+  traduções (brasileiras e a de Victor Harris) podem ter direitos próprios.'
+target_minutes: 6
+angle_hint: Abrir com a cena de Musashi isolado na caverna de Reigandō, escrevendo
+  o que aprendeu em mais de 60 duelos sem derrota, e transformar cada anel em uma
+  pergunta prática. Evitar o tom de lista genérica de lições do samurai e o mito do
+  invencível, e admitir que o livro sugere mais do que explica.
+outfit: estrategista
+video_format: null

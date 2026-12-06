@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "O Livro dos Cinco Anéis",
+    "author": "Miyamoto Musashi"
+  },
+  "angle": "A trajetória de um duelista de mais de sessenta duelos, contada pelas cinco partes do livro, mostra o que sustenta a habilidade real: treino pequeno e diário, base firme, preparo antes do conflito e nenhum atalho.",
+  "title_hook": "mais de 60 duelos e nenhum atalho",
+  "theme_id": "warm-editorial",
+  "target_minutes": 6,
+  "target_duration_s": 390,
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "narration": "Imagine o segundo antes do primeiro golpe, sem truque nenhum na manga. Musashi viveu isso em mais de sessenta duelos. Você leva três lições dessa vida, e a primeira cabe hoje na sua rotina.",
+      "on_screen_text": "60 duelos, nenhum atalho",
+      "emphasis_words": [
+        "sessenta duelos",
+        "truque"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "samurai facing opponent dawn",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "context",
+      "type": "context",
+      "narration": "Segundo o próprio Musashi, ele travou mais de sessenta duelos. Escreveu este livro perto do fim da vida, entre mil seiscentos e quarenta e três e quarenta e cinco. Então fica uma pergunta. O que um duelista com essa história escreve quando para de lutar? A resposta vem no fim. Antes dela, uma regra para hoje. Escolha uma habilidade, treine quinze minutos e marque o dia no calendário. Amanhã, repita. Miyamoto Musashi foi um espadachim japonês do século dezessete. O livro é o seu tratado de estratégia, dividido em cinco partes.",
+      "on_screen_text": "Quinze minutos, todo dia",
+      "emphasis_words": [
+        "sessenta",
+        "quinze minutos"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "five rings ink scroll",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s1",
+      "type": "story",
+      "narration": "Vamos seguir a trajetória dele na ordem do livro. Primeiro vem a Terra, que é a base. Musashi sustenta que a habilidade real nasce do treino diário, repetido até virar natureza. Pense em quem aprende a dirigir. No começo, você pensa em embreagem, espelho e seta. Meses depois, faz tudo sem pensar. Cada repetição tira um pouco de esforço da próxima. Esse é o Caminho que ele descreve. Mas existe um obstáculo. Treinar todo dia é chato, e a cabeça procura atalho. Portanto, deixe o treino pequeno o bastante para não ser negociado. Quinze minutos cumpridos valem mais que duas horas prometidas. Anote o dia em que cumpriu. A sequência mostra o Caminho andando.",
+      "on_screen_text": "Terra: treino diário",
+      "emphasis_words": [
+        "treino diário",
+        "Caminho"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "hands practicing repetition daily",
+        "layout": "center-burst"
+      },
+      "chapter": "Livro da Terra",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s2",
+      "type": "idea",
+      "narration": "Só que treino repetido tem um risco. Você vira especialista numa coisa só e deixa de enxergar o resto. Musashi alerta que dominar uma área exige conhecer outras artes e ofícios. A esgrima sozinha não mostra o caminho verdadeiro. Veja o cozinheiro que entende de custo e de atendimento. Ele enxerga o restaurante inteiro, não só o fogão. Se você vende, aprenda um pouco de números. Se programa, aprenda a conversar com quem usa seu sistema. O livro também pede atenção ao que parece trivial e recomenda não fazer nada inútil. Portanto, escolha um ofício vizinho ao seu e dê a ele uma hora por semana. Depois, corte do seu dia uma tarefa que não serve a nada.",
+      "on_screen_text": "Um ofício vizinho",
+      "emphasis_words": [
+        "outros ofícios",
+        "trivial"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "chef and calculator",
+        "layout": "split-right"
+      },
+      "chapter": "Livro da Terra",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s3",
+      "type": "story",
+      "narration": "A segunda parte é a Água. Ela toma a forma do recipiente, mas continua sendo água. Para Musashi, você se adapta à situação sem perder a base. Pense em quem troca de emprego. O cargo muda, a equipe muda, mas o seu jeito de trabalhar bem continua. Quem só sabe fazer de um jeito quebra quando o cenário muda. O risco é confundir adaptação com improviso total. Portanto, antes de se adaptar, defina o que não muda. Escreva duas regras suas que sobrevivem a qualquer chefe. Com essa base, o próximo teste fica mais leve. É o conflito real.",
+      "on_screen_text": "Água: mude a forma, não a base",
+      "emphasis_words": [
+        "água",
+        "base"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "water taking glass shape",
+        "layout": "big-number"
+      },
+      "chapter": "Livro da Água",
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "quiz1",
+      "type": "quiz",
+      "narration": "Chegamos ao Livro do Fogo, o conflito real. O que você faria aqui? O cliente muda o prazo uma hora antes da reunião. Pause o vídeo e responda.",
+      "on_screen_text": "O que você faria?",
+      "emphasis_words": [
+        "Fogo"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "clock and meeting table",
+        "layout": "three-options"
+      },
+      "chapter": "Livro do Fogo",
+      "quiz": {
+        "question": "O cliente muda o prazo uma hora antes da reunião. O que você faz?",
+        "options": [
+          "Responder na hora, para não parecer fraco",
+          "Pedir cinco minutos e voltar com duas opções já pensadas",
+          "Recusar a mudança e repetir o plano original"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A segunda. Para Musashi, quem se preparou antes decide melhor sob pressão e evita reagir por impulso. Duas opções prontas são o treino virando decisão. A primeira é impulso. A terceira é rigidez, o contrário da água."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s4",
+      "type": "idea",
+      "narration": "Superado o conflito, vem o Livro do Vento. Musashi compara outras escolas de esgrima com a dele, a Niten Ichi-ryū. Ele aponta o que cada uma faz bem e mal. Estudar o concorrente faz parte da estratégia. Uma padaria de bairro olha a vizinha e vê que ela abre mais cedo, mas atende mal. Mas há um cuidado. Copiar o rival sem entender o porquê rende um truque que não é seu. Portanto, observe um concorrente e anote uma coisa que ele faz bem e outra que faz mal. O livro ainda dá peso à iniciativa, ao ritmo e ao tempo certo, tanto quanto à técnica.",
+      "on_screen_text": "Vento: estude o rival",
+      "emphasis_words": [
+        "concorrente",
+        "tempo certo"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "two bakeries comparison",
+        "layout": "list-reveal"
+      },
+      "chapter": "Livro do Vento",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s5",
+      "type": "idea",
+      "narration": "Antes de fechar, uma ressalva. A crítica mais comum ao livro é que ele é vago. Muitas orientações dizem só que você deve estudar algo a fundo. Quase não há ponte com a vida de hoje. E o texto aceita a violência do mundo samurai sem reflexão ética. Portanto, ele não serve a quem quer passo a passo. Serve a quem aceita traduzir os princípios por conta própria. Isso não invalida o livro. Só muda o que você deve esperar dele.",
+      "on_screen_text": "A ressalva: texto vago",
+      "emphasis_words": [
+        "vago",
+        "ressalva"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "foggy path signpost",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "selfcheck",
+      "type": "self_check",
+      "narration": "Quantos destes você já faz? Treina algo todos os dias, mesmo pouco. Conhece um ofício vizinho ao seu. Mantém regras que não mudam quando o cenário muda. Sabe o que seu concorrente faz bem. Se fez três ou mais, você já anda no Caminho. Se fez menos, você acabou de escolher por onde começar.",
+      "on_screen_text": "Quantos você já faz?",
+      "emphasis_words": [
+        "Caminho"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "four item checklist",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Treino algo todos os dias, mesmo pouco",
+        "Conheço um ofício vizinho ao meu",
+        "Tenho regras que não mudam com o cenário",
+        "Sei o que meu concorrente faz bem"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "challenge",
+      "type": "challenge",
+      "narration": "Desafio de vinte e quatro horas, com três tarefas pequenas. Primeiro, treine quinze minutos uma habilidade que importa para você. Segundo, escreva duas regras suas que não mudam. Terceiro, anote uma coisa que um concorrente faz bem. Marque no celular agora, antes de terminar o vídeo. Amanhã, repita só a primeira.",
+      "on_screen_text": "Três tarefas, hoje",
+      "emphasis_words": [
+        "vinte e quatro horas"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "three tasks calendar",
+        "layout": "big-number"
+      },
+      "checklist": [
+        "Treinar quinze minutos",
+        "Escrever duas regras que não mudam",
+        "Anotar o que um concorrente faz bem"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "narration": "Então, como essa história termina? O espadachim escreveu o Livro do Vazio, o mais curto. Ele fala de uma mente clara, que não se prende nem às próprias regras. Agora, as lições. Na Terra, o treino diário vira natureza. Outros ofícios e pequenos detalhes ampliam sua visão. Na Água, você se adapta sem perder a base. No Fogo, o preparo decide sob pressão. No Vento, você estuda o rival sem copiá-lo. Esse é o caminho que o livro sugere para quem quer dominar algo sem atalho.",
+      "on_screen_text": "Vazio: clareza sem apego",
+      "emphasis_words": [
+        "Vazio",
+        "clareza"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "empty circle ink brush",
+        "layout": "center-burst"
+      },
+      "chapter": "Livro do Vazio",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "narration": "Agora é a sua vez. Musashi acerta ao dizer que treino diário vence qualquer truque, ou isso é exagero num mundo que muda tão rápido? Comente de que lado você está. Se você gosta de estratégia, vá ver o vídeo sobre A Arte da Guerra. Nele, você descobre por que Sun Tzu diz que a melhor vitória é não lutar.",
+      "on_screen_text": "Treino ou truque?",
+      "emphasis_words": [
+        "treino",
+        "truque"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "two paths choice",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short-fogo",
+      "title": "Por que Miyamoto Musashi diz para nunca reagir na hora (mesmo sob pressão) #shorts",
+      "hook_narration": "Miyamoto Musashi diz para você nunca reagir de impulso, mesmo com o prazo pegando fogo.",
+      "hook_text": "Nunca reaja de impulso",
+      "cover_text": "Não responda agora",
+      "scene_ids": [
+        "quiz1"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short-agua",
+      "title": "Por que Miyamoto Musashi diz para ser como a água (mesmo quando tudo muda) #shorts",
+      "hook_narration": "Miyamoto Musashi diz para você ser como a água, mesmo que seu chefe mude tudo.",
+      "hook_text": "Seja como a água",
+      "cover_text": "Seja como a água",
+      "scene_ids": [
+        "s3"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [],
+  "personal_take": "Na nossa leitura, o ponto forte do livro é a estrutura em cinco partes (Terra, Água, Fogo, Vento e Vazio), que organiza uma ideia central direta: treinar de verdade, observar com atenção e não depender de truques. A crítica mais comum, que vem de resenhas de leitores e não de crítica acadêmica, é que o texto é vago e pouco exemplificado, com orientações do tipo estude isso a fundo e quase nenhuma ponte com o mundo moderno. Ele também aceita a violência do mundo samurai sem reflexão ética. Vale mais para quem gosta de clássicos de estratégia e aceita extrapolar os princípios por conta própria. Não serve a quem procura passo a passo prático ou um manual de gestão.",
+  "thumbnail_text": "Treino vence truque",
+  "video_format": "caso",
+  "next_video": "a-arte-da-guerra"
+}

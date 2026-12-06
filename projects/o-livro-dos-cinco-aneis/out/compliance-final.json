@@ -1,0 +1,28 @@
+{
+  "slug": "o-livro-dos-cinco-aneis",
+  "phase": "final",
+  "at": "2026-12-06T08:31:00+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Metadados e divulgações estão em boa parte conformes: o título corresponde ao conteúdo, há aviso de narração por IA, não há link de afiliado nem exigência da Amazon e a voz não se passa por pessoa real. Não encontrei blockers. Há três melhorias recomendadas: capítulos com rótulo duplicado, texto de palavra-chave com promessa de 'resumo completo' e Shorts que atribuem a Musashi falas mais fortes do que o livro sustenta.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "01:39 Livro da Terra (repetido logo após '00:51 Livro da Terra')",
+      "fix": "Renomear o segundo capítulo para o que ele cobre de fato (ex.: 'Outros ofícios e atenção aos detalhes') para o marcador não parecer duplicado ou errado."
+    },
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "\"Palavra-chave: O Livro dos Cinco Anéis, de Miyamoto Musashi, resumo completo das cinco partes.\"",
+      "fix": "Remover o rótulo 'Palavra-chave:' e a promessa de 'resumo completo das cinco partes', já que o Livro do Vazio só aparece brevemente no fechamento, e integrar o termo à frase de forma natural."
+    },
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Títulos dos Shorts: \"Por que Musashi diz para nunca reagir na hora\" e \"Musashi diz para você ser como a água, mesmo que seu chefe mude tudo\"",
+      "fix": "Reformular como leitura do canal (ex.: 'Preparo antes do conflito evita reagir por impulso') em vez de atribuir a Musashi 'nunca reagir' e o cenário do chefe, que são extrapolações modernas e não palavras dele."
+    }
+  ]
+}

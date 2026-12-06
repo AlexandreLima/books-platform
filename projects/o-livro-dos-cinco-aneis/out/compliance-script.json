@@ -1,0 +1,46 @@
+{
+  "slug": "o-livro-dos-cinco-aneis",
+  "phase": "script",
+  "at": "2026-12-06T08:14:30+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro não tem blocker: não há estatística inventada, saudação de abertura, experiência pessoal fingida, citação literal nem palavrão, e o open loop é fechado no recap. Há avisos de coerência (hook e promessa de lições), atribuição a Musashi de leituras modernas, crítica sem fonte atribuída e repetição de molde.",
+  "issues": [
+    {
+      "policy": "Qualidade editorial (hook e título)",
+      "severity": "warning",
+      "evidence": "Hook: \"Imagine o segundo antes do primeiro golpe, sem truque nenhum na manga. Musashi viveu isso em mais de sessenta duelos.\"",
+      "fix": "Abrir o hook com o gancho do título, por exemplo \"Mais de sessenta duelos e nenhum atalho\", e deixar a imagem do golpe para a frase seguinte."
+    },
+    {
+      "policy": "Qualidade editorial (promessa do hook x recap)",
+      "severity": "warning",
+      "evidence": "Hook: \"Você leva três lições dessa vida\". O recap enumera quatro lições (Terra, Água, Fogo, Vento) e o desafio traz três tarefas.",
+      "fix": "Alinhar o número: prometer quatro lições no hook (ou \"lições\" sem número), ou reagrupar o recap em três."
+    },
+    {
+      "policy": "Desinformação (atribuição a Musashi / não confirmados)",
+      "severity": "warning",
+      "evidence": "quiz1: \"Para Musashi, quem se preparou antes decide melhor sob pressão\" (cenário do cliente que muda o prazo). s4: \"Estudar o concorrente faz parte da estratégia\" e \"Ele aponta o que cada uma faz bem e mal\".",
+      "fix": "Separar o que o livro diz (combate, timing, crítica às outras escolas) das aplicações modernas, introduzindo estas como \"na nossa leitura\" ou \"podemos extrapolar\", sem pôr na boca de Musashi. Rever também se o Livro do Vento realmente elogia as outras escolas."
+    },
+    {
+      "policy": "Desinformação (fonte da crítica)",
+      "severity": "warning",
+      "evidence": "s5: \"A crítica mais comum ao livro é que ele é vago.\" Os \"não confirmados\" dizem que essas críticas vêm só de blogs e resenhas de leitores.",
+      "fix": "Atribuir a crítica a resenhas de leitores (\"muitas resenhas de leitores apontam…\") e tirar o \"mais comum\" como se fosse consenso."
+    },
+    {
+      "policy": "Qualidade editorial (quiz)",
+      "severity": "warning",
+      "evidence": "quiz1: \"Pause o vídeo e responda. A segunda. [...] A primeira é impulso. A terceira é rigidez\" sem que as três opções sejam lidas no roteiro.",
+      "fix": "Narrar as três alternativas antes do pause (ou indicar que aparecem na tela) e só depois revelar a resposta."
+    },
+    {
+      "policy": "Qualidade editorial (molde repetitivo)",
+      "severity": "warning",
+      "evidence": "Quase toda seção termina com \"Portanto, …\" seguido de uma tarefa. Os trechos \"quinze minutos por dia\" e \"marque o dia no calendário\" lembram Micro-hábitos e Hábitos Atômicos, vídeos anteriores do canal.",
+      "fix": "Variar a ligação causal (mas/por isso/então) e dar mais peso ao que é específico de Musashi, para o vídeo não soar como mais um molde de rotina de hábitos."
+    }
+  ]
+}
