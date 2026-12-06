@@ -3,6 +3,8 @@
 - Só roda com o roteiro aprovado (`require_approved`).
 - Aplica pronunciation.yaml antes da síntese (afeta só o áudio, não a legenda).
 - Cache por hash(texto falado + provedor + voz/modelo/instruções): reexecutar só sintetiza o que mudou.
+- Tom por tipo de cena (`lem.tones`, `tts_tones.enabled`): só em provedores com `supports_tone`; o tom entra no
+  hash só quando aplicado, então trechos neutros reaproveitam o cache.
 - Normaliza cada WAV para tts_common.target_lufs (padrão -16 LUFS).
 - Registra caracteres e custo estimado em cost.json.
 """
@@ -18,7 +20,7 @@ from typing import Any
 
 import yaml
 
-from .. import cost
+from .. import cost, tones
 from ..audio import normalize_loudness
 from ..config import load_config, project_dir
 from ..io import content_hash, require_approved, write_json
@@ -44,12 +46,12 @@ def apply_pronunciation(text: str, table: dict[str, str]) -> str:
     return text
 
 
-def narration_items(script: Script) -> list[tuple[str, str]]:
-    """(nome do arquivo sem extensão, texto falado) para cada trecho a sintetizar."""
-    items = [(s.id, s.spoken_text) for s in script.scenes]
+def narration_items(script: Script) -> list[tuple[str, str, str | None]]:
+    """(nome do arquivo sem extensão, texto falado, tom) para cada trecho a sintetizar."""
+    items: list[tuple[str, str, str | None]] = [(s.id, s.spoken_text, tones.tone_name(s)) for s in script.scenes]
     for short in script.shorts:
-        items.append((f"short-{short.id}-hook", short.hook_narration))
-        items.append((f"short-{short.id}-cta", short.cta_narration))
+        items.append((f"short-{short.id}-hook", short.hook_narration, "hook"))
+        items.append((f"short-{short.id}-cta", short.cta_narration, None))
     return items
 
 
@@ -80,9 +82,12 @@ def run(slug: str, *, cfg: dict[str, Any] | None = None, provider: TTSProvider |
     manifest = _load_manifest(audio_dir)
     report = TTSReport(audio_dir)
 
-    for name, spoken in narration_items(script):
+    use_tone = bool(getattr(provider, "supports_tone", False))
+    for name, spoken, tone_name in narration_items(script):
         text = apply_pronunciation(spoken, table)
-        key = content_hash(provider.name, provider.cache_key, str(target_lufs), text)
+        tone = tones.resolve(tone_name, cfg) if use_tone else None
+        parts = [provider.name, provider.cache_key, str(target_lufs), text] + ([tone.signature] if tone else [])
+        key = content_hash(*parts)
         wav = audio_dir / f"{name}.wav"
         entry = manifest.get(name)
         if entry and entry.get("hash") == key and wav.exists():
@@ -90,7 +95,7 @@ def run(slug: str, *, cfg: dict[str, Any] | None = None, provider: TTSProvider |
             report.total_duration_s += entry["duration_s"]
             continue
 
-        result = provider.synthesize(text, wav)
+        result = provider.synthesize(text, wav, tone=tone) if tone else provider.synthesize(text, wav)
         if target_lufs is not None:
             normalize_loudness(wav, float(target_lufs))
         manifest[name] = {
@@ -99,6 +104,7 @@ def run(slug: str, *, cfg: dict[str, Any] | None = None, provider: TTSProvider |
             "provider": provider.name,
             "duration_s": round(result.duration_s, 3),
             "chars": result.chars,
+            **({"tone": tone.name} if tone else {}),
         }
         write_json(audio_dir / MANIFEST, manifest)  # grava a cada arquivo: uma falha no meio não perde o cache
         report.synthesized.append(name)
@@ -117,3 +123,37 @@ def run(slug: str, *, cfg: dict[str, Any] | None = None, provider: TTSProvider |
             cache_key=provider.cache_key[:80],
         )
     return report
+
+
+def tone_sample(
+    script: Script, out_dir: Path, *, cfg: dict[str, Any] | None = None, provider: TTSProvider | None = None
+) -> list[Path]:
+    """Amostra para aprovar `tts_tones`: a 1ª cena de cada tom, neutra e com o tom (`<cena>-<tom>.wav`).
+
+    Liga os tons só para a amostra (não muda o config). Não grava manifest nem cache: é só para ouvir.
+    """
+    cfg = cfg or load_config()
+    provider = provider or get_tts(cfg)
+    if not getattr(provider, "supports_tone", False):
+        raise ValueError(f"O TTS '{provider.name}' não aplica tom por cena (só o Azure). Use o preset low_cost.")
+    forced = {**cfg, "tts_tones": {**(cfg.get("tts_tones") or {}), "enabled": True}}
+    table = load_pronunciation()
+    target_lufs = cfg.get("tts_common", {}).get("target_lufs", -16)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    seen: set[str] = set()
+    files: list[Path] = []
+    for name, spoken, tone_name in narration_items(script):
+        if tone_name is None or tone_name in seen:
+            continue
+        seen.add(tone_name)
+        text = apply_pronunciation(spoken, table)
+        for label, tone in (("neutro", None), (tone_name, tones.resolve(tone_name, forced))):
+            wav = out_dir / f"{name}-{label}.wav"
+            if tone:
+                provider.synthesize(text, wav, tone=tone)
+            else:
+                provider.synthesize(text, wav)
+            if target_lufs is not None:
+                normalize_loudness(wav, float(target_lufs))
+            files.append(wav)
+    return files

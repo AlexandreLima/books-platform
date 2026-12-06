@@ -11,6 +11,9 @@ Para cada ShortSpec do script.json:
    do canal (se houver) e 2–4 palavras enormes (`cover_text`). O quadro 0 sai também como
    out/short-<id>-cover.jpg, que o `lem publish` envia como thumbnail do Short. Assim o feed nunca mostra um
    quadro qualquer do meio do vídeo com a legenda cortada.
+5. Loop (item 7 do estudo do algoritmo): a faixa ideal é `video.short.target_s` (30–45 s); fora dela vira aviso.
+   O CTA aponta para o vídeo completo e termina numa frase que emenda no gancho, e o fim tem pouca sobra de
+   silêncio, para o replay automático soar contínuo.
 """
 
 from __future__ import annotations
@@ -44,8 +47,9 @@ from .render import RENDERER_DIR, remotion_command, render_timeline
 from .thumbnails import CHARACTER_BACKGROUNDS, CHARACTER_FALLBACK_ACCENT, MIN_ACCENT_CONTRAST, stage_character
 from .timeline import SCENE_PADDING_S, load_book_or_none, music_src, place, scene_audio, to_frames
 
-END_PADDING_S = 0.6
-CTA_TEXT = "Resumo completo no canal"
+END_PADDING_S = 0.2  # pouca sobra no fim: o replay automático emenda no gancho (loop)
+CTA_TEXT = "Vídeo completo no canal"
+DEFAULT_TARGET_S = (30.0, 45.0)
 COVER_MAX_WORDS = 4
 
 
@@ -144,6 +148,22 @@ def short_scenes(spec: ShortSpec, script: Script) -> list[tuple[Scene, str]]:
     return [(hook, f"short-{spec.id}-hook"), *reused, (cta, f"short-{spec.id}-cta")]
 
 
+def target_range(cfg: dict[str, Any]) -> tuple[float, float]:
+    raw = cfg.get("video", {}).get("short", {}).get("target_s") or DEFAULT_TARGET_S
+    return float(raw[0]), float(raw[1])
+
+
+def duration_warning(short_id: str, duration_s: float, cfg: dict[str, Any]) -> str | None:
+    low, high = target_range(cfg)
+    if low <= duration_s <= high:
+        return None
+    hint = "tire uma cena de scene_ids" if duration_s > high else "inclua mais uma cena em scene_ids"
+    return (
+        f"Short '{short_id}' com {duration_s:.0f} s, fora da faixa ideal de {low:.0f}–{high:.0f} s "
+        f"(Shorts curtos retêm e repetem mais). Nos próximos roteiros, {hint}."
+    )
+
+
 def short_cover(slug: str, scenes: list[TimelineScene], fps: int, cfg: dict[str, Any]) -> CoverOverlay | None:
     """No Short, a miniatura da capa só aparece no CTA final (`video.cover_thumb.shorts`)."""
     opts = cover.thumb_settings(cfg)
@@ -235,6 +255,9 @@ def run(
         write_json(path, json.loads(tl.model_dump_json()))
         report.timelines.append(path)
         report.durations_s[spec.id] = tl.duration_frames / tl.fps
+        warning = duration_warning(spec.id, report.durations_s[spec.id], cfg)
+        if warning:
+            report.warnings.append(warning)
     if render:
         for spec, _ in built:
             out = project_dir(slug) / "out" / f"short-{spec.id}.mp4"
