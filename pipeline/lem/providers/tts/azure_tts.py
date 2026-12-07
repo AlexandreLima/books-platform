@@ -4,6 +4,8 @@
 - Envia SSML (xml:lang pt-BR, velocidade via <prosody rate>, pausa entre frases via <mstts:silence>).
 - A pausa entre frases é SOMADA à pausa natural da voz (`Sentenceboundary`). A versão anterior usava
   `Sentenceboundary-exact`, que SUBSTITUI a pausa natural: 250 ms "exatos" deixavam as frases coladas.
+- Tom por tipo de cena (`lem.tones`, item 8 do estudo do algoritmo): multiplica a velocidade e ajusta a altura
+  (`<prosody pitch>`) do trecho, sem trocar a voz.
 - Pede PCM 24 kHz 16-bit mono e grava WAV localmente (mesmo formato do provider OpenAI).
 - Credenciais: AZURE_SPEECH_KEY e AZURE_SPEECH_REGION no .env.
 """
@@ -17,6 +19,7 @@ from typing import Any
 from xml.sax.saxutils import escape, quoteattr
 
 from ...audio import write_wav
+from ...tones import Tone
 from . import AudioResult
 
 SAMPLE_RATE = 24_000
@@ -27,14 +30,21 @@ DEFAULT_SENTENCE_PAUSE_MS = 300  # extra, além da pausa natural entre frases
 USD_PER_MCHARS = 16.0
 
 
-def build_ssml(text: str, voice: str, speed: float = 1.0, sentence_pause_ms: int = DEFAULT_SENTENCE_PAUSE_MS) -> str:
+def build_ssml(
+    text: str,
+    voice: str,
+    speed: float = 1.0,
+    sentence_pause_ms: int = DEFAULT_SENTENCE_PAUSE_MS,
+    pitch_pct: int = 0,
+) -> str:
     rate = f"{round((speed - 1) * 100):+d}%"
+    pitch = f" pitch={quoteattr(f'{pitch_pct:+d}%')}" if pitch_pct else ""
     pause = f'<mstts:silence type="Sentenceboundary" value="{int(sentence_pause_ms)}ms"/>' if sentence_pause_ms else ""
     return (
         '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
         'xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="pt-BR">'
-        f"<voice name={quoteattr(voice)}>{pause}<prosody rate={quoteattr(rate)}>{escape(text)}</prosody></voice>"
-        "</speak>"
+        f"<voice name={quoteattr(voice)}>{pause}<prosody rate={quoteattr(rate)}{pitch}>{escape(text)}</prosody>"
+        "</voice></speak>"
     )
 
 
@@ -52,6 +62,7 @@ def _default_synthesizer(key: str, region: str) -> Any:
 
 class AzureTTS:
     name = "azure"
+    supports_tone = True
 
     def __init__(
         self,
@@ -96,12 +107,14 @@ class AzureTTS:
                 self._synth = _default_synthesizer(key, region)
         return self._synth
 
-    def synthesize(self, text: str, out_path: Path) -> AudioResult:
+    def synthesize(self, text: str, out_path: Path, tone: Tone | None = None) -> AudioResult:
         text = text.strip()
         if not text:
             raise ValueError(f"Texto vazio para sintetizar ({out_path.name})")
+        speed = self.speed * tone.rate if tone else self.speed
+        pitch = tone.pitch_pct if tone else 0
         result = self.synthesizer.speak_ssml_async(
-            build_ssml(text, self.voice, self.speed, self.sentence_pause_ms)
+            build_ssml(text, self.voice, speed, self.sentence_pause_ms, pitch)
         ).get()
         reason = getattr(result.reason, "name", str(result.reason))
         if reason != "SynthesizingAudioCompleted":

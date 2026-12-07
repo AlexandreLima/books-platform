@@ -163,6 +163,21 @@ def tts(slug: str) -> None:
     )
 
 
+@app.command("tts-tones-sample")
+def tts_tones_sample(
+    slug: str,
+    out: str = typer.Option("", help="Pasta de saída (padrão: projects/<slug>/out/tones-sample)"),
+) -> None:
+    """Amostra do tom por tipo de cena (tts_tones): cada trecho neutro e com o tom, para comparar."""
+    from pathlib import Path
+
+    folder = Path(out) if out else project_dir(slug) / "out" / "tones-sample"
+    files = tts_stage.tone_sample(load_script(slug), folder)
+    console.print(f"[green]{len(files)} arquivos[/] em {folder}")
+    for f in files:
+        console.print(f"  {f.name}")
+
+
 @app.command()
 def align(slug: str) -> None:
     """M2 — timestamps palavra a palavra de cada WAV (faster-whisper ou proporcional) em words/."""

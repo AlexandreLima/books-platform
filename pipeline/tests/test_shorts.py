@@ -164,3 +164,11 @@ def test_cover_accent_skips_white_and_dark_colors():
 
     assert cover_accent({"primary": "#BCA329", "accent": "#FFFFFF"}) == "#BCA329"
     assert cover_accent({"primary": "#000000", "accent": "#FFFFFF"}) == "#FFC83D"
+
+
+def test_duration_outside_target_warns_but_inside_does_not():
+    assert shorts.duration_warning("s1", 38, CFG) is None
+    long = shorts.duration_warning("s1", 55, CFG)
+    assert long and "30–45 s" in long and "tire uma cena" in long
+    short = shorts.duration_warning("s1", 20, {"video": {"short": {"target_s": [25, 40]}}})
+    assert short and "25–40 s" in short and "inclua mais uma cena" in short

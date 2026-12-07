@@ -102,13 +102,14 @@ Varie os `kind` e `layout` ao longo do vídeo: não repita o mesmo layout em dua
 Escolha também `theme_id` entre {{ themes | join(", ") }}, coerente com o tom do livro, e marque com `"short_candidate": true` as 2 cenas que funcionariam sozinhas como Short.
 
 ## Shorts (1 a 3)
-Preencha `shorts` com 2 Shorts verticais (≤ 59 s) que funcionem **sozinhos**, sem depender do vídeo longo:
+Preencha `shorts` com 2 Shorts verticais de **30 a 45 s** (nunca mais de 59 s) que funcionem **sozinhos**, sem depender do vídeo longo. Shorts curtos são assistidos até o fim e repetidos, e o replay conta a favor:
 - `hook_narration`: gancho próprio de até 15 palavras (será narrado no início do Short): de preferência um **conselho contraintuitivo atribuído ao autor**, que contraria o senso comum e que o livro de fato defende (ex.: "{{ book.author }} diz para você nunca <X>, mesmo que <Y>.").
 - `hook_text` (opcional): texto grande na tela durante o gancho, até 7 palavras.
 - `cover_text`: capa do Short (1º quadro e imagem no feed), **2 a 4 palavras** de impacto em tom de alerta, ordem ou segredo, que façam a pessoa parar de rolar ("Pare de confiar nele", "Nunca mostre isso", "O erro dos gentis"). Sem o nome do livro (ele já aparece numa faixa), sem ponto final, e fiel ao que o livro defende.
-- `scene_ids`: 1 a 3 cenas do vídeo principal que serão reaproveitadas (de preferência o quiz e a ideia mais forte).
+- `scene_ids`: 1 ou 2 cenas do vídeo principal que serão reaproveitadas (de preferência o quiz ou a ideia mais forte). Escolha cenas curtas: o Short inteiro precisa caber em 30–45 s.
+- `cta_narration`: fecho de até 20 palavras que **aponta para o vídeo completo** ("o vídeo completo está no canal") e **termina numa frase que emenda no gancho**, para o replay automático soar como continuação (loop). Ex.: gancho "{{ book.author }} diz para nunca <X>." → fecho "O vídeo completo está no canal. E lembre: é por isso que…", que leva de volta ao gancho. Sem "deixe seu like".
 - `title`: título com até 100 caracteres terminando em `#shorts`, no mesmo espírito do gancho: conselho contraintuitivo com o nome do autor ("Por que {{ book.author }} diz para nunca <X> (mesmo que <Y>)", "<N> regras de {{ book.author }} para <situação>").
-- A soma da narração das cenas escolhidas + gancho + CTA deve caber em cerca de 50 s (≈ 125 palavras).
+- A soma da narração das cenas escolhidas + gancho + CTA deve ficar entre **75 e 110 palavras** (≈ 30–45 s).
 
 ## Formato de saída
 Responda **somente** com um JSON válido no schema `Script` (versão 1.0), com `status: "draft"`. Sem markdown e sem comentários fora do JSON.
