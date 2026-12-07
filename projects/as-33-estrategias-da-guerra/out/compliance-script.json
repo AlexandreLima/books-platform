@@ -1,0 +1,52 @@
+{
+  "slug": "as-33-estrategias-da-guerra",
+  "phase": "script",
+  "at": "2026-12-07T08:21:16+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro tem boa estrutura, respeita a origem ai_draft, não cita trechos literais e fecha o open loop do perfil de leitor. Não encontrei blockers. Há ressalvas: nomes e fontes não confirmados na pesquisa, a expressão \"nossa leitura\", um gancho que não espelha o título e uma lacuna no autoteste.",
+  "issues": [
+    {
+      "policy": "Qualidade: anti-slop",
+      "severity": "warning",
+      "evidence": "5 dois-pontos/travessões na narração",
+      "fix": "Reescreva com frases diretas; a voz não lê pontuação."
+    },
+    {
+      "policy": "Qualidade: anti-slop",
+      "severity": "warning",
+      "evidence": "5 frases com mais de 20 palavras (ex.: s4: 'Ele sustenta isso com casos históricos e citações de Sun Tzu, Maquiavel e Nietzs…')",
+      "fix": "Quebre em frases mais curtas, escritas para o ouvido."
+    },
+    {
+      "policy": "Desinformação (fatos e nomes precisam estar corretos ou marcados como incertos)",
+      "severity": "warning",
+      "evidence": "s2: \"Napoleão, Alexandre e Margaret Thatcher aparecem no livro como casos de gente que enfrentou conflitos reais.\" e s4: \"citações de Sun Tzu, Maquiavel e Nietzsche\"",
+      "fix": "Confirme esses nomes no livro ou na pesquisa (só sete estratégias foram confirmadas); se não der, troque por uma formulação genérica como \"casos históricos militares e políticos\"."
+    },
+    {
+      "policy": "Honestidade sobre a origem (ai_draft)",
+      "severity": "warning",
+      "evidence": "personal_take e s8: \"Na nossa leitura, vale mais para quem gosta de história...\" / \"Na nossa leitura, o livro vale como repertório, não como manual.\"",
+      "fix": "Trocar \"nossa leitura\" por \"na análise do canal\", para não sugerir que o canal leu o livro inteiro."
+    },
+    {
+      "policy": "Desinformação (fontes fracas e itens não confirmados)",
+      "severity": "warning",
+      "evidence": "s8: \"A Wikipédia registra críticas à prosa e um erro factual sobre o Afeganistão.\" e \"A crítica mais comum é que as analogias com a vida moderna são forçadas.\"",
+      "fix": "Atribuir as críticas a \"resenhas citadas na Wikipédia\", sem afirmar que são as mais comuns, e remover ou qualificar o erro sobre o Afeganistão, que não foi verificado."
+    },
+    {
+      "policy": "Qualidade editorial (hook espelha o título)",
+      "severity": "warning",
+      "evidence": "s1: \"Este livro de guerra promete preparar você para qualquer conflito, mas cumpre só parte da promessa.\" (título: \"3 acertos, 2 exageros e pra quem serve\")",
+      "fix": "Reescrever a 1ª frase do hook para abrir com o gancho do título, por exemplo \"Este livro tem três acertos e dois exageros, e só serve para um tipo de leitor.\""
+    },
+    {
+      "policy": "Qualidade editorial (coerência do autoteste)",
+      "severity": "warning",
+      "evidence": "s9: \"Se você marcou até dois, o livro tem muito a oferecer. Se marcou os quatro...\"",
+      "fix": "Cobrir também quem marcou três itens, ou reformular as faixas para que não haja lacuna."
+    }
+  ]
+}

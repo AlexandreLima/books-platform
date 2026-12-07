@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "33 Estratégias de Guerra",
+    "author": "Robert Greene",
+    "year": 2006
+  },
+  "angle": "Vale a pena ler 33 Estratégias de Guerra? Três acertos, dois exageros e o perfil de leitor para quem o livro serve ou não.",
+  "title_hook": "3 acertos, 2 exageros e pra quem serve",
+  "theme_id": "midnight-focus",
+  "target_minutes": 8,
+  "target_duration_s": 510,
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "narration": "Este livro de guerra promete preparar você para qualquer conflito, mas cumpre só parte da promessa. Em oito minutos, você vê três acertos, dois exageros e se ele serve para você.",
+      "on_screen_text": "Não é manual",
+      "emphasis_words": [
+        "três acertos",
+        "dois exageros"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "chess pieces battlefield dramatic",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s2",
+      "type": "context",
+      "narration": "Napoleão, Alexandre e Margaret Thatcher aparecem no livro como casos de gente que enfrentou conflitos reais. Greene usa cada um deles para mostrar um problema típico de quem briga. Antes de qualquer tática, ele pede uma pergunta simples: em que tipo de batalha estou? Faça isso agora com o conflito que mais incomoda você. É uma briga com você mesmo, com alguém da empresa, uma defesa, um ataque ou algo fora do comum? Só nomear já ajuda a escolher a resposta. O livro é de Robert Greene, de dois mil e seis, e mistura história militar com política. Mas há um perfil de leitor para quem ele é perda de tempo. No fim, você descobre se é o seu.",
+      "on_screen_text": "Em que batalha você está?",
+      "emphasis_words": [
+        "que tipo de batalha",
+        "perda de tempo"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "general map strategy table",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s3",
+      "type": "quiz",
+      "narration": "Pause o vídeo e responda: qual destas promessas o livro de fato cumpre? A: um passo a passo para vencer qualquer discussão. B: um catálogo de situações de conflito, com casos históricos. C: um método rápido para eliminar rivais no trabalho.",
+      "on_screen_text": "Qual promessa ele cumpre?",
+      "emphasis_words": [
+        "promessa"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "three options question mark",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Qual destas promessas o livro de fato cumpre?",
+        "options": [
+          "Um passo a passo para vencer qualquer discussão",
+          "Um catálogo de situações de conflito, com casos históricos",
+          "Um método rápido para eliminar rivais no trabalho"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A resposta é a B. O ponto forte do livro é transformar história militar e política em situações que você reconhece. Quem espera um passo a passo, a opção A, vai se frustrar, porque o livro não entrega método fechado. E a opção C ignora que muito do valor está em reconhecer jogadas, não em aplicá-las."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s4",
+      "type": "idea",
+      "narration": "O primeiro acerto é a premissa. Greene parte da ideia de que o conflito é inevitável. Portanto, o que importa é como você se prepara, e não se vai fingir que ele não existe. Ele sustenta isso com casos históricos e citações de Sun Tzu, Maquiavel e Nietzsche, e cada capítulo ataca um problema típico de quem trava batalhas. Para isso, ele separa as batalhas em cinco tipos, que são contra si mesmo, dentro de organizações, defensivas, ofensivas e não convencionais. Mas por que isso ajuda? Porque cada tipo pede uma resposta diferente. Atacar quando você deveria se defender gasta energia à toa. Já se defender quando o problema é interno só adia a decisão. Na prática, escreva o conflito numa frase e marque o tipo. Se for um colega que leva o crédito do seu trabalho, talvez seja uma batalha dentro da organização. Se for a procrastinação, a primeira batalha é contra você mesmo.",
+      "on_screen_text": "Cinco tipos de batalha",
+      "emphasis_words": [
+        "cinco tipos",
+        "inevitável"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "five battle types list",
+        "layout": "list-reveal"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s5",
+      "type": "story",
+      "narration": "Imagine uma reunião em que todo mundo concorda com o chefe, mesmo vendo o erro no plano. Ninguém quer ser o chato. O plano segue, falha, e todos dizem que já desconfiavam. Greene chama atenção para esse perigo na parte sobre equipes, o pensamento de grupo. A saída que ele defende tem dois lados. Primeiro, dar ao time uma causa maior que a tarefa, para que as pessoas se importem com o resultado. Segundo, abrir espaço para divergência saudável. No trabalho, isso vira uma regra simples. Antes de fechar uma decisão, peça a alguém que defenda o contrário.",
+      "on_screen_text": "Peça o contrário antes de decidir",
+      "emphasis_words": [
+        "pensamento de grupo",
+        "divergência saudável"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "meeting table everyone nodding",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s6",
+      "type": "idea",
+      "narration": "O segundo acerto vem do primeiro campo de batalha, o interno. Greene destaca quatro atitudes, que são identificar seus inimigos de verdade, não repetir a guerra anterior, manter a cabeça fria no caos e criar senso de urgência. Mas o que isso muda no seu dia? Pense em quem passa o ano reclamando do chefe, quando o inimigo real é a falta de plano. Ou em quem usa na nova negociação a mesma tática que deu certo antes, e perde porque o cenário mudou. O livro chama isso de repetir a guerra anterior. Para aplicar, antes de reagir a um problema, pergunte o que mudou desde a última vez. Depois, defina um prazo curto para a primeira ação. A urgência tira você da paralisia sem empurrar para o pânico.",
+      "on_screen_text": "Não repita a guerra anterior",
+      "emphasis_words": [
+        "guerra anterior",
+        "urgência"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "head calm storm",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s7",
+      "type": "idea",
+      "narration": "O terceiro acerto é o tema do engano. Greene trata despiste e disfarce como parte central da estratégia. Mas o valor prático para você não está em enganar ninguém. Está em reconhecer a jogada quando alguém a usa contra você. Pense numa negociação de salário em que o outro lado cria uma urgência falsa, dizendo que a vaga fecha hoje. Quem reconhece a jogada ganha tempo para pensar. E isso se liga a outro conselho do livro, o de decidir com frieza, não por impulso. Em negociações e brigas, a emoção costuma custar caro. Na prática, quando sentir raiva ou pressa, adie a resposta por algumas horas. Quem decide a quente entrega ao adversário exatamente o que ele queria. Cuidado com o inverso, porque usar engano com quem convive com você costuma sair caro.",
+      "on_screen_text": "Reconheça a jogada",
+      "emphasis_words": [
+        "engano",
+        "frieza"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "mask hiding intentions",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s8",
+      "type": "idea",
+      "narration": "Agora, onde o livro exagera. A crítica mais comum é que as analogias com a vida moderna são forçadas. Comparar uma reunião de condomínio a uma campanha militar rende bom texto, mas nem sempre rende bom conselho. Os capítulos também podem soar repetitivos e até contraditórios. Em alguns pontos, os conselhos puxam para lados opostos, e cabe a você decidir qual vale no seu caso. O segundo exagero é o tom. O livro tem um tom amoral e maquiavélico, que enxerga as relações como disputa. Isso funciona como repertório, mas é um péssimo guia para família, amizade e equipe que você quer manter. Há ainda a questão da precisão. A Wikipédia registra críticas à prosa e um erro factual sobre o Afeganistão. Por isso, trate os casos históricos como ponto de partida e confira antes de repetir em público. Na nossa leitura, o livro vale como repertório, não como manual.",
+      "on_screen_text": "Onde o livro exagera",
+      "emphasis_words": [
+        "exagera",
+        "repertório"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "warning sign old map",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s9",
+      "type": "self_check",
+      "narration": "Hora de se avaliar. Marque quantos destes você já faz. Nomeia o tipo de batalha antes de reagir. Pede a opinião contrária antes de decidir em grupo. Adia a resposta quando está com raiva. Confere se a tática que deu certo antes ainda serve. Se você marcou até dois, o livro tem muito a oferecer. Se marcou os quatro, ele serve mais como leitura de repertório do que como mudança de hábito.",
+      "on_screen_text": "Quantos você já faz?",
+      "emphasis_words": [
+        "quantos"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "checklist four items",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Nomeio o tipo de batalha antes de reagir",
+        "Peço a opinião contrária antes de decidir em grupo",
+        "Adio a resposta quando estou com raiva",
+        "Confiro se a tática que deu certo antes ainda serve"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s10",
+      "type": "challenge",
+      "narration": "Desafio de vinte e quatro horas. Escolha um conflito pequeno, como uma discordância no trabalho ou uma discussão em casa. Escreva em uma frase de que tipo de batalha se trata. Depois, pergunte o que mudou desde a última vez que você lidou com algo parecido. Só então responda. Amanhã, anote se a resposta saiu mais calma do que sairia por impulso.",
+      "on_screen_text": "Desafio de vinte e quatro horas",
+      "emphasis_words": [
+        "vinte e quatro horas"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "clock notebook pen",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s11",
+      "type": "recap",
+      "narration": "Lembra do leitor para quem este livro é perda de tempo? Chegou a hora de fechar essa conta. Em resumo, o primeiro acerto é nomear o tipo de batalha antes de agir. O segundo é vencer o campo interno, sem repetir a guerra anterior e com a cabeça fria. O terceiro é reconhecer o engano e decidir com frieza. Já os exageros são as analogias forçadas e o tom maquiavélico. Então, para quem ele serve? Se você gosta de história e estratégia e quer repertório para lidar com conflito e competição, leia. Se você quer um método passo a passo, pule este e procure algo mais prático. Se você rejeita uma visão cínica das relações, também pule. E se você tem pouco tempo, comece pela parte sobre a batalha contra si mesmo, a mais fácil de levar para o dia a dia.",
+      "on_screen_text": "Leia ou pule?",
+      "emphasis_words": [
+        "leia",
+        "pule"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "two paths signpost",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s12",
+      "type": "cta",
+      "narration": "Agora quero saber a sua opinião. Um livro que trata relações como disputa de poder é um repertório útil ou um mau exemplo? Responda nos comentários, porque os dois lados têm argumento. Se você quer ver outra forma de pensar conflito, assista ao vídeo sobre A Arte da Guerra, em que Sun Tzu defende que a melhor vitória é aquela em que a luta nem acontece. O link está na descrição.",
+      "on_screen_text": "Repertório útil ou mau exemplo?",
+      "emphasis_words": [
+        "comentários"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "comment bubbles debate",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short1",
+      "title": "O perigo de um time que só concorda, segundo Robert Greene #shorts",
+      "hook_narration": "Robert Greene alerta que um time que só concorda caminha para o erro.",
+      "hook_text": "Time que só concorda erra",
+      "cover_text": "Cuidado com o sim",
+      "scene_ids": [
+        "s5"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short2",
+      "title": "O que Robert Greene realmente entrega neste livro? Teste #shorts",
+      "hook_narration": "Robert Greene não promete passo a passo. Você sabe o que ele entrega?",
+      "hook_text": "Ele não promete passo a passo",
+      "cover_text": "Não é manual",
+      "scene_ids": [
+        "s3"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [],
+  "personal_take": "O ponto forte de 33 Estratégias de Guerra é transformar história militar e política em um catálogo de situações reconhecíveis, do conflito interno à disputa de poder no trabalho. A crítica mais comum é que as analogias com a vida moderna são forçadas, e que os capítulos podem soar repetitivos, até contraditórios, com um tom amoral e maquiavélico. A Wikipédia também registra críticas à prosa e um erro factual sobre o Afeganistão. Na nossa leitura, vale mais para quem gosta de história e estratégia e quer repertório para lidar com conflito e competição. Não serve a quem busca um método passo a passo, nem a quem rejeita uma visão cínica das relações.",
+  "thumbnail_text": "Não é manual",
+  "video_format": "vale_a_pena",
+  "next_video": "a-arte-da-guerra"
+}

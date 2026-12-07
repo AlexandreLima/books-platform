@@ -1,0 +1,22 @@
+{
+  "slug": "as-33-estrategias-da-guerra",
+  "phase": "final",
+  "at": "2026-12-07T08:40:02+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Metadados em geral coerentes com o vídeo: o título cumpre o que promete, a narração sintética está avisada na descrição e não há link de afiliado, então a política da Amazon não se aplica. Há só uma melhoria recomendada na descrição, sem bloqueio para a publicação.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "💬 Robert Greene está certo: evitar a briga vale mais do que vencê-la? Ou isso é fugir do conflito?",
+      "fix": "Trocar a pergunta por uma que o vídeo realmente trate (ex.: o livro que vê relações como disputa de poder é repertório útil ou mau exemplo?), sem atribuir a Greene a ideia de evitar a briga, que o roteiro associa a Sun Tzu."
+    },
+    {
+      "policy": "Desinformação e promessas perigosas",
+      "severity": "warning",
+      "evidence": "com críticas registradas à prosa e um erro factual sobre o Afeganistão",
+      "fix": "Atribuir a crítica à fonte, como o roteiro faz (\"a Wikipédia registra...\"), ou suavizar para \"segundo a Wikipédia\", pois a origem não está confirmada."
+    }
+  ]
+}
