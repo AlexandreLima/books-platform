@@ -1,0 +1,44 @@
+{
+  "collected_on": "2026-12-07",
+  "videos": [
+    {
+      "kind": "main",
+      "video_id": "GBc6knva2Tw",
+      "title": "",
+      "publish_at": "2026-12-06",
+      "duration_s": 0,
+      "metrics": {},
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    },
+    {
+      "kind": "short_1",
+      "video_id": "dv_CmdXsA-E",
+      "title": "As 48 Leis do Poder: Por que Greene diz para nunca corrigir o chefe em público #shorts",
+      "publish_at": "2026-12-06",
+      "duration_s": 39,
+      "metrics": {},
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    },
+    {
+      "kind": "short_2",
+      "video_id": "HnGxgOmy9Gs",
+      "title": "As 48 Leis do Poder: Por que Greene diz para parar na vitória (mesmo querendo mais) #shorts",
+      "publish_at": "2026-12-06",
+      "duration_s": 53,
+      "metrics": {},
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    }
+  ]
+}

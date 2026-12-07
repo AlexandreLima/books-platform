@@ -1,5 +1,5 @@
 {
-  "collected_on": "2026-12-05",
+  "collected_on": "2026-12-07",
   "videos": [
     {
       "kind": "main",
@@ -22,9 +22,7 @@
       "retention": [],
       "drops": [],
       "traffic": {},
-      "alerts": [
-        "assistem em média 0% (< 40%)"
-      ]
+      "alerts": []
     },
     {
       "kind": "short-1",

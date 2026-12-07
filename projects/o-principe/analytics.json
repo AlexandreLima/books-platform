@@ -1,5 +1,5 @@
 {
-  "collected_on": "2026-12-05",
+  "collected_on": "2026-12-07",
   "videos": [
     {
       "kind": "main",
@@ -7,7 +7,17 @@
       "title": "O Príncipe: pare de culpar a sorte, construa diques antes",
       "publish_at": "2026-12-04",
       "duration_s": 380,
-      "metrics": {},
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
       "retention_30s": null,
       "retention": [],
       "drops": [],
@@ -20,7 +30,17 @@
       "title": "O Príncipe: Por que Nicolau Maquiavel diz para desconfiar de quem concorda com tudo #shorts",
       "publish_at": "2026-12-04",
       "duration_s": 48,
-      "metrics": {},
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
       "retention_30s": null,
       "retention": [],
       "drops": [],
@@ -33,7 +53,17 @@
       "title": "O Príncipe: Maquiavel diz para não depender de recursos alheios (mesmo com bom chefe) #shorts",
       "publish_at": "2026-12-04",
       "duration_s": 37,
-      "metrics": {},
+      "metrics": {
+        "views": 0.0,
+        "estimatedMinutesWatched": 0.0,
+        "averageViewDuration": 0.0,
+        "averageViewPercentage": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "shares": 0.0,
+        "subscribersGained": 0.0,
+        "engagedViews": 0.0
+      },
       "retention_30s": null,
       "retention": [],
       "drops": [],

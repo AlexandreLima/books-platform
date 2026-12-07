@@ -1,0 +1,44 @@
+{
+  "collected_on": "2026-12-07",
+  "videos": [
+    {
+      "kind": "main",
+      "video_id": "NkeDHTSH1Zg",
+      "title": "O Livro dos Cinco Anéis: mais de 60 duelos e nenhum atalho",
+      "publish_at": "2026-12-06",
+      "duration_s": 392,
+      "metrics": {},
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    },
+    {
+      "kind": "short-fogo",
+      "video_id": "pn6Vf-Twv5c",
+      "title": "O Livro dos Cinco Anéis: Por que Musashi diz para nunca reagir na hora (mesmo sob pressão) #shorts",
+      "publish_at": "2026-12-06",
+      "duration_s": 44,
+      "metrics": {},
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    },
+    {
+      "kind": "short-agua",
+      "video_id": "_kjpJw6DQqE",
+      "title": "O Livro dos Cinco Anéis: Por que Musashi diz para ser como a água (mesmo quando tudo muda) #shorts",
+      "publish_at": "2026-12-06",
+      "duration_s": 50,
+      "metrics": {},
+      "retention_30s": null,
+      "retention": [],
+      "drops": [],
+      "traffic": {},
+      "alerts": []
+    }
+  ]
+}
