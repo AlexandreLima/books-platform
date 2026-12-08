@@ -1,0 +1,34 @@
+{
+  "slug": "leviata",
+  "phase": "final",
+  "at": "2026-12-08T08:34:12+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Não há bloqueios: não existe link de afiliado, a narração sintética está avisada na descrição e do Shorts, e o título corresponde ao conteúdo. Há melhorias recomendadas no título longo e redundante, em atribuições a Hobbes que são aplicações do canal e em uma linha de palavra-chave na descrição.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Título escolhido: \"Leviatã ou Matéria, Forma e Poder de um Estado Eclesiástico e Civil: Leviatã: 4 erros de quem combin\"",
+      "fix": "Encurtar para algo como \"Leviatã (Hobbes): 4 erros de quem combina sem consequência\", sem repetir \"Leviatã\" nem cortar a palavra no limite de 100 caracteres."
+    },
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Descrição: \"O livro também propõe testar a regra na imaginação antes de derrubá-la.\"",
+      "fix": "Reescrever como aplicação do canal (\"Na nossa leitura, dá para testar a regra na imaginação...\"), pois o roteiro diz que os exemplos cotidianos são do canal, não do autor."
+    },
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Short1: \"Thomas Hobbes diz para você nunca confiar em combinado sem consequência, mesmo entre amigos\"; Short2: \"Thomas Hobbes diz para nunca dividir a decisão final (mesmo entre sócios)\"",
+      "fix": "Reformular os títulos e ganchos como aplicação da lógica de Hobbes (\"Segundo a lógica de Hobbes...\"), sem atribuir ao autor conselhos sobre amigos e sócios."
+    },
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "Descrição: \"Palavra-chave: Leviatã ou Matéria, Forma e Poder de um Estado Eclesiástico e Civil, resumo de Thomas Hobbes.\"",
+      "fix": "Remover a linha rotulada \"Palavra-chave:\" da descrição, que parece keyword stuffing, e deixar o título do livro aparecer de forma natural no texto."
+    }
+  ]
+}

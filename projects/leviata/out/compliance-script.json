@@ -1,0 +1,34 @@
+{
+  "slug": "leviata",
+  "phase": "script",
+  "at": "2026-12-08T08:19:33+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro é seguro para publicar: não finge leitura pessoal, não cita trechos literais, não traz estatísticas inventadas, e o open loop do direito de autodefesa abre em s2 e fecha em s11 com precisão. Há apenas melhorias editoriais e de fidelidade ao autor, sem bloqueios.",
+  "issues": [
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "[s4 · quiz] \"Qual é o erro, segundo Hobbes? A resposta é a segunda.\"",
+      "fix": "Leia as alternativas em voz alta (por exemplo, A falta de confiança, B falta de alguém com poder de cobrar) antes de dizer a resposta, ou responda sem numerar opções."
+    },
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "[s1 · hook] \"O combinado que ninguém cobra vale quase nada, e Thomas Hobbes explicou isso em mil seiscentos e cinquenta e um.\" e [s2 · context] \"O livro é de mil seiscentos e cinquenta e um\"",
+      "fix": "Abra a primeira frase espelhando o gancho do título (os quatro erros de quem combina sem consequência) e tire a repetição do ano de 1651 em s2, mantendo-o só uma vez."
+    },
+    {
+      "policy": "Desinformação (fatos corretos e atribuição fiel ao autor)",
+      "severity": "warning",
+      "evidence": "Shorts: \"Thomas Hobbes diz para você nunca dividir a decisão final, mesmo que todos sejam capazes\" e \"nunca confiar em combinado sem consequência, mesmo entre amigos\"",
+      "fix": "Reformule os ganchos como aplicação do canal (por exemplo, \"A lógica de Hobbes aplicada ao dia a dia mostra que...\"), pois Hobbes tratava de soberania do Estado, não de sócios ou amigos."
+    },
+    {
+      "policy": "Desinformação (fatos corretos e atribuição fiel ao autor)",
+      "severity": "warning",
+      "evidence": "[s5 · idea] \"Hobbes descreve esse cenário como uma vida miserável, insegura e curta.\"",
+      "fix": "Ajuste para uma paráfrase fiel à passagem conhecida (vida solitária, pobre, sórdida, brutal e curta) ou diga que é um resumo livre do estado de natureza."
+    }
+  ]
+}

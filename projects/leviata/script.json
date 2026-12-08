@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "Leviatã ou Matéria, Forma e Poder de um Estado Eclesiástico e Civil",
+    "author": "Thomas Hobbes",
+    "year": 1651
+  },
+  "angle": "Os quatro erros de quem combina sem consequência, e como a lógica de Hobbes ajuda a corrigir cada um.",
+  "title_hook": "4 erros de quem combina sem consequência",
+  "theme_id": "midnight-focus",
+  "target_minutes": 6,
+  "target_duration_s": 390,
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "narration": "O combinado que ninguém cobra vale quase nada, e Thomas Hobbes explicou isso em mil seiscentos e cinquenta e um. Em seis minutos, você vê quatro erros de quem combina sem consequência e como corrigir cada um.",
+      "on_screen_text": "Acordo sem dente",
+      "emphasis_words": [
+        "combinado",
+        "quatro erros"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "broken handshake cracked contract",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s2",
+      "type": "context",
+      "narration": "Hobbes escreveu o Leviatã em plena guerra civil inglesa, vendo o país brigar sobre quem mandava. Dessa cena nasceu uma ideia que serve até para grupo de família. Use já esta pergunta: se alguém não cumprir o combinado, o que acontece? Se ninguém sabe responder, o combinado é frágil. O livro é de mil seiscentos e cinquenta e um e defende por que precisamos de um Estado. Ele chama o cenário sem governo de guerra de todos contra todos. Fica uma pergunta no ar. Hobbes entrega poder enorme ao soberano, mas diz que há uma coisa que nenhum pacto tira de você. O que é? A resposta vem perto do fim.",
+      "on_screen_text": "E se ninguém cumprir?",
+      "emphasis_words": [
+        "o que acontece",
+        "guerra civil"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "seventeenth century English city",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s3",
+      "type": "idea",
+      "narration": "O primeiro erro é achar que boa vontade basta. Você combina com a turma de rachar o aluguel e confia que todo mundo vai pagar. Hobbes diz que, sem autoridade comum, cada um julga por conta própria. Daí nascem a desconfiança e o conflito. As leis de natureza mandam buscar a paz, mas só funcionam quando um poder forte faz todos cumprirem. A correção é prática. Escreva o combinado, diga quem cobra e defina o que acontece se alguém falhar. Parece detalhe, mas é o que separa um combinado de um desejo.",
+      "on_screen_text": "Erro 1: boa vontade basta",
+      "emphasis_words": [
+        "quem cobra",
+        "boa vontade"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "handshake with checklist",
+        "layout": "split-right"
+      },
+      "chapter": "Erro 1",
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s4",
+      "type": "quiz",
+      "narration": "Pause o vídeo e responda. Uma turma combina rachar o aluguel, mas ninguém definiu quem cobra nem o que acontece com atraso. Qual é o erro, segundo Hobbes?",
+      "on_screen_text": "Qual é o erro?",
+      "emphasis_words": [
+        "Pause o vídeo"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "three answer cards",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Uma turma combina rachar o aluguel, mas ninguém definiu quem cobra nem o que acontece com atraso. Qual é o erro, segundo Hobbes?",
+        "options": [
+          "Faltou confiança entre eles",
+          "Faltou alguém com poder de fazer cumprir",
+          "Faltou escolher um aluguel mais barato"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A resposta é a segunda. O problema não é falta de confiança, e sim a falta de alguém com poder de fazer cumprir. Sem isso, o combinado vira palavra solta."
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s5",
+      "type": "idea",
+      "narration": "Se faltou quem faça cumprir, o custo vem rápido. O segundo erro é tentar planejar a longo prazo no meio da bagunça. Se ninguém faz a regra valer, o medo domina. Hobbes descreve esse cenário como uma vida miserável, insegura e curta. Pense numa equipe em que ninguém sabe quem decide. Ninguém investe num projeto grande, porque o esforço pode ser jogado fora amanhã. Portanto, antes do projeto, fixe as regras do jogo. Defina quem decide, como se decide e o que vale depois da decisão.",
+      "on_screen_text": "Erro 2: projeto sem regra",
+      "emphasis_words": [
+        "medo",
+        "regras do jogo"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "tangled arrows team confusion",
+        "layout": "list-reveal"
+      },
+      "chapter": "Erro 2",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s6",
+      "type": "story",
+      "narration": "Pense num cruzamento sem semáforo no horário de pico. Cada motorista decide sozinho quando passar, e todos desconfiam do vizinho. O resultado é buzina, trava e, às vezes, batida. Agora coloque um semáforo com multa para quem avança. O motorista continua o mesmo, mas agora ele prevê o que os outros vão fazer, porque também serão cobrados. É essa a troca que Hobbes descreve. Cada um abre mão de parte da liberdade, desde que os outros também abram.",
+      "on_screen_text": "Abrir mão, junto",
+      "emphasis_words": [
+        "semáforo",
+        "liberdade"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "busy intersection traffic light",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s7",
+      "type": "idea",
+      "narration": "Mas regra com dois donos também falha. O terceiro erro é dividir o comando. Hobbes rejeita poder dividido, porque autoridades em disputa reabrem o caminho para a guerra civil. No dia a dia, é a empresa de família com dois sócios mandando igual. Ou a casa em que pai e avó dão ordens opostas ao mesmo filho. A correção é escolher quem dá a palavra final em cada assunto. Dividir tarefas continua valendo. Dividir a decisão final é o que abre a briga.",
+      "on_screen_text": "Erro 3: dois chefes",
+      "emphasis_words": [
+        "dividir",
+        "palavra final"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "two crowns one throne",
+        "layout": "split-left"
+      },
+      "chapter": "Erro 3",
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s8",
+      "type": "idea",
+      "narration": "Resta saber se a regra vale o incômodo. O quarto erro é imaginar a vida sem regras só quando a crise chega. Hobbes usa um pacto original que não precisa ter acontecido na história. É um experimento mental para entender por que o Estado se justifica. Você pode fazer o mesmo no trabalho ou no condomínio. Imagine o grupo amanhã sem a regra que todos reclamam. Quem perde primeiro? Se a resposta for todo mundo, a regra tem função, mesmo chata. A correção é testar a regra na imaginação antes de derrubá-la.",
+      "on_screen_text": "Erro 4: nunca testar a regra",
+      "emphasis_words": [
+        "experimento mental"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "thought bubble empty room",
+        "layout": "center-burst"
+      },
+      "chapter": "Erro 4",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s9",
+      "type": "self_check",
+      "narration": "Hora de se testar. Quantos destes erros você comete? Primeiro, você combina sem dizer quem cobra? Segundo, toca projeto sem regra clara? Terceiro, deixa dois chefes no mesmo assunto? Quarto, nunca testa o que aconteceria sem a regra? Conte seus pontos e guarde o número.",
+      "on_screen_text": "Quantos você comete?",
+      "emphasis_words": [
+        "Quantos"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "four item checklist",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Combino sem dizer quem cobra",
+        "Toco projeto sem regra clara",
+        "Deixo dois chefes no mesmo assunto",
+        "Nunca testo a vida sem a regra"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s10",
+      "type": "challenge",
+      "narration": "Desafio de vinte e quatro horas. Escolha um combinado seu que anda frouxo, no trabalho, em casa ou no grupo de amigos. Escreva três linhas. Quem cobra, até quando e o que acontece se não for cumprido. Depois, envie para os envolvidos e peça que confirmem. Anote a data para revisar. Pode ser desconfortável, mas é assim que o combinado deixa de depender só de boa vontade.",
+      "on_screen_text": "Três linhas em 24 horas",
+      "emphasis_words": [
+        "três linhas",
+        "24 horas"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "pencil on notepad",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s11",
+      "type": "recap",
+      "narration": "Respondo a pergunta do começo. O que nenhum pacto tira de você é o direito de se defender, mesmo diante de um soberano absoluto. Muitos intérpretes veem nisso um limite ao poder do soberano. Agora, os quatro erros. Achar que boa vontade basta ignora que o combinado precisa de quem o faça valer. Planejar sem regra deixa o medo mandar. Dividir o comando reabre a briga. E não testar a regra na imaginação faz você derrubá-la sem entender o que ela protege. Corrigir esses pontos pode deixar seus acordos mais firmes, segundo a lógica de Hobbes, mas o resultado depende de cada contexto.",
+      "on_screen_text": "O direito de se defender",
+      "emphasis_words": [
+        "se defender",
+        "quatro erros"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "shield protecting a person",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s12",
+      "type": "cta",
+      "narration": "Hobbes defende um poder único e forte para manter a paz. Está certo ou isso é exagero que custa liberdade demais? Locke, por exemplo, via o poder arbitrário sem limites como pior que a vida sem governo. Escolha seu lado nos comentários e explique por quê. Para continuar no tema do poder, veja o vídeo sobre O Príncipe, em que Maquiavel mostra por que construir diques antes de a sorte virar.",
+      "on_screen_text": "Hobbes: certo ou exagero?",
+      "emphasis_words": [
+        "certo ou exagero"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "balance scale debate",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short1",
+      "title": "Por que Thomas Hobbes diz para nunca confiar em combinado sem consequência #shorts",
+      "hook_narration": "Thomas Hobbes diz para você nunca confiar em combinado sem consequência, mesmo entre amigos.",
+      "hook_text": "Combinado sem consequência",
+      "cover_text": "Pare de confiar nele",
+      "scene_ids": [
+        "s3"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short2",
+      "title": "Por que Thomas Hobbes diz para nunca dividir a decisão final (mesmo entre sócios) #shorts",
+      "hook_narration": "Thomas Hobbes diz para você nunca dividir a decisão final, mesmo que todos sejam capazes.",
+      "hook_text": "Nunca divida a decisão final",
+      "cover_text": "O erro dos dois chefes",
+      "scene_ids": [
+        "s7"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [
+    "https://plato.stanford.edu/entries/hobbes/",
+    "https://www.britannica.com/topic/Leviathan-by-Hobbes"
+  ],
+  "personal_take": "Na nossa leitura, o ponto forte do Leviatã é o experimento mental do estado de natureza, que explica por que regras sem alguém que as faça cumprir não sustentam a cooperação. Isso ajuda a entender política, empresas e acordos do dia a dia. A crítica mais comum é que a solução, um soberano absoluto, custa caro demais: Locke via o poder arbitrário sem limites como pior que o estado de natureza. O livro vale para quem gosta de filosofia política e história das ideias. Não serve a quem busca um guia prático de autoajuda, e o texto original é longo e muito voltado à religião e à Igreja. Os exemplos cotidianos do vídeo são aplicações do canal, não do autor.",
+  "thumbnail_text": "Acordo sem dente",
+  "video_format": "erros",
+  "next_video": "o-principe"
+}

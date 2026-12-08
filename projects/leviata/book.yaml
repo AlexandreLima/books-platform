@@ -1,0 +1,91 @@
+slug: leviata
+title: Leviatã ou Matéria, Forma e Poder de um Estado Eclesiástico e Civil
+author: Thomas Hobbes
+year: 1651
+category: filosofia política
+notes: '- Sem uma autoridade comum que arbitre e imponha decisões, cada pessoa julga
+  por conta própria. Daí vêm a desconfiança e o conflito permanente, que Hobbes chama
+  de guerra de todos contra todos.
+
+  - Nesse cenário sem governo, o medo da morte violenta domina e nenhum projeto de
+  longo prazo se sustenta. Para Hobbes, a vida ali seria miserável, insegura e curta.
+
+  - O direito natural básico é proteger a própria vida. A razão manda buscar a paz
+  e abrir mão de parte da liberdade, desde que os outros também abram.
+
+  - Acordo sem garantia de cumprimento é frágil. As leis de natureza valem em princípio,
+  mas só funcionam na prática quando um poder forte faz todos cumprirem. Vale para
+  qualquer combinado sem consequência.
+
+  - O Leviatã é o Estado visto como uma pessoa artificial formada pelos próprios cidadãos.
+  Cada um autoriza as ações do soberano em troca de paz e proteção.
+
+  - A soberania deve ser indivisível. Hobbes rejeita poder misto ou dividido, porque
+  a disputa entre autoridades reabre o caminho para a guerra civil.
+
+  - O pacto original não precisa ter acontecido na história. É um experimento mental
+  para pensar por que o Estado se justifica, e é a parte mais reaproveitável do livro.
+
+  - Mesmo com soberano absoluto, o direito de se defender não pode ser entregue por
+  pacto algum. Muitos intérpretes veem nisso um limite ao poder do soberano.
+
+  '
+personal_take: 'O ponto forte do Leviatã é o experimento mental do estado de natureza,
+  que explica com clareza por que regras sem cumprimento garantido não sustentam a
+  cooperação. Isso ajuda a entender política, empresas e acordos do dia a dia. A crítica
+  mais comum é que a solução, um soberano absoluto, custa caro demais: Locke, por
+  exemplo, via o poder arbitrário sem limites como pior que o estado de natureza.
+  O livro vale para quem gosta de filosofia política e história das ideias; não serve
+  a quem busca um guia prático de autoajuda, e o texto original é longo e muito voltado
+  à religião e à Igreja.
+
+  '
+affiliate_link: null
+buy_link: https://www.amazon.com.br/dp/8544000010
+cover_palette:
+  background: '#CAE7D0'
+  primary: '#2C221B'
+  accent: '#2C221B'
+cover_asin: '8544000010'
+show_cover: null
+public_domain: true
+content_origin: ai_draft
+sources:
+- https://plato.stanford.edu/entries/hobbes/
+- https://plato.stanford.edu/entries/hobbes-moral/
+- https://www.britannica.com/topic/Leviathan-by-Hobbes
+- https://en.wikipedia.org/wiki/Leviathan_(Hobbes_book)
+- https://pt.wikipedia.org/wiki/Leviat%C3%A3_(livro)
+- https://www.sparknotes.com/philosophy/leviathan/terms/
+- https://philopedia.org/works/leviathan-or-the-matter-forme-power-of-a-common-wealth-ecclesiasticall-and-civill/
+- https://polsci.institute/western-political-thought/hobbes-laws-of-nature-social-covenant/
+- https://kar.kent.ac.uk/id/document/3196023
+- https://www.martinsfontespaulista.com.br/leviata-748488/p
+- https://www.emartinsfontes.com.br/filosofia/leviata-ou-a-materia-forma-e-poder-de-uma-republica-eclesiastica-e-civil-4-ed
+uncertainties:
+- Não vi a capa nem encontrei descrição confiável; por isso cover_palette está vazio.
+  Também não confirmei qual edição brasileira é a mais vendida.
+- Não confirmei o número de capítulos nem a estrutura exata das quatro partes; não
+  li os textos completos das páginas, só trechos retornados pelas buscas.
+- Não confirmei o ano da primeira edição brasileira.
+- O título em português varia por editora (Edipro, Martins Fontes, Abril/Os Pensadores,
+  Martin Claret); a Wikipédia em português registra o subtítulo de forma diferente.
+  Usei a forma da Edipro.
+- 'public_domain é true para a obra original (Hobbes morreu em 1679), mas as traduções
+  brasileiras recentes têm direitos próprios: o roteiro deve parafrasear e não copiar
+  trechos de nenhuma tradução.'
+- Não confirmei o nome completo da tradutora da edição Abril (Beatriz Nizza da Silva);
+  a grafia veio de um sebo como Beatriz N. da Silva e o desdobramento não tem fonte
+  direta.
+- Não li resenhas de veículos jornalísticos; a crítica vem de enciclopédias e artigos
+  acadêmicos (Stanford, Britannica, Kent). Convém reforçar com uma resenha de veículo
+  conhecido antes de aprovar o roteiro.
+- Não pesquisei se há outros livros com o título Leviatã (ambiguidade de título);
+  assumi a obra de Hobbes pelo autor informado.
+target_minutes: 6
+angle_hint: Abrir com o dilema 'e se não houvesse nenhuma regra nem quem a fizesse
+  cumprir?', partindo do contexto da Guerra Civil Inglesa. Evitar tom de aula de filosofia
+  e lista genérica de conceitos, e incluir o contraponto de Locke para o vídeo não
+  soar como apologia do autoritarismo.
+outfit: filosofo
+video_format: null
