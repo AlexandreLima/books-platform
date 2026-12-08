@@ -287,3 +287,27 @@ def test_prompts_ask_for_counterintuitive_short_titles_and_debate_question():
     prompt = render_prompt(Script.model_validate(modern(5)), [])
     assert "conselho contraintuitivo com o nome do autor" in prompt
     assert "Sun Tzu" in prompt and "`debate_question`" in prompt
+
+
+def test_short_title_drops_classic_ou_subtitle_and_titles_are_not_cut_mid_word():
+    from lem.stages.metadata import book_first, short_title
+
+    leviata = "Leviatã ou Matéria, Forma e Poder de um Estado Eclesiástico e Civil"
+    assert short_title(leviata) == "Leviatã"
+    assert short_title("Cândido, ou o Otimismo de um homem muito ingênuo") == "Cândido"
+    assert short_title("Pai Rico ou Pai Pobre") == "Pai Rico ou Pai Pobre"  # curto: não mexe
+    # 08/12: o título do Leviatã saiu cortado em 100 caracteres no meio da palavra
+    long = book_first("Leviatã: 4 erros de quem combina sem consequência", leviata)
+    assert len(long) <= 100
+    assert long.split()[-1] in "Leviatã: 4 erros de quem combina sem consequência".split()  # palavra inteira
+    assert book_first("4 erros de quem combina sem consequência", short_title(leviata)) == (
+        "Leviatã: 4 erros de quem combina sem consequência"
+    )
+
+
+def test_cut_never_splits_a_word():
+    from lem.stages.metadata import _cut
+
+    text = "palavra " * 20
+    cut = _cut(text, 92)
+    assert len(cut) <= 92 and cut.endswith("palavra")
