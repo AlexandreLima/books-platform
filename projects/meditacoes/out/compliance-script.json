@@ -1,0 +1,28 @@
+{
+  "slug": "meditacoes",
+  "phase": "script",
+  "at": "2026-12-09T08:17:42+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro está em boa forma: não finge leitura pessoal, assume a voz do canal na análise, não traz estatística inventada nem citação literal, e fecha o open loop na recapitulação. Não há bloqueio. Recomendo corrigir o quiz, que está confuso e inconsistente, e variar um pouco o molde do gancho em relação aos vídeos anteriores.",
+  "issues": [
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "[quiz] \"Qual é a melhor jogada, pela lógica do imperador? A resposta é a segunda... A ironia entrega o comando da sua tarde a ele. Engolir a mágoa mantém o juízo ruim intacto. Falar com ele, com calma, é uma escolha sua.\"",
+      "fix": "Narrar as três opções antes da resposta (A, B, C) e revelar a letra certa, que pelo texto é falar com calma, e não a \"segunda\", que seria engolir a mágoa."
+    },
+    {
+      "policy": "YouTube: conteúdo inautêntico (molde repetido)",
+      "severity": "warning",
+      "evidence": "[hook] \"Em cinco minutos, você leva três ajustes para o seu dia.\" Vários vídeos anteriores fecham o gancho com \"Em X minutos, você...\".",
+      "fix": "Variar o fecho do gancho, por exemplo com uma promessa específica ou uma pergunta, para não repetir o molde dos vídeos anteriores."
+    },
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "[desafio] \"Não precisa de caderno bonito. Basta o celular. Três passos, um dia.\"",
+      "fix": "Juntar as frases curtas em uma só, ligando causa e efeito, para soar menos como molde dramático."
+    }
+  ]
+}

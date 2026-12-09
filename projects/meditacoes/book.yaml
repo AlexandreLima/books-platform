@@ -1,0 +1,102 @@
+slug: meditacoes
+title: Meditações
+author: Marco Aurélio
+year: null
+category: filosofia
+notes: '- O que nos perturba costuma ser o juízo que fazemos sobre o fato, não o fato
+  em si, então vale concentrar a energia no que depende de nós: nossas escolhas e
+  opiniões.
+
+  - Para o estoicismo que Marco Aurélio pratica, só a virtude é um bem de verdade;
+  riqueza, fama e conforto não decidem se uma vida é boa.
+
+  - Tudo muda e tudo passa, inclusive nós mesmos; lembrar da impermanência ajuda a
+  dar às preocupações o peso que elas realmente merecem.
+
+  - Ele começa o dia prevendo que vai encontrar gente intrometida, ingrata e desonesta,
+  não para endurecer, mas para não ser pego de surpresa, já que essas pessoas agem
+  assim por ignorar o que é bom e o que é mau.
+
+  - Viver conforme a própria razão significa não se deixar arrastar pelo falatório
+  e pela opinião alheia.
+
+  - Olhar para si e para os outros numa escala cósmica diminui o ego e deixa as disputas
+  pequenas com o tamanho que têm.
+
+  - Somos parte de uma ordem maior; cabe agir com integridade no papel que temos e
+  cooperar com os outros, mesmo sem controlar o mundo.
+
+  - O Livro I é um balanço de gratidão: ele lista as pessoas que o formaram e o que
+  aprendeu com cada uma, em vez de listar conquistas.
+
+  '
+personal_take: 'O ponto forte de Meditações é a autenticidade: um imperador, durante
+  campanhas militares, cobrando de si mesmo os princípios estoicos que tenta viver,
+  em notas fragmentárias que se aplicam bem ao dia a dia. A crítica mais comum é que
+  o texto não tem ordem nem argumento linear e repete os mesmos temas, por isso não
+  serve como introdução sistemática ao estoicismo. A Britannica lembra ainda que boa
+  parte das ideias não era original dele. Vale mais para quem quer resiliência e autodisciplina
+  em pequenas doses; vale menos para quem busca um método passo a passo ou uma teoria
+  filosófica organizada.
+
+  '
+affiliate_link: null
+buy_link: https://www.amazon.com.br/dp/8552100916
+cover_palette:
+  background: '#A1785A'
+  primary: '#F7F2EA'
+  accent: '#F7F2EA'
+cover_asin: '8552100916'
+show_cover: null
+public_domain: false
+content_origin: ai_draft
+sources:
+- https://www.companhiadasletras.com.br/livro/9788582851777/meditacoes
+- https://sextante.com.br/products/meditacoes
+- https://www.martinsfontespaulista.com.br/meditacoes-1134306/p
+- https://en.wikipedia.org/wiki/Meditations
+- https://en.wikipedia.org/wiki/Philosophy_of_Marcus_Aurelius
+- https://plato.stanford.edu/entries/marcus-aurelius/
+- https://www.britannica.com/biography/Marcus-Aurelius-Roman-emperor/The-Meditations
+- https://readaurelius.org/about
+- https://www.biblio.com/book/meditations-aurelius-marcus/d/1647261823
+- https://classicaledreview.substack.com/p/marcus-aurelius-meditations
+- https://stoicismu.com/meditations-by-marcus-aurelius/
+- https://hiltandstone.com/blogs/philosophy/meditations-by-marcus-aurelius-review
+- https://livrosemacao.com/resumos/meditacoes-marco-aurelio/
+- https://www.estoico.com.br/1175/livro-meditacoes-de-marco-aurelio/
+- https://estoicismonapratica.com/ideias-principais-de-marco-aurelio/
+- https://psycheprinciples.substack.com/p/6-rules-of-meditations-by-marcus
+- https://www.gutenberg.org/files/55317/55317-h/55317-h.htm
+- https://journalinghabit.com/marcus-aurelius-meditations-journal/
+- https://www.amazon.com.br/Medita%C3%A7%C3%B5es-Marco-Aur%C3%A9lio/dp/6500737261
+uncertainties:
+- 'Não existe data de publicação original: o texto é um caderno privado escrito por
+  volta de 170–180 d.C. (um varejista cita c. 171–175), por isso o ano ficou vazio.'
+- Há dúvida entre 1558 e 1559 para a primeira edição impressa (Xylander, Zurique).
+- Não confirmei qual é a edição brasileira mais vendida, nem sua editora e tradutor;
+  só vi que a edição da Coleção Grandes Mestres do Estoicismo aparece em 1º lugar
+  na Amazon.com.br.
+- Não encontrei descrição confiável da capa mais vendida, então cover_palette ficou
+  vazio e o tema padrão deve ser usado.
+- 'Ambiguidade de título: Meditações também é o nome da obra de Descartes (Meditações
+  sobre Filosofia Primeira); assumi Marco Aurélio, como informado.'
+- São 12 livros (confirmado), mas não verifiquei o número de passagens em cada edição
+  brasileira.
+- 'Domínio público: o original (autor morto em 180) está em domínio público, mas as
+  traduções brasileiras recentes (Dinucci 2024, Candiani, Frate 2025) podem ter direitos
+  próprios; marquei false por cautela e o vídeo não deve citar trechos delas.'
+- Várias fontes de resumo e crítica são blogs e sites de resumos (bookey.app, estoicismonapratica.com,
+  hiltandstone.com, psycheprinciples.substack.com); não achei resenha de jornal ou
+  revista brasileira, e acessei só trechos das páginas.
+- A ressalva de que a serenidade estoica pode soar fria ou inacessível a quem vive
+  opressão ou pobreza veio de fonte de qualidade menor e ficou de fora da análise;
+  revisar antes de usar no vídeo.
+target_minutes: 5
+angle_hint: 'Abrir com cena no meio da história: um imperador em campanha, perto do
+  fim da vida, escrevendo para si mesmo e se preparando de manhã para lidar com gente
+  difícil. Evitar tom de lista genérica de frases estoicas, redundância com vídeos
+  de Sêneca ou Epicteto e o clichê de diário do imperador sem a ressalva de que ele
+  nunca pretendeu publicar.'
+outfit: filosofo
+video_format: null

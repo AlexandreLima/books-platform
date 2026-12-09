@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "Meditações",
+    "author": "Marco Aurélio"
+  },
+  "angle": "Um caso do livro do começo ao fim: a nota da manhã em que Marco Aurélio prevê o dia difícil, e como esse ensaio muda a forma de reagir ao que acontece.",
+  "title_hook": "por que ele esperava gente ingrata de manhã",
+  "theme_id": "warm-editorial",
+  "target_minutes": 5,
+  "target_duration_s": 330,
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "narration": "Um imperador de Roma escrevia para si, antes do dia começar, que ia topar com gente ingrata. Por que esperar isso de manhã evita brigas? Em cinco minutos, você leva três ajustes para o seu dia.",
+      "on_screen_text": "Ensaie o dia",
+      "emphasis_words": [
+        "gente ingrata",
+        "três ajustes"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "Roman emperor writing dawn",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "context",
+      "type": "context",
+      "narration": "Meditações não nasceu para ser publicado. É um caderno privado de Marco Aurélio, escrito durante campanhas militares. Nele, o imperador cobra de si mesmo os princípios estoicos que tenta viver. Nosso caso é uma única nota da manhã, em que ele prevê o dia difícil antes de ele começar. Já tem uma regra aqui. Antes de sair de casa, diga a si mesmo que hoje vai encontrar alguém difícil. Leva dois minutos e não custa nada. A pergunta que fica é esta. Como esse ensaio muda o seu fim de dia? A resposta vem no final.",
+      "on_screen_text": "Um caderno privado",
+      "emphasis_words": [
+        "caderno privado",
+        "regra"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "open notebook military tent",
+        "layout": "split-left"
+      },
+      "chapter": "O caderno",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "caso-manha",
+      "type": "story",
+      "narration": "Na nota, Marco Aurélio lista quem vai cruzar o caminho dele. Gente intrometida, ingrata, desonesta. Parece pessimismo, mas ele quer apenas não ser pego de surpresa. E dá uma razão. Essas pessoas agem assim porque ignoram o que é bom e o que é mau. Traga isso para o seu dia. O colega leva o crédito da sua ideia na reunião. Ou o parente opina sobre a sua vida no almoço de domingo. Se você esperava, sobra calma para responder. Se não esperava, sobra raiva. Portanto, o ensaio da manhã não endurece você. Ele só tira o susto.",
+      "on_screen_text": "Ele previa o dia difícil",
+      "emphasis_words": [
+        "surpresa",
+        "ensaio da manhã"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "morning sunrise checklist people",
+        "layout": "center-burst"
+      },
+      "chapter": "A nota da manhã",
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "juizo",
+      "type": "idea",
+      "narration": "Mas o susto é só metade do problema. O que mais machuca é o juízo que você faz sobre o fato. Essa é uma das ideias-chave do livro. O fato é que o colega levou o crédito. O juízo é achar que você foi humilhado para sempre. Pense na última discussão que te custou o dia. Provavelmente o fato durou um minuto. O juízo durou a tarde inteira. O fato você não controla. O juízo é opinião sua, e opinião você pode mudar. Portanto, antes de reagir, separe os dois. Diga o que aconteceu. Depois, o que você está acrescentando.",
+      "on_screen_text": "Fato ou juízo?",
+      "emphasis_words": [
+        "juízo",
+        "fato"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "two columns fact judgment",
+        "layout": "split-right"
+      },
+      "chapter": "O que depende de você",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "narration": "Pause o vídeo e responda. O colega acabou de levar o crédito do seu trabalho na reunião. Qual é a melhor jogada, pela lógica do imperador?",
+      "on_screen_text": "O que você faria?",
+      "emphasis_words": [
+        "Pause o vídeo"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "meeting room three choices",
+        "layout": "three-options"
+      },
+      "chapter": "O que você faria aqui?",
+      "quiz": {
+        "question": "O colega levou o crédito do seu trabalho na reunião. Qual é a melhor jogada?",
+        "options": [
+          "Responder na hora, com ironia, para não ficar por baixo",
+          "Separar o fato do juízo e escolher uma resposta sobre o que depende de você",
+          "Fingir que nada aconteceu e guardar a mágoa"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A resposta é a segunda. Você não controla o colega, mas controla o que pensa e o que escolhe fazer. A ironia entrega o comando da sua tarde a ele. Engolir a mágoa mantém o juízo ruim intacto. Falar com ele, com calma, é uma escolha sua."
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "caso-noite",
+      "type": "story",
+      "narration": "O dia segue. À noite, o falatório chega ao grupo de mensagens do trabalho. Todo mundo tem uma opinião sobre o episódio. Marco Aurélio pede o contrário. Viver conforme a própria razão, sem ser arrastado pelo que os outros dizem. Ele também amplia a lente. Tudo muda e tudo passa, inclusive nós. Daqui a dez anos, ninguém lembra desse crédito. Isso não apaga o problema, mas dá a ele o peso que tem. Portanto, responda ao que depende de você e deixe o resto no grupo.",
+      "on_screen_text": "Tudo passa, inclusive isso",
+      "emphasis_words": [
+        "falatório",
+        "peso que tem"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "night city phone notifications",
+        "layout": "full-bleed"
+      },
+      "chapter": "O falatório da noite",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "gratidao",
+      "type": "idea",
+      "narration": "Para fechar o dia, olhe o Livro I. Em vez de listar conquistas, o imperador lista as pessoas que o formaram. E diz o que aprendeu com cada uma. É um balanço de gratidão. Ele devolve o foco ao que você recebeu, e não ao que ainda falta. Também lembra que somos parte de algo maior. Agir com integridade no seu papel e cooperar com os outros já é bastante.",
+      "on_screen_text": "Gratidão, não conquistas",
+      "emphasis_words": [
+        "Livro I",
+        "gratidão"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "hands holding heart",
+        "layout": "center-burst"
+      },
+      "chapter": "O balanço do dia",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "ressalva",
+      "type": "idea",
+      "narration": "Agora, a ressalva. Meditações são notas soltas, sem ordem nem argumento linear, e os temas se repetem. Por isso, não é uma boa introdução ao estoicismo. A Britannica lembra ainda que boa parte das ideias não era original dele. Então leia como lembrete diário, em pequenas doses, e não como manual passo a passo.",
+      "on_screen_text": "Notas soltas, sem método",
+      "emphasis_words": [
+        "notas soltas",
+        "pequenas doses"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "scattered handwritten notes",
+        "layout": "split-left"
+      },
+      "chapter": "A ressalva",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "desafio",
+      "type": "challenge",
+      "narration": "Desafio de vinte e quatro horas. De manhã, diga qual pessoa difícil você vai encontrar. Quando ela aparecer, separe fato e juízo. À noite, escreva uma pessoa que te formou e o que aprendeu com ela. Não precisa de caderno bonito. Basta o celular. Três passos, um dia.",
+      "on_screen_text": "Desafio de 24 horas",
+      "emphasis_words": [
+        "fato e juízo",
+        "vinte e quatro horas"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "three step daily checklist",
+        "layout": "list-reveal"
+      },
+      "chapter": "Desafio",
+      "checklist": [
+        "De manhã: nomeie a pessoa difícil que vai encontrar",
+        "Durante o dia: separe o fato do juízo antes de reagir",
+        "À noite: anote quem te formou e o que aprendeu com essa pessoa"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "recap",
+      "type": "recap",
+      "narration": "Voltando à pergunta do início. O ensaio da manhã muda o fim do dia porque você chega à noite com menos raiva e mais escolha. Resumindo. Primeiro, espere gente difícil para não levar susto. Segundo, separe o fato do juízo. Terceiro, aja só no que depende de você. E feche o dia com gratidão. Na nossa leitura, o ponto forte é a autenticidade de um imperador cobrando de si mesmo, em campanha, o que tenta viver.",
+      "on_screen_text": "Menos raiva, mais escolha",
+      "emphasis_words": [
+        "fato",
+        "juízo",
+        "gratidão"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "sunrise to sunset path",
+        "layout": "big-number"
+      },
+      "chapter": "Como o caso termina",
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "narration": "Pergunta para os comentários. Esperar gente difícil logo de manhã é sabedoria ou é se proteger demais? Escolha seu lado. Se você quer entender por que nunca vai caber tudo na sua lista, e como aceitar isso, veja o vídeo sobre Quatro Mil Semanas. O link está na descrição.",
+      "on_screen_text": "Sabedoria ou exagero?",
+      "emphasis_words": [
+        "comentários"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "speech bubbles two sides",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short-1",
+      "title": "Por que Marco Aurélio diz para esperar gente ingrata (mesmo parecendo pessimismo) #shorts",
+      "hook_narration": "Marco Aurélio diz para esperar gente ingrata de manhã, mesmo que pareça pessimismo.",
+      "hook_text": "Espere gente ingrata de manhã",
+      "cover_text": "Espere gente ingrata",
+      "scene_ids": [
+        "caso-manha"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short-2",
+      "title": "Marco Aurélio: o que te perturba não é o fato, é o seu juízo (teste rápido) #shorts",
+      "hook_narration": "Marco Aurélio diz que o fato não te perturba, o seu juízo sim.",
+      "hook_text": "Não é o fato que te perturba",
+      "cover_text": "Separe fato e juízo",
+      "scene_ids": [
+        "quiz"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [
+    "https://www.britannica.com/topic/Meditations-work-by-Marcus-Aurelius"
+  ],
+  "personal_take": "O ponto forte de Meditações é a autenticidade: um imperador, durante campanhas militares, cobrando de si mesmo os princípios estoicos que tenta viver, em notas fragmentárias que se aplicam bem ao dia a dia. A crítica mais comum é que o texto não tem ordem nem argumento linear e repete os mesmos temas, por isso não serve como introdução sistemática ao estoicismo. A Britannica lembra ainda que boa parte das ideias não era original dele. Na nossa leitura, vale mais para quem quer resiliência e autodisciplina em pequenas doses, e menos para quem busca um método passo a passo ou uma teoria filosófica organizada.",
+  "thumbnail_text": "Ensaie o dia",
+  "video_format": "caso",
+  "next_video": "quatro-mil-semanas"
+}
