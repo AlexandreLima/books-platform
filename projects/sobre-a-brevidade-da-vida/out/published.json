@@ -1,0 +1,30 @@
+{
+  "main": {
+    "video_id": "c0BFaL32Xrc",
+    "url": "https://youtu.be/c0BFaL32Xrc",
+    "privacy": "private",
+    "publish_at": "2026-12-10T10:00:00Z",
+    "playlist_id": "PLBuGcQ0F8bXw",
+    "warnings": [
+      "thumbnail não enviada (HTTP 403: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=c0BFaL32Xrc&alt=json&uploadType=media returned \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\". Details: \"[{'message': \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\", 'domain': 'youtube.thumbnail', 'reason': 'forbidden', 'location': 'Authorization', 'locationType': 'header'}]\">). Verifique o canal em https://www.youtube.com/verify. Coloque-a no YouTube Studio."
+    ]
+  },
+  "short1": {
+    "video_id": "6i8VUiF58gY",
+    "url": "https://youtu.be/6i8VUiF58gY",
+    "privacy": "private",
+    "publish_at": "2026-12-10T10:00:00Z",
+    "warnings": [
+      "thumbnail não enviada (HTTP 403: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=6i8VUiF58gY&alt=json&uploadType=media returned \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\". Details: \"[{'message': \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\", 'domain': 'youtube.thumbnail', 'reason': 'forbidden', 'location': 'Authorization', 'locationType': 'header'}]\">). Verifique o canal em https://www.youtube.com/verify. Coloque-a no YouTube Studio."
+    ]
+  },
+  "short2": {
+    "video_id": "roBWFxAP9PU",
+    "url": "https://youtu.be/roBWFxAP9PU",
+    "privacy": "private",
+    "publish_at": "2026-12-10T10:00:00Z",
+    "warnings": [
+      "thumbnail não enviada (HTTP 403: <HttpError 403 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=roBWFxAP9PU&alt=json&uploadType=media returned \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\". Details: \"[{'message': \"The authenticated user doesn't have permissions to upload and set custom video thumbnails.\", 'domain': 'youtube.thumbnail', 'reason': 'forbidden', 'location': 'Authorization', 'locationType': 'header'}]\">). Verifique o canal em https://www.youtube.com/verify. Coloque-a no YouTube Studio."
+    ]
+  }
+}

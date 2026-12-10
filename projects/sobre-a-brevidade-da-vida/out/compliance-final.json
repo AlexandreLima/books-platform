@@ -1,0 +1,22 @@
+{
+  "slug": "sobre-a-brevidade-da-vida",
+  "phase": "final",
+  "at": "2026-12-10T08:35:18+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "Metadados, título, descrição e divulgações estão em ordem: o título corresponde ao conteúdo, o aviso de narração por IA aparece no vídeo principal e nos Shorts, e não há link de afiliado, então as regras da Amazon não se aplicam. Não há bloqueios. Restam dois ajustes recomendados, um na descrição e um no quiz do roteiro.",
+  "issues": [
+    {
+      "policy": "YouTube: spam, práticas enganosas e metadados enganosos",
+      "severity": "warning",
+      "evidence": "\"A palavra-chave aqui é Sobre a Brevidade da Vida (Sêneca): um alerta moral sobre o uso do tempo, não um método de produtividade.\"",
+      "fix": "Reescreva a frase sem citar \"palavra-chave\", por exemplo \"Este vídeo trata Sobre a Brevidade da Vida como um alerta moral sobre o uso do tempo, não como um método de produtividade\", para não parecer texto feito para SEO."
+    },
+    {
+      "policy": "YouTube: conteúdo inautêntico (qualidade editorial)",
+      "severity": "warning",
+      "evidence": "[s3 · quiz] \"Qual destas promessas o livro cumpre? A segunda.\"",
+      "fix": "Leia as alternativas em voz alta (por exemplo, \"A primeira promete uma técnica de agenda; a segunda discute o uso do tempo\"), para que a resposta \"A segunda\" faça sentido sem texto na tela."
+    }
+  ]
+}

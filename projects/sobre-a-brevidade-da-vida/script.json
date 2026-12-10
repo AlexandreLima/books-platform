@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.1",
+  "status": "approved",
+  "approved_by": "auto:compliance",
+  "book": {
+    "title": "Sobre a Brevidade da Vida",
+    "author": "Sêneca"
+  },
+  "angle": "Vale a pena ler Sêneca? O livro acerta ao dizer que o problema não é a falta de tempo, e sim o uso dele, mas é um alerta moral, não um método de produtividade, e o conselho final foi pensado para um homem poderoso.",
+  "title_hook": "Sua vida não é curta, você a entrega",
+  "theme_id": "warm-editorial",
+  "target_minutes": 5,
+  "target_duration_s": 330,
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "narration": "Sêneca diz que sua vida não é curta e que você a entrega de graça a quem pedir. Em seis minutos, você vê três acertos, duas ressalvas e para quem o livro serve.",
+      "on_screen_text": "Quem tem o seu tempo?",
+      "emphasis_words": [
+        "entrega",
+        "três acertos"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "hourglass handed over",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s2",
+      "type": "context",
+      "narration": "Ninguém entrega o próprio dinheiro a um desconhecido na rua. Sêneca nota que, com o tempo, fazemos exatamente isso. Guardamos bens com cuidado e cedemos as horas a qualquer um. Aqui vai o primeiro teste. Hoje à noite, anote a quem você deu suas horas, como o chefe, o grupo de mensagens e as obrigações dos outros. Isso já é o livro funcionando. Sêneca foi um filósofo estoico de Roma. Escreveu esse texto curto para Paulino, um homem muito ocupado. Fica uma pergunta em aberto. O que separa quem teme o fim de quem está pronto para ele? A resposta vem no final.",
+      "on_screen_text": "Anote a quem você deu suas horas",
+      "emphasis_words": [
+        "horas",
+        "Paulino"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "coins and clock",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s3",
+      "type": "quiz",
+      "narration": "Antes de continuar, uma checagem. Pause o vídeo e responda. Qual destas promessas o livro cumpre?",
+      "on_screen_text": "Qual promessa ele cumpre?",
+      "emphasis_words": [
+        "promessa"
+      ],
+      "visual": {
+        "kind": "quiz_card",
+        "query": "three option cards",
+        "layout": "three-options"
+      },
+      "quiz": {
+        "question": "Qual destas promessas o livro cumpre?",
+        "options": [
+          "Um método passo a passo para organizar sua agenda",
+          "Um argumento de que o problema é o uso do tempo, não a falta dele",
+          "Uma fórmula para ficar rico e ter mais horas livres"
+        ],
+        "correct_index": 1,
+        "reveal_narration": "A segunda. Sêneca discute o uso do tempo, não a falta dele. O livro é um alerta moral. Quem espera uma técnica de agenda vai se decepcionar."
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s4",
+      "type": "idea",
+      "narration": "O primeiro acerto é o argumento central. A vida não é curta demais, ela parece curta porque desperdiçamos boa parte dela. Pense numa terça-feira comum. Trânsito, grupo da família, série ligada por inércia. Quanto disso foi escolha sua? Sêneca diria que a vida é longa o bastante para algo grande, se você a administra bem. Para aplicar, reserve uma hora da semana e trate como compromisso inegociável. Uma hora só sua, para estudar, caminhar ou conversar com alguém que importa.",
+      "on_screen_text": "Acerto 1: o problema é o uso",
+      "emphasis_words": [
+        "escolha",
+        "uma hora"
+      ],
+      "visual": {
+        "kind": "chart",
+        "query": "weekly calendar blocks",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s5",
+      "type": "idea",
+      "narration": "O segundo acerto é separar estar ocupado de estar vivendo. Sêneca descreve os occupati, gente absorvida por cargos, lucro e ambição. Eles chegam ao fim sem ter vivido para si. Imagine alguém que responde mensagem às onze da noite e promete viver depois da promoção. Mas o adiamento é uma armadilha. Para Sêneca, o futuro é incerto, o presente é curto e só o passado é seguro. Portanto, escolha uma coisa que você vem empurrando e faça um primeiro passo esta semana.",
+      "on_screen_text": "Acerto 2: ocupado não é vivo",
+      "emphasis_words": [
+        "ocupado",
+        "armadilha"
+      ],
+      "visual": {
+        "kind": "generated_image",
+        "query": "man working late night",
+        "layout": "full-bleed"
+      },
+      "confidence": "high",
+      "short_candidate": true
+    },
+    {
+      "id": "s6",
+      "type": "idea",
+      "narration": "O terceiro acerto é a ideia sobre o fim. Quem nunca viveu de verdade se agarra à vida com desespero. O sábio fica pronto para partir. Lembrar que o tempo acaba deve empurrar você a viver, e não paralisar. Um jeito de usar isso é uma pergunta no fim do dia. Houve hoje ao menos uma hora que foi sua?",
+      "on_screen_text": "Acerto 3: lembrar do fim",
+      "emphasis_words": [
+        "desespero",
+        "pronto"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "sunset horizon path",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s7",
+      "type": "idea",
+      "narration": "Agora as ressalvas, que também são leitura do canal. A primeira é a crítica mais comum ao autor. Sêneca pregava desapego sendo muito rico e conselheiro de Nero. Isso não anula o argumento, mas pede cautela com o pregador. A segunda é o conselho final. Ele convida Paulino a largar os compromissos públicos e viver a contemplação. Isso foi pensado para um homem poderoso. Para quem tem boleto, filho e chefe, o conselho não se aplica ao pé da letra. E o texto é um alerta moral, não um método de gestão do tempo. Portanto, o livro diz o que olhar, mas não ensina como reorganizar a semana.",
+      "on_screen_text": "Ressalvas: riqueza e método",
+      "emphasis_words": [
+        "ressalvas",
+        "alerta moral"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "balance scale wealth wisdom",
+        "layout": "split-left"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s8",
+      "type": "challenge",
+      "narration": "Desafio de vinte e quatro horas. Hoje, cada vez que você abrir o celular sem um motivo, anote. Não precisa de aplicativo, basta um papel. Amanhã, some as anotações. Esse é o tempo que você cedeu sem decidir. Depois escolha uma dessas brechas e troque por uma atividade que seja sua.",
+      "on_screen_text": "24 horas, um papel",
+      "emphasis_words": [
+        "anote",
+        "papel"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "phone and notepad",
+        "layout": "big-number"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s9",
+      "type": "self_check",
+      "narration": "Antes do veredito, uma autoavaliação. Quantas destas frases descrevem você? Você repete que não tem tempo, mas não sabe onde ele vai. Você adia o que importa para depois de alguma meta. Você responde ao trabalho a qualquer hora e chama isso de dedicação. Você quer uma técnica pronta de produtividade. As três primeiras pedem o livro. A última pede outro.",
+      "on_screen_text": "Quantas descrevem você?",
+      "emphasis_words": [
+        "autoavaliação"
+      ],
+      "visual": {
+        "kind": "checklist",
+        "query": "checklist four items",
+        "layout": "list-reveal"
+      },
+      "checklist": [
+        "Digo que não tenho tempo, mas não sei onde ele vai",
+        "Adio o que importa para depois de uma meta",
+        "Respondo ao trabalho a qualquer hora e chamo isso de dedicação",
+        "Quero uma técnica pronta de produtividade"
+      ],
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s10",
+      "type": "recap",
+      "narration": "Fechando a pergunta do início. Quem nunca viveu se agarra ao fim com desespero, e quem usou bem as horas fica pronto para partir. Em resumo, a vida não é curta, é mal usada. Estar ocupado não é viver, e adiar é uma armadilha. Lembrar do fim serve para agir, não para travar. Agora o veredito. Se você quer repensar prioridades ou está começando no estoicismo, leia. Se você busca técnicas de produtividade, pule este livro e procure um método. E leia sabendo que o conselho final foi escrito para um homem poderoso, não para você.",
+      "on_screen_text": "Veredito por perfil de leitor",
+      "emphasis_words": [
+        "veredito",
+        "leia"
+      ],
+      "visual": {
+        "kind": "illustration",
+        "query": "two paths signpost",
+        "layout": "split-right"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    },
+    {
+      "id": "s11",
+      "type": "cta",
+      "narration": "Agora é com você. Sêneca está certo de que o problema é o uso do tempo? Ou é fácil dizer isso sendo rico? Conte nos comentários de que lado você está. Se para você nunca cabe tudo, veja o vídeo sobre Quatro Mil Semanas. Ele mostra por que aceitar esse limite pode aliviar a pressão.",
+      "on_screen_text": "Certo ou exagero?",
+      "emphasis_words": [
+        "comentários",
+        "Quatro Mil Semanas"
+      ],
+      "visual": {
+        "kind": "icon",
+        "query": "speech bubbles debate",
+        "layout": "center-burst"
+      },
+      "confidence": "high",
+      "short_candidate": false
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short1",
+      "title": "Por que Sêneca diz que sua vida não é curta (e você a entrega) #shorts",
+      "hook_narration": "Sêneca diz que sua vida não é curta, você é que a entrega.",
+      "hook_text": "Sua vida não é curta",
+      "cover_text": "Você entrega seu tempo",
+      "scene_ids": [
+        "s4"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    },
+    {
+      "id": "short2",
+      "title": "Sêneca avisa que adiar a vida é uma armadilha (mesmo ocupado) #shorts",
+      "hook_narration": "Sêneca avisa que adiar a vida é uma armadilha, mesmo com a agenda cheia.",
+      "hook_text": "Adiar a vida é armadilha",
+      "cover_text": "Pare de adiar",
+      "scene_ids": [
+        "s5"
+      ],
+      "cta_narration": "O resumo completo está no canal."
+    }
+  ],
+  "sources": [],
+  "personal_take": "Na leitura do canal, o ponto forte do livro é o argumento direto, que cabe em poucas páginas: o problema não é a falta de tempo, e sim o que fazemos com ele. A crítica mais comum é a aparente hipocrisia de Sêneca, que pregava desapego sendo muito rico e conselheiro de Nero. O texto também é um alerta moral, não um método de gestão do tempo, e o conselho final de largar os compromissos públicos foi pensado para um homem poderoso. Vale mais para quem quer repensar prioridades e para iniciantes em estoicismo. Não serve para quem busca técnicas práticas de produtividade.",
+  "thumbnail_text": "Quem tem seu tempo?",
+  "video_format": "vale_a_pena",
+  "next_video": "quatro-mil-semanas"
+}

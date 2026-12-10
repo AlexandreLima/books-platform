@@ -1,0 +1,34 @@
+{
+  "slug": "sobre-a-brevidade-da-vida",
+  "phase": "script",
+  "at": "2026-12-10T08:21:43+00:00",
+  "passed": true,
+  "llm_reviewed": true,
+  "summary": "O roteiro está em boas condições para seguir: não finge leitura pessoal, não traz citação literal nem estatística inventada, mantém os pontos incertos fora e fecha o open loop. Há só três melhorias recomendadas, nenhuma bloqueia a publicação.",
+  "issues": [
+    {
+      "policy": "Qualidade: anti-slop",
+      "severity": "warning",
+      "evidence": "superlativos vazios: s7 'poderoso', s10 'poderoso'",
+      "fix": "Troque o adjetivo por um fato concreto do livro."
+    },
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "[s3 · quiz] \"Qual destas promessas o livro cumpre? A segunda.\"",
+      "fix": "Leia as alternativas em voz alta no roteiro (ex.: 1) ensina uma técnica de agenda, 2) discute o uso do tempo), pois a resposta \"A segunda\" não faz sentido só com áudio."
+    },
+    {
+      "policy": "YouTube: conteúdo inautêntico (repetitivo)",
+      "severity": "warning",
+      "evidence": "[s1 · hook] \"Em seis minutos, você vê três acertos, duas ressalvas e para quem o livro serve.\" (quase idêntico ao gancho de 33 Estratégias de Guerra: \"três acertos, dois exageros e se ele serve para você\")",
+      "fix": "Reescreva a segunda frase do hook com uma promessa própria deste livro, em vez de repetir o molde \"três acertos + ressalvas + para quem serve\" usado em outro vídeo."
+    },
+    {
+      "policy": "Qualidade editorial (anti-slop e retenção)",
+      "severity": "warning",
+      "evidence": "[s1] \"duas ressalvas\" vs [s7] a crítica à hipocrisia, o conselho final para um homem poderoso e \"o texto é um alerta moral, não um método\"",
+      "fix": "Ajuste o hook para \"ressalvas\" sem número, ou funda o ponto do alerta moral a uma das duas ressalvas, para o vídeo entregar exatamente o que promete."
+    }
+  ]
+}
