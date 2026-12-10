@@ -29,6 +29,8 @@ from ..models import TITLE_MAX, MetadataDraft, Script, Timeline
 from ..providers.llm import get_llm
 from .timeline import chapters_txt, timeline_path
 
+SHORT_TITLE_MAX = 40  # acima disso, "X ou Y" é tratado como título + subtítulo
+
 PROMPT_FILE = "PROMPT_METADADOS.md"
 DRAFT_FILE = "metadata.draft.json"
 AI_NOTICE = "🎙️ Narração gerada por IA."
@@ -121,7 +123,22 @@ def short_title(title: str) -> str:
         head = title.split(sep, 1)[0].strip()
         if head and head != title:
             title = head
+    # Subtítulo clássico "Leviatã ou Matéria, Forma e Poder..." / "Cândido, ou o Otimismo": só em título longo,
+    # para não cortar nomes curtos que têm "ou" no meio.
+    if len(title) > SHORT_TITLE_MAX:
+        head = re.split(r",?\s+ou\s+", title, maxsplit=1, flags=re.IGNORECASE)[0].strip()
+        if head and head != title:
+            title = head
     return title
+
+
+def _cut(text: str, limit: int) -> str:
+    """Corta em `limit` caracteres sem partir palavra ao meio (e sem pontuação solta no fim)."""
+    text = text.strip()
+    if len(text) <= limit:
+        return text
+    cut = text[: limit + 1].rsplit(" ", 1)[0] if " " in text[:limit] else text[:limit]
+    return cut.rstrip(" ,;:—–-")
 
 
 def book_first(title: str, book_title: str, *, limit: int = 100) -> str:
@@ -132,8 +149,8 @@ def book_first(title: str, book_title: str, *, limit: int = 100) -> str:
     """
     title, book_title = title.strip(), book_title.strip()
     if not book_title or _fold(title).startswith(_fold(book_title)):
-        return title[:limit]
-    return f"{book_title}: {title}"[:limit]
+        return _cut(title, limit)
+    return _cut(f"{book_title}: {title}", limit)
 
 
 def main_titles(script: Script, titles: list[str]) -> list[str]:
@@ -192,7 +209,7 @@ def compose(
         d = by_id.get(spec.id)
         title = book_first(d.title if d else spec.title, short_title(script.book.title))
         if "#shorts" not in title.lower():
-            title = f"{title} #shorts"[:100]
+            title = f"{_cut(title, 100 - len(' #shorts'))} #shorts"
         full = f"▶ Resumo completo no canal: {channel_url(channel)}" if channel else "▶ Resumo completo no canal."
         lines = [d.description.strip() if d else ""]
         if d and d.question.strip():
